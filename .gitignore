@@ -1,0 +1,60 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-playground/
+build/
+*.tsbuildinfo
+
+# Testing
+coverage/
+.nyc_output/
+
+# Environment variables
+.env*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Cache
+.cache/
+.vite/
+.parcel-cache/
+.eslintcache
+.stylelintcache
+*.lcov
+
+# Misc
+*.tgz
+*.tar.gz
+*.pid
+*.pid.lock
+.temp/
+tmp/
+
+# Vitest 5 artifacts
+.vitest/
+
+# CSS maintenance helper output
+.css-sanitization/

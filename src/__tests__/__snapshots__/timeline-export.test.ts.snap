@@ -1,0 +1,62 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`exportTimelineHtml > writes the fixture as keyframes in % + px units with poster base styles 1`] = `
+"
+body{margin:0;font:14px/1.4 system-ui,sans-serif;background:#0f1115;color:#e8eaf0;color-scheme:dark}
+main{width:min(100% - 32px,1200px);margin:24px auto}
+.tl-stage{background:#171a21;border-radius:8px}
+.tl-tile{padding:10px;border-radius:6px;color:#fff;background:#334;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.tl-tile span{opacity:.8;font-size:12px}
+.tl-tile img{max-width:100%;min-height:0;object-fit:cover}
+.tl-controls{display:flex;gap:12px;align-items:center;margin-top:12px}
+.tl-controls button{min-height:32px;min-width:64px}
+.tl-controls input{flex:1}
+.tl-controls :focus-visible{outline:2px solid #8ab4ff;outline-offset:2px}
+.tl-stage{position:relative;height:372px}
+.tl-tile{position:absolute;box-sizing:border-box;animation-duration:4346ms;animation-iteration-count:infinite;animation-fill-mode:both}
+@media (prefers-reduced-motion: reduce){.tl-stage:not(.tl-play) .tl-tile{animation:none}}
+.tl-t0{background:#3b6fd8;opacity:1;z-index:0;left:12px;top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1);animation-name:tl-k0}
+@keyframes tl-k0{
+0%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+9.2039%{animation-timing-function:ease-in-out;opacity:1;z-index:0;left:12px;top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+25.3106%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(50% + 6px);top:156px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+32.2135%{animation-timing-function:ease-out;opacity:1;z-index:0;left:calc(50% + 6px);top:156px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+43.7184%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(66.667% + 4px);top:156px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+60.4234%{animation-timing-function:cubic-bezier(0.65, 0, 0.35, 1);opacity:1;z-index:0;left:calc(66.667% + 4px);top:156px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+78.8311%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+100%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+}
+.tl-t1{background:#2f9e6e;opacity:1;z-index:0;left:calc(33.333% + 8px);top:12px;width:calc(66.667% - 20px);height:132px;transform:scale(1);animation-name:tl-k1}
+@keyframes tl-k1{
+0%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(33.333% + 8px);top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+32.2135%{animation-timing-function:cubic-bezier(0.22, 1, 0.36, 1);animation-timing-function:linear(0, 0.1069 4.17%, 0.3513 8.33%, 0.6338 12.5%, 0.8842 16.67%, 1.0648 20.83%, 1.1656 25%, 1.1962 29.17%, 1.1766 33.33%, 1.1292 37.5%, 1.0737 41.67%, 1.0242 45.83%, 0.9882 50%, 0.9679 54.17%, 0.9615 58.33%, 0.9651 62.5%, 0.9743 66.67%, 0.9852 70.83%, 0.995 75%, 1.0021 79.17%, 1.0062 83.33%, 1.0075 87.5%, 1.0069 91.67%, 1.0051 95.83%, 1);opacity:1;z-index:0;left:calc(33.333% + 8px);top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+53.5205%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:12px;width:calc(66.667% - 20px);height:132px;transform:scale(1)}
+62.2642%{animation-timing-function:cubic-bezier(0.65, 0, 0.35, 1);opacity:1;z-index:0;left:12px;top:12px;width:calc(66.667% - 20px);height:132px;transform:scale(1)}
+80.6719%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(33.333% + 8px);top:12px;width:calc(66.667% - 20px);height:132px;transform:scale(1)}
+100%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(33.333% + 8px);top:12px;width:calc(66.667% - 20px);height:132px;transform:scale(1)}
+}
+.tl-t2{background:#c2563a;opacity:1;z-index:0;left:12px;top:156px;width:calc(50% - 18px);height:204px;transform:scale(1);animation-name:tl-k2}
+@keyframes tl-k2{
+0%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(66.667% + 4px);top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+64.1049%{animation-timing-function:cubic-bezier(0.65, 0, 0.35, 1);opacity:1;z-index:0;left:calc(66.667% + 4px);top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+82.5127%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:156px;width:calc(50% - 18px);height:204px;transform:scale(1)}
+100%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:156px;width:calc(50% - 18px);height:204px;transform:scale(1)}
+}
+.tl-t3{background:#8a4fc8;opacity:1;z-index:0;left:calc(50% + 6px);top:156px;width:calc(50% - 18px);height:132px;transform:scale(1);animation-name:tl-k3}
+@keyframes tl-k3{
+0%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:156px;width:calc(50% - 18px);height:132px;transform:scale(1)}
+32.2135%{animation-timing-function:cubic-bezier(0.22, 1, 0.36, 1);animation-timing-function:linear(0, 0.1069 4.17%, 0.3513 8.33%, 0.6338 12.5%, 0.8842 16.67%, 1.0648 20.83%, 1.1656 25%, 1.1962 29.17%, 1.1766 33.33%, 1.1292 37.5%, 1.0737 41.67%, 1.0242 45.83%, 0.9882 50%, 0.9679 54.17%, 0.9615 58.33%, 0.9651 62.5%, 0.9743 66.67%, 0.9852 70.83%, 0.995 75%, 1.0021 79.17%, 1.0062 83.33%, 1.0075 87.5%, 1.0069 91.67%, 1.0051 95.83%, 1);opacity:1;z-index:0;left:12px;top:156px;width:calc(50% - 18px);height:132px;transform:scale(1)}
+53.5205%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:156px;width:calc(66.667% - 20px);height:204px;transform:scale(1)}
+65.9457%{animation-timing-function:cubic-bezier(0.65, 0, 0.35, 1);opacity:1;z-index:0;left:12px;top:156px;width:calc(66.667% - 20px);height:204px;transform:scale(1)}
+84.3534%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(50% + 6px);top:156px;width:calc(50% - 18px);height:132px;transform:scale(1)}
+100%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(50% + 6px);top:156px;width:calc(50% - 18px);height:132px;transform:scale(1)}
+}
+.tl-t4{background:#b8862b;opacity:1;z-index:0;left:calc(50% + 6px);top:300px;width:calc(50% - 18px);height:60px;transform:scale(1);animation-name:tl-k4}
+@keyframes tl-k4{
+0%{animation-timing-function:linear;opacity:0;z-index:0;left:calc(50% + 6px);top:300px;width:calc(50% - 18px);height:60px;transform:scale(1)}
+67.7865%{animation-timing-function:cubic-bezier(0.65, 0, 0.35, 1);opacity:0;z-index:0;left:calc(50% + 6px);top:300px;width:calc(50% - 18px);height:60px;transform:scale(1)}
+86.1942%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(50% + 6px);top:300px;width:calc(50% - 18px);height:60px;transform:scale(1)}
+100%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(50% + 6px);top:300px;width:calc(50% - 18px);height:60px;transform:scale(1)}
+}
+"
+`;

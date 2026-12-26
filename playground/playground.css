@@ -1,0 +1,1393 @@
+/* Anybody (SIL Open Font License, see fonts/OFL.txt). Its width axis runs from 50 to 150. */
+@font-face {
+  font-family: "Anybody";
+  src: url("./fonts/anybody.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+
+.playground {
+  --orange: #ff9d1c;
+  --ground: #111;
+  --panel: #181818;
+  --raised: #242424;
+  --line: #2e2e2e;
+  --ink: #ececec;
+  --soft: #a6a6a6;
+  --display: "Anybody", "Arial Narrow", system-ui, sans-serif;
+  --text: "Anybody", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+
+  --tiled-accent: var(--orange);
+  --tiled-item-radius: 5px;
+  --tiled-drop-radius: 5px;
+  --tiled-lift-shadow: 0 22px 34px -12px rgb(0 0 0 / 0.75);
+
+  display: grid;
+  grid-template: 60px minmax(0, 1fr) / 124px minmax(0, 1fr) clamp(360px, 27vw, 460px);
+  grid-template-areas: "top top top" "rail work side";
+  height: 100dvh;
+  background: var(--ground);
+  color: var(--ink);
+  color-scheme: dark;
+  accent-color: var(--orange);
+  font: 450 14px/1.4 var(--text);
+}
+
+.playground *,
+.playground *::before,
+.playground *::after {
+  box-sizing: border-box;
+}
+
+.playground :is(h1, h2, h3, p, fieldset, pre) {
+  margin: 0;
+}
+
+.playground button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.playground :is(button, a, input, summary, pre, [role="separator"]):focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.playground .solid {
+  min-height: 32px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--orange);
+  color: #111;
+  font-weight: 750;
+}
+
+.playground .solid:hover {
+  background: #ffb04a;
+}
+
+/* --- Top ----------------------------------------------------------------- */
+
+.top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 20px 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+/* The name is a small grid: five cells of different widths, each letter as wide as its cell. */
+.wordmark {
+  display: flex;
+  gap: 3px;
+  font: 800 19px/28px var(--display);
+}
+
+.wordmark span {
+  display: block;
+  width: 20px;
+  border-radius: 3px;
+  background: #3a3a3a;
+  text-align: center;
+}
+
+.wordmark span:nth-child(1) { width: 26px; font-stretch: 130%; }
+.wordmark span:nth-child(2) { width: 12px; }
+.wordmark span:nth-child(3) { width: 12px; }
+.wordmark span:nth-child(4) { width: 38px; font-stretch: 150%; background: var(--orange); color: #111; }
+.wordmark span:nth-child(5) { width: 24px; font-stretch: 110%; }
+.wordmark span:nth-child(6) { width: auto; padding: 0 0 0 5px; background: none; color: var(--soft); font-weight: 500; }
+
+.top p {
+  color: var(--soft);
+}
+
+.top a {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+
+.install {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 36px;
+  margin-left: auto;
+  padding: 0 12px;
+  border: 1px solid #3d3d3d;
+  border-radius: 5px;
+  background: var(--panel);
+}
+
+.install:hover {
+  border-color: #6a6a6a;
+}
+
+.install code {
+  font: 13px var(--mono);
+}
+
+.install span {
+  min-width: 46px;
+  color: var(--orange);
+  text-align: right;
+}
+
+/* --- Examples ------------------------------------------------------------ */
+
+.rail {
+  grid-area: rail;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 8px;
+  overflow: auto;
+  border-right: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+.rail button {
+  display: grid;
+  flex: 1 1 0;
+  place-content: center;
+  justify-items: center;
+  gap: 7px;
+  min-height: 72px;
+  max-height: 104px;
+  padding: 6px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--soft);
+}
+
+.rail button:hover {
+  background: var(--panel);
+  color: var(--ink);
+}
+
+.rail button[aria-current] {
+  background: var(--raised);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.glyph {
+  width: 54px;
+  height: 36px;
+  overflow: visible;
+  --beat: 2.4s;
+}
+
+.glyph .n { fill: #6e6e6e; }
+.glyph .o { fill: var(--orange); }
+.glyph-yours .o { fill: none; stroke: var(--orange); stroke-width: 3; }
+
+/* Each diagram acts out its rule while it is the current one, hovered or focused. */
+@media (prefers-reduced-motion: no-preference) {
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph rect {
+    animation: var(--beat) cubic-bezier(0.6, 0, 0.2, 1) infinite alternate;
+    transform-box: fill-box;
+  }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-push .o { animation-name: g-right-16; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-push .n1 { animation-name: g-pushed; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-swap .o { animation-name: g-right-24; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-swap .n1 { animation-name: g-left-24; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-fluid .o { animation-name: g-up-22; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-fluid .n2 { animation-name: g-down-11; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-fluid .n4 { animation-name: g-down-11; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-blocking .o { animation-name: g-blocked; animation-direction: normal; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-overlap .o { animation-name: g-over; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-shrink .o { animation-name: g-grow; transform-origin: 0 50%; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-shrink .n1 { animation-name: g-give; transform-origin: 100% 50%; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-screens .o { animation-name: g-screens-o; transform-origin: 0 0; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-screens .n1 { animation-name: g-screens-a; transform-origin: 0 0; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-screens .n2 { animation-name: g-screens-b; transform-origin: 0 0; }
+  .rail button:is([aria-current], :hover, :focus-visible) .glyph-timeline .o { animation-name: g-right-32; animation-timing-function: linear; }
+}
+
+@keyframes g-right-16 { 25% { transform: none; } 75%, 100% { transform: translateX(16px); } }
+@keyframes g-pushed { 32% { transform: none; } 80%, 100% { transform: translateX(16px); } }
+@keyframes g-right-24 { 25% { transform: none; } 75%, 100% { transform: translateX(24px); } }
+@keyframes g-left-24 { 40% { transform: none; } 85%, 100% { transform: translateX(-24px); } }
+@keyframes g-up-22 { 25% { transform: none; } 75%, 100% { transform: translateY(-22px); } }
+@keyframes g-down-11 { 38% { transform: none; } 85%, 100% { transform: translateY(11px); } }
+@keyframes g-blocked { 0%, 20% { transform: none; } 45%, 52% { transform: translateX(17px); } 66%, 100% { transform: none; } }
+@keyframes g-over { 25% { transform: none; } 75%, 100% { transform: translate(14px, 5px); } }
+@keyframes g-grow { 25% { transform: none; } 75%, 100% { transform: scaleX(1.5); } }
+@keyframes g-give { 25% { transform: none; } 75%, 100% { transform: scaleX(0.5); } }
+@keyframes g-screens-o { 25% { transform: none; } 75%, 100% { transform: translate(12px, -5px) scale(1.1, 0.7); } }
+@keyframes g-screens-a { 25% { transform: none; } 75%, 100% { transform: translate(-11px, 5px) scaleY(0.8); } }
+@keyframes g-screens-b { 25% { transform: none; } 75%, 100% { transform: translate(-11px, 4px) scaleY(0.8); } }
+@keyframes g-right-32 { to { transform: translateX(32px); } }
+
+/* --- Work ---------------------------------------------------------------- */
+
+.work {
+  grid-area: work;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+}
+
+.intro {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 2px 24px;
+  padding: 18px 28px 6px;
+}
+
+.intro h2 {
+  grid-column: 1 / -1;
+  font: 850 52px/0.95 var(--display);
+  font-stretch: 150%;
+  letter-spacing: -0.02em;
+}
+
+.intro p {
+  color: var(--soft);
+  font-size: 16px;
+}
+
+.intro b {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.history {
+  display: flex;
+  gap: 6px;
+}
+
+:is(.history, .tray, .screens-sizes, .transport-steps) button {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid #3a3a3a;
+  border-radius: 5px;
+  background: none;
+  white-space: nowrap;
+}
+
+:is(.history, .tray, .screens-sizes, .transport-steps) button:hover:not(:disabled) {
+  border-color: #7a7a7a;
+}
+
+:is(.history, .tray, .screens-sizes, .transport-steps) button[aria-pressed="true"] {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.playground button:disabled {
+  color: #6a6a6a;
+  cursor: default;
+}
+
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  min-height: 0;
+  padding: 12px 28px 0;
+}
+
+.stage-fit {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow-x: clip;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+
+/* A dot where every cell starts, so the grid is there before anything moves. */
+.board {
+  --pitch: calc(var(--cell) + var(--gap));
+  position: relative;
+  border-radius: 8px;
+  background-image: radial-gradient(circle at 1.5px 1.5px, #3a3a3a 1.2px, transparent 1.8px);
+  background-size: var(--pitch) var(--pitch);
+  background-position: calc(var(--gap) / 2 - 1.5px) calc(var(--gap) / 2 - 1.5px);
+}
+
+/* The engine sizes itself to its content; here the whole board takes drops, and the cells
+   it draws while a tile moves stop at the edge of the board. */
+.board > .grid-engine {
+  min-height: var(--board-height) !important;
+}
+
+.board .grid-engine-background {
+  max-height: var(--board-height);
+  overflow: hidden;
+}
+
+.tile {
+  width: 100%;
+  height: 100%;
+}
+
+.t {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+}
+
+/* Tiles that had to react stand out while the gesture lasts. */
+.tile[data-moved] .t {
+  filter: brightness(1.32);
+}
+
+/* Paper is already white. */
+.board-shrink .tile[data-moved] .t {
+  filter: none;
+}
+
+.caption {
+  min-height: 48px;
+  padding: 14px 28px;
+  color: var(--soft);
+  font: 13px/20px var(--mono);
+  white-space: pre-wrap;
+}
+
+.caption[data-done] {
+  color: var(--orange);
+  font: 700 20px/20px var(--display);
+}
+
+.tray {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-top: 14px;
+}
+
+.tray-pieces button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  cursor: grab;
+  touch-action: none;
+}
+
+.tray-pieces i {
+  border-radius: 2px;
+  background: #9a9a9a;
+}
+
+.tray-pieces button:hover i {
+  background: var(--orange);
+}
+
+/* --- Rules and code ------------------------------------------------------ */
+
+.side {
+  grid-area: side;
+  display: grid;
+  grid-template-rows: auto minmax(180px, 1fr);
+  min-height: 0;
+  border-left: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.side:not(:has(.rules)) {
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.rules {
+  display: grid;
+  gap: 13px;
+  max-height: 58vh;
+  padding: 16px 18px;
+  overflow: auto;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: thin;
+}
+
+.rules-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.choice {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice legend {
+  padding: 0 0 6px;
+  color: var(--soft);
+}
+
+.choice > div {
+  display: flex;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #0c0c0c;
+}
+
+.choice label {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.choice span {
+  display: grid;
+  place-items: center;
+  min-height: 32px;
+  padding: 0 5px;
+  background: var(--raised);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.choice label:hover span {
+  background: #303030;
+}
+
+.choice input:checked + span {
+  background: #dedede;
+  color: #111;
+  font-weight: 700;
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--orange);
+  outline-offset: -2px;
+}
+
+.range {
+  display: grid;
+  grid-template-columns: 78px 1fr 52px;
+  align-items: center;
+  gap: 10px;
+}
+
+.range label {
+  color: var(--soft);
+}
+
+.range input {
+  width: 100%;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  cursor: pointer;
+}
+
+.range output {
+  font: 13px var(--mono);
+  text-align: right;
+}
+
+.rules details {
+  display: grid;
+}
+
+.rules summary {
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.rules summary:hover {
+  color: var(--orange);
+}
+
+.rules details[open] > :not(summary) {
+  margin-top: 12px;
+}
+
+.switches {
+  display: grid;
+  gap: 4px;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 28px;
+  cursor: pointer;
+}
+
+.switch input {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+}
+
+.code {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+}
+
+.code header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+}
+
+.code h2 {
+  font: 700 15px/1.2 var(--text);
+}
+
+.code pre {
+  position: relative;
+  padding: 0 0 20px;
+  overflow: auto;
+  color: #c2c2c2;
+  font: 12.5px/1.6 var(--mono);
+  tab-size: 2;
+  scrollbar-width: thin;
+}
+
+.code code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font: inherit;
+}
+
+.code-line {
+  display: block;
+  padding: 0 18px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 20px;
+}
+
+.code-word { color: #929292; }
+.code-note { color: #929292; }
+.code-text { color: #fff; }
+.code-number { color: #ffbd66; }
+
+/* --- Screens ------------------------------------------------------------- */
+
+.screens {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 14px;
+  min-width: 0;
+  min-height: 0;
+}
+
+.screens-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.screens-sizes output {
+  min-width: 170px;
+  color: var(--soft);
+  font: 13px var(--mono);
+}
+
+.window {
+  position: relative;
+  justify-self: center;
+  height: fit-content;
+  max-height: 100%;
+  border: 1px solid #444;
+  border-radius: 10px;
+  background: #0b0b0b;
+}
+
+.window-page {
+  height: 100%;
+  max-height: inherit;
+  overflow-x: clip;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.window-edge {
+  position: absolute;
+  top: 0;
+  right: -22px;
+  bottom: 0;
+  width: 24px;
+  border-radius: 8px;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.window-edge::after {
+  position: absolute;
+  top: calc(50% - 32px);
+  right: 9px;
+  width: 6px;
+  height: 64px;
+  border-radius: 3px;
+  background: var(--orange);
+  content: "";
+}
+
+/* --- Timeline ------------------------------------------------------------ */
+
+.timeline {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 16px;
+  min-height: 0;
+}
+
+.board-timeline .tl-tile {
+  border-radius: 5px;
+}
+
+.transport {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.transport input {
+  width: 100%;
+  height: 28px;
+  margin: 0;
+}
+
+.transport-steps {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 2;
+  gap: 6px;
+}
+
+/* --- Tiles: rack --------------------------------------------------------- */
+
+.t-module {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 6px;
+  padding: 8px 10px 10px;
+  background: #2b2b2b;
+  box-shadow: inset 0 1px #474747;
+  color: #dcdcdc;
+}
+
+.t-module-name {
+  overflow: hidden;
+  font: 650 12px/14px var(--text);
+  white-space: nowrap;
+}
+
+.t-module-body {
+  min-width: 0;
+  min-height: 0;
+}
+
+.t-hero {
+  background: var(--orange);
+  box-shadow: none;
+  color: #111;
+}
+
+.t-wave {
+  width: 100%;
+  height: 100%;
+  border-radius: 3px;
+  background: #16100a;
+}
+
+.t-wave path {
+  fill: none;
+  stroke: var(--orange);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.t-knobs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(26px, 1fr));
+  gap: 6px;
+  height: 100%;
+}
+
+.t-knobs i {
+  justify-self: center;
+  align-self: center;
+  width: min(100%, 38px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(#e2e2e2, #e2e2e2) 50% 12% / 3px 34% no-repeat #111;
+}
+
+.t-tape {
+  display: grid;
+  grid-template-columns: 1fr 0.5fr 1fr;
+  align-items: center;
+  justify-items: center;
+  height: 100%;
+  border-radius: 4px;
+  background: #151515;
+}
+
+.t-tape i {
+  height: min(74%, 62px);
+  aspect-ratio: 1;
+  border: 5px solid #8d8d8d;
+  border-radius: 50%;
+  background:
+    linear-gradient(#8d8d8d, #8d8d8d) center / 3px 100% no-repeat,
+    linear-gradient(#8d8d8d, #8d8d8d) center / 100% 3px no-repeat,
+    #1f1f1f;
+}
+
+.t-tape b {
+  width: 100%;
+  height: 3px;
+  background: #555;
+}
+
+.t-grille {
+  height: 100%;
+  border-radius: 4px;
+  background: radial-gradient(circle, #0a0a0a 2.4px, transparent 3px) center / 11px 11px #3d3d3d;
+}
+
+.t-faders {
+  display: flex;
+  justify-content: space-around;
+  height: 100%;
+}
+
+.t-faders i {
+  position: relative;
+  width: 4px;
+  border-radius: 2px;
+  background: #0f0f0f;
+}
+
+.t-faders i::after {
+  position: absolute;
+  top: var(--level);
+  left: -8px;
+  width: 20px;
+  height: 11px;
+  border-radius: 2px;
+  background: linear-gradient(#555 0 0) center / 100% 2px no-repeat #d2d2d2;
+  content: "";
+}
+
+.t-steps,
+.t-pads {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  gap: 3px;
+  height: 100%;
+}
+
+.t-steps i,
+.t-pads i {
+  border-radius: 2px;
+  background: #171717;
+}
+
+.t-steps i[data-on] {
+  background: #bcbcbc;
+}
+
+.t-pads i {
+  background: #555;
+}
+
+.t-jacks {
+  height: 100%;
+  background: radial-gradient(circle, #050505 4px, #a5a5a5 4.6px 7px, transparent 7.6px) center / 26px 26px round;
+}
+
+.t-meter {
+  display: grid;
+  gap: 4px;
+  height: 100%;
+}
+
+.t-meter i {
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, #2b2b2b 7px 9px),
+    linear-gradient(90deg, #d5d5d5 62%, #151515 62%);
+}
+
+.t-meter i + i {
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, #2b2b2b 7px 9px),
+    linear-gradient(90deg, #d5d5d5 48%, #151515 48%);
+}
+
+.t-keys {
+  display: flex;
+  gap: 2px;
+  height: 100%;
+}
+
+.t-keys i {
+  position: relative;
+  flex: 1;
+  border-radius: 0 0 3px 3px;
+  background: #e6e6e6;
+}
+
+.t-keys i[data-sharp]::after {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: -30%;
+  width: 56%;
+  height: 58%;
+  border-radius: 0 0 2px 2px;
+  background: #111;
+  content: "";
+}
+
+.t-keys i:last-child::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .t-tape i { animation: spin 5s linear infinite; }
+  .t-wave path { animation: wave 1.6s linear infinite; }
+  .t-steps i { animation: step 2.4s calc(var(--n) * 0.15s) steps(1) infinite; }
+}
+
+@keyframes spin { to { rotate: 1turn; } }
+@keyframes wave { to { transform: translateX(-100px); } }
+@keyframes step { 0% { box-shadow: 0 0 0 2px #fff; } 6.25%, 100% { box-shadow: none; } }
+
+/* --- Tiles: picture ------------------------------------------------------ */
+
+.t-piece {
+  border-radius: 3px;
+}
+
+.t-piece svg,
+.t-car svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.board-swap {
+  --tiled-item-radius: 3px;
+}
+
+/* --- Tiles: bricks ------------------------------------------------------- */
+
+.board-fluid {
+  --tiled-item-radius: 3px;
+  background-image: none;
+}
+
+/* One stud per cell. The size comes from the tile, so the studs follow any brick. */
+.t-brick {
+  border-radius: 3px;
+  background-image: radial-gradient(circle, rgb(255 255 255 / 0.2) 0 24%, rgb(0 0 0 / 0.22) 25% 30%, transparent 31%) !important;
+  box-shadow: inset 0 -2px rgb(0 0 0 / 0.25);
+}
+
+/* --- Tiles: car park ----------------------------------------------------- */
+
+.board-blocking {
+  outline: 6px solid #4a4a4a;
+  outline-offset: 2px;
+  border-radius: 6px;
+  background-color: #1a1a1a;
+}
+
+.t-car {
+  overflow: visible;
+}
+
+.exit {
+  position: absolute;
+  top: calc(var(--gap) + 2 * var(--pitch) - var(--gap) / 2);
+  right: -9px;
+  width: 8px;
+  height: calc(var(--cell) + var(--gap));
+  background: var(--ground);
+}
+
+.exit::after {
+  position: absolute;
+  top: calc(50% - 14px);
+  left: 16px;
+  color: var(--orange);
+  font: 800 20px/28px var(--display);
+  content: "→";
+}
+
+/* --- Tiles: desk --------------------------------------------------------- */
+
+.board-overlap .t {
+  overflow: visible;
+  box-shadow: 0 5px 14px rgb(0 0 0 / 0.5);
+}
+
+.t-note {
+  container-type: size;
+  background: var(--orange);
+  color: #1c1204;
+  rotate: -2deg;
+}
+
+.board-overlap .t-note { border-radius: 1px 1px 18px 1px; }
+
+.t-note p {
+  padding: 12cqh 9cqw;
+  font: 650 min(11cqw, 15cqh) / 1.35 var(--display);
+  font-stretch: 78%;
+}
+
+.t-letter {
+  display: grid;
+  align-content: start;
+  gap: 0.7em;
+  padding: 26px 24px;
+  background: #e4e4e4;
+  color: #222;
+  font: 14px/1.5 Georgia, "Times New Roman", serif;
+}
+
+.board-overlap .t-letter { overflow: hidden; border-radius: 2px; }
+
+.t-photo {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 6px;
+  padding: 10px 10px 8px;
+  background: #f3f3f3;
+  color: #333;
+  rotate: 1.5deg;
+}
+
+.board-overlap .t-photo { border-radius: 2px; }
+
+.t-photo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.t-photo span {
+  overflow: hidden;
+  font: 550 13px/18px var(--display);
+  font-stretch: 80%;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.t-ticket {
+  container-type: size;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  background: #8b8b8b;
+  color: #111;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent 11px, #000 11.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 11px, #000 11.5px) right / 51% 100% no-repeat;
+  mask: radial-gradient(circle at 0 50%, transparent 11px, #000 11.5px) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 11px, #000 11.5px) right / 51% 100% no-repeat;
+}
+
+.t-ticket b {
+  font: 850 min(12cqw, 40cqh) / 1 var(--display);
+  font-stretch: 120%;
+}
+
+.t-ticket span {
+  font-size: max(11px, min(4.4cqw, 13cqh));
+}
+
+.t-cassette {
+  padding: 7%;
+  background: #353535;
+}
+
+.t-cassette div {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 8px;
+  height: 100%;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: #c9c9c9;
+  color: #111;
+}
+
+.t-cassette span {
+  overflow: hidden;
+  font: 550 13px/18px var(--display);
+  font-stretch: 76%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.t-cassette p {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 68%;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0 8%;
+  border-radius: 99px;
+  background: #1b1b1b;
+}
+
+.t-cassette i {
+  height: 66%;
+  aspect-ratio: 1;
+  border: 3px solid #e8e8e8;
+  border-radius: 50%;
+  background: conic-gradient(#e8e8e8 0 8%, #1b1b1b 0 25%, #e8e8e8 0 33%, #1b1b1b 0 50%, #e8e8e8 0 58%, #1b1b1b 0 75%, #e8e8e8 0 83%, #1b1b1b 0);
+}
+
+.t-coin {
+  container-type: size;
+  display: grid;
+  place-items: center;
+  background: #b8b8b8;
+  color: #4a4a4a;
+  font: 850 20px/1 var(--display);
+}
+
+.board-overlap .t-coin {
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 4px #9c9c9c, 0 4px 9px rgb(0 0 0 / 0.5);
+}
+
+.board-overlap .t-key {
+  box-shadow: none;
+}
+
+.t-key svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 4px rgb(0 0 0 / 0.5));
+}
+
+/* --- Tiles: front page --------------------------------------------------- */
+
+.board-shrink {
+  --tiled-item-radius: 0px;
+  --tiled-drop-radius: 0px;
+  border-radius: 0;
+  background: #dcdcdc;
+}
+
+.board-shrink .t {
+  border-radius: 0;
+  background: #dcdcdc;
+  color: #161616;
+}
+
+.t-masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 6px;
+  border-block: 3px double #161616;
+}
+
+.t-masthead :is(b, span) {
+  white-space: nowrap;
+}
+
+.t-masthead b {
+  font: 850 clamp(22px, 3.1vw, 48px) / 1 var(--display);
+  font-stretch: 150%;
+  letter-spacing: -0.02em;
+}
+
+.board-shrink .grid-engine-static { opacity: 1; }
+.board-shrink .grid-engine-static::after { display: none; }
+
+.t-press {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 4px;
+}
+
+.t-press svg {
+  width: 100%;
+  height: 100%;
+}
+
+.t-press span {
+  overflow: hidden;
+  font: italic 13px/18px Georgia, "Times New Roman", serif;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.t-story {
+  container-type: inline-size;
+  padding: 2px 6px 0;
+  border-top: 2px solid #161616;
+  font: 16px/1.42 Georgia, "Times New Roman", serif;
+}
+
+/* A tile that got too short fades out instead of cutting a line in half. */
+.t-story:not(.t-wanted) {
+  -webkit-mask: linear-gradient(#000 calc(100% - 20px), transparent);
+  mask: linear-gradient(#000 calc(100% - 20px), transparent);
+}
+
+.t-story h3 {
+  margin: 5px 0 6px;
+  font: 800 19px/1.05 var(--display);
+  font-stretch: 92%;
+  text-wrap: balance;
+}
+
+.t-lead h3 {
+  font-size: clamp(20px, 8.4cqw, 50px);
+  font-stretch: 100%;
+}
+
+.t-story p + p {
+  text-indent: 1.2em;
+}
+
+.t-weather b {
+  font: 850 clamp(34px, 30cqw, 76px) / 1 var(--display);
+}
+
+.t-wanted {
+  outline: 2px solid #161616;
+  outline-offset: -2px;
+  padding: 8px 12px;
+}
+
+.t-wanted b {
+  font: 750 17px/1.2 var(--display);
+}
+
+/* --- Tiles: player ------------------------------------------------------- */
+
+.window .t {
+  background: #242424;
+}
+
+.t-cover svg {
+  width: 100%;
+  height: 100%;
+}
+
+.t-now {
+  container-type: size;
+  display: grid;
+  align-content: center;
+  padding: 0 16px;
+}
+
+.t-now b {
+  font: 850 min(13cqw, 34cqh) / 1.05 var(--display);
+  font-stretch: 125%;
+}
+
+.t-now span {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.t-queue {
+  display: grid;
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 2px;
+  padding: 10px 6px;
+}
+
+.t-queue span {
+  overflow: hidden;
+  padding: 6px 10px;
+  border-radius: 4px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.t-queue [data-now] {
+  background: #3a3a3a;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.t-lyrics {
+  container-type: size;
+  display: grid;
+  align-content: center;
+  gap: 4px;
+  padding: 12px 16px;
+  color: #8f8f8f;
+}
+
+.t-lyrics p {
+  font: 650 clamp(12px, 7.4cqw, 17px) / 1.3 var(--display);
+}
+
+.t-lyrics p:nth-child(2) {
+  color: #fff;
+}
+
+.t-controls,
+.t-volume {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 18px;
+}
+
+.t-controls svg {
+  flex: none;
+  width: 96px;
+  fill: #e6e6e6;
+  stroke: #e6e6e6;
+  stroke-width: 2;
+}
+
+.t-controls i,
+.t-volume i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--orange) 34%, #4a4a4a 34%);
+}
+
+.t-volume i {
+  background: linear-gradient(90deg, #dcdcdc 70%, #4a4a4a 70%);
+}
+
+/* --- Tiles: yours -------------------------------------------------------- */
+
+.t-plain {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 10px 12px;
+  color: #111;
+}
+
+.t-plain b {
+  font: 850 26px/1 var(--display);
+}
+
+.t-plain span {
+  font: 13px var(--mono);
+}
+
+/* --- Smaller windows ----------------------------------------------------- */
+
+@media (max-width: 1180px) {
+  .playground {
+    grid-template: 60px auto auto / 108px minmax(0, 1fr);
+    grid-template-areas: "top top" "rail work" "side side";
+    height: auto;
+    min-height: 100dvh;
+  }
+
+  .top p { display: none; }
+
+  .work { height: calc(100dvh - 60px); }
+
+  .side {
+    grid-template: none / minmax(300px, 1fr) minmax(0, 1.4fr);
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .rules { max-height: none; border: 0; }
+  .code pre { max-height: 560px; }
+}
+
+@media (max-width: 760px) {
+  .playground {
+    display: block;
+    padding-bottom: 32px;
+  }
+
+  .top {
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 12px 16px;
+    border: 0;
+  }
+
+  .install { order: 3; width: 100%; min-height: 44px; margin: 0; }
+  .install span { margin-left: auto; }
+  .top a { margin-left: auto; }
+
+  .rail {
+    flex-direction: row;
+    padding: 6px 12px;
+    border-block: 1px solid var(--line);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+
+  .rail button { flex: 0 0 78px; scroll-snap-align: center; }
+
+  /* The board comes right after the text; its buttons go below it, near the thumb. */
+  .work { display: flex; flex-direction: column; height: auto; }
+
+  .intro { display: contents; }
+  .intro h2 { margin: 18px 16px 6px; font-size: 38px; }
+  .intro p { margin: 0 16px; font-size: 15px; }
+  .history { order: 1; padding: 0 16px 18px; }
+
+  /* Let a growing board extend the page instead of capturing the first swipe. */
+  .stage { padding: 14px 22px 0; }
+  .stage-fit { min-height: min(62vh, 520px); overflow-y: visible; }
+  .screens { min-height: 480px; }
+  .screens-sizes output { width: 100%; text-align: center; }
+  .timeline .stage-fit { min-height: 0; height: 300px; }
+
+  .caption { padding: 12px 16px; }
+
+  :is(.history, .tray, .screens-sizes, .transport-steps) button { min-height: 44px; }
+
+  .side { display: block; }
+  .choice > div { flex-wrap: wrap; }
+  .choice span { min-height: 44px; }
+  .range input { height: 44px; }
+  .switch { min-height: 44px; }
+  .code .solid { min-height: 44px; }
+  .code pre { max-height: 60vh; }
+
+  .t-module { padding: 5px 7px 7px; gap: 4px; }
+  .t-masthead { justify-content: center; }
+  .t-masthead span { display: none; }
+  .t-masthead b { font-size: min(6.6vw, 27px); }
+  .t-story { font-size: 12.5px; }
+  .t-story h3 { font-size: 16px; }
+  .t-lead h3 { font-size: 24px; }
+  .t-letter { padding: 14px 12px; font-size: 12px; }
+}

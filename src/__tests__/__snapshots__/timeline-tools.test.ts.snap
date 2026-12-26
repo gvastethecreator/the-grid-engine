@@ -1,0 +1,250 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`describeTimeline > summarizes the spike fixture 1`] = `
+"5 tiles, 4 steps, 4346 ms, loops. Grid: 12 columns, rows 60 px, gaps 12×12 px. Poster: s3.
+Tiles: a "A · Revenue", b "B · Users", c "C · Latency", d "D · Errors", e "E · New".
+s0 "Start": 0–400 ms
+  - shows a (0,0) 4×2, b (4,0) 4×2, c (8,0) 4×2, d (0,2) 6×2
+  - hidden: e
+s1 "Move A down-right": 400–1100 ms, then holds 300 ms
+  - a moves (0,0)→(6,2): +0 ms, 700 ms, ease-in-out
+s2 "Resize B (spring)": 1400–2326 ms, then holds 300 ms
+  - a moves (6,2)→(8,2): +0 ms, 500 ms, ease-out
+  - b moves (4,0)→(0,0) and resizes 4×2→8×2: +0 ms, 926 ms, spring (stiffness 170, damping 12)
+  - d resizes 6×2→8×3: +0 ms, 926 ms, spring (stiffness 170, damping 12)
+s3 "Reorder C/D, E enters": 2626–3746 ms, then holds 600 ms
+  - a moves (8,2)→(0,0): +0 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)
+  - b moves (0,0)→(4,0): +80 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)
+  - c moves (8,0)→(0,2) and resizes 4×2→6×3: +160 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)
+  - d moves (0,2)→(6,2) and resizes 8×3→6×2: +240 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)
+  - e enters (fade) at (6,4) 6×1: +320 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)"
+`;
+
+exports[`renderTimelineReview > renders the fixture review page 1`] = `
+"<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timeline review: 5-tile demo</title>
+<style>
+/* Colors come from the text color, so the page reads on a light or dark host and in either system theme. */
+:root{color-scheme:light dark;--muted:color-mix(in srgb,currentColor 68%,transparent);--line:color-mix(in srgb,currentColor 22%,transparent);--stage:color-mix(in srgb,currentColor 8%,transparent);--accent:#3d74e0}
+body{margin:0;font:15px/1.5 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:1.6rem;line-height:1.25;margin:4px 0 8px}
+h2{font-size:1.15rem;margin:32px 0 12px}
+p,li{overflow-wrap:anywhere}
+.tl-eyebrow{margin:0;font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tl-lede,.tl-muted{color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tl-stage{background:var(--stage);border-radius:8px}
+.tl-tile{padding:8px;border-radius:6px;color:#fff;background:#556070;display:flex;flex-direction:column;gap:2px;overflow:hidden;font-size:13px;line-height:1.3}
+.tl-tile::before{content:attr(data-tile);font:600 11px/1.2 ui-monospace,monospace;opacity:.8}
+.tl-tile>*{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-tile span{opacity:.85;font-size:12px}
+.tl-tile img{max-width:100%;min-height:0;object-fit:cover}
+.tl-controls{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px}
+.tl-controls button{min-height:32px;min-width:72px;font:inherit}
+.tl-controls input{flex:1 1 160px;min-width:0}
+.tl-controls output{white-space:nowrap;font-variant-numeric:tabular-nums}
+.tl-steps{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.tl-steps a{display:inline-block;padding:3px 10px;min-height:24px;border:1px solid var(--line);border-radius:999px;color:inherit;text-decoration:none;white-space:nowrap}
+.tl-steps a[aria-current]{border-color:var(--accent);color:var(--accent)}
+.tl-cast{display:flex;flex-wrap:wrap;gap:8px 16px;padding:0;list-style:none}
+.tl-cast li{display:flex;gap:6px;align-items:center;min-width:0}
+.tl-swatch{flex:none;width:12px;height:12px;border-radius:3px;background:#556070}
+code{font:600 .9em ui-monospace,monospace}
+.tl-frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin:0;padding:0;list-style:none}
+.tl-frames li{min-width:0}
+.tl-frame{display:block;position:relative;background:var(--stage);border-radius:6px;overflow:hidden}
+.tl-box{position:absolute;box-sizing:border-box;padding:1px 4px;border-radius:3px;background:#556070;color:#fff;font:600 10px/1.2 ui-monospace,monospace;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-changed{outline:2px solid var(--accent);outline-offset:-2px}
+.tl-gone{background:transparent;border:1px dashed var(--muted);color:var(--muted)}
+.tl-bp{margin:0 0 8px}
+.tl-bp figcaption{font-size:.8rem;color:var(--muted)}
+.tl-frames h3{font-size:1rem;margin:8px 0 0}
+.tl-frames p{margin:2px 0;font-size:.9rem}
+.tl-frames ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85rem;background:var(--stage);padding:12px;border-radius:6px}
+.tl-stage{position:relative;height:372px}
+.tl-tile{position:absolute;box-sizing:border-box;animation-duration:4346ms;animation-iteration-count:infinite;animation-fill-mode:both}
+@media (prefers-reduced-motion: reduce){.tl-stage:not(.tl-play) .tl-tile{animation:none}}
+.tl-t0{background:#3b6fd8;opacity:1;z-index:0;left:12px;top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1);animation-name:tl-k0}
+@keyframes tl-k0{
+0%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+9.2039%{animation-timing-function:ease-in-out;opacity:1;z-index:0;left:12px;top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+25.3106%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(50% + 6px);top:156px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+32.2135%{animation-timing-function:ease-out;opacity:1;z-index:0;left:calc(50% + 6px);top:156px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+43.7184%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(66.667% + 4px);top:156px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+60.4234%{animation-timing-function:cubic-bezier(0.65, 0, 0.35, 1);opacity:1;z-index:0;left:calc(66.667% + 4px);top:156px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+78.8311%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+100%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+}
+.tl-t1{background:#2f9e6e;opacity:1;z-index:0;left:calc(33.333% + 8px);top:12px;width:calc(66.667% - 20px);height:132px;transform:scale(1);animation-name:tl-k1}
+@keyframes tl-k1{
+0%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(33.333% + 8px);top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+32.2135%{animation-timing-function:cubic-bezier(0.22, 1, 0.36, 1);animation-timing-function:linear(0, 0.1069 4.17%, 0.3513 8.33%, 0.6338 12.5%, 0.8842 16.67%, 1.0648 20.83%, 1.1656 25%, 1.1962 29.17%, 1.1766 33.33%, 1.1292 37.5%, 1.0737 41.67%, 1.0242 45.83%, 0.9882 50%, 0.9679 54.17%, 0.9615 58.33%, 0.9651 62.5%, 0.9743 66.67%, 0.9852 70.83%, 0.995 75%, 1.0021 79.17%, 1.0062 83.33%, 1.0075 87.5%, 1.0069 91.67%, 1.0051 95.83%, 1);opacity:1;z-index:0;left:calc(33.333% + 8px);top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+53.5205%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:12px;width:calc(66.667% - 20px);height:132px;transform:scale(1)}
+62.2642%{animation-timing-function:cubic-bezier(0.65, 0, 0.35, 1);opacity:1;z-index:0;left:12px;top:12px;width:calc(66.667% - 20px);height:132px;transform:scale(1)}
+80.6719%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(33.333% + 8px);top:12px;width:calc(66.667% - 20px);height:132px;transform:scale(1)}
+100%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(33.333% + 8px);top:12px;width:calc(66.667% - 20px);height:132px;transform:scale(1)}
+}
+.tl-t2{background:#c2563a;opacity:1;z-index:0;left:12px;top:156px;width:calc(50% - 18px);height:204px;transform:scale(1);animation-name:tl-k2}
+@keyframes tl-k2{
+0%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(66.667% + 4px);top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+64.1049%{animation-timing-function:cubic-bezier(0.65, 0, 0.35, 1);opacity:1;z-index:0;left:calc(66.667% + 4px);top:12px;width:calc(33.333% - 16px);height:132px;transform:scale(1)}
+82.5127%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:156px;width:calc(50% - 18px);height:204px;transform:scale(1)}
+100%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:156px;width:calc(50% - 18px);height:204px;transform:scale(1)}
+}
+.tl-t3{background:#8a4fc8;opacity:1;z-index:0;left:calc(50% + 6px);top:156px;width:calc(50% - 18px);height:132px;transform:scale(1);animation-name:tl-k3}
+@keyframes tl-k3{
+0%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:156px;width:calc(50% - 18px);height:132px;transform:scale(1)}
+32.2135%{animation-timing-function:cubic-bezier(0.22, 1, 0.36, 1);animation-timing-function:linear(0, 0.1069 4.17%, 0.3513 8.33%, 0.6338 12.5%, 0.8842 16.67%, 1.0648 20.83%, 1.1656 25%, 1.1962 29.17%, 1.1766 33.33%, 1.1292 37.5%, 1.0737 41.67%, 1.0242 45.83%, 0.9882 50%, 0.9679 54.17%, 0.9615 58.33%, 0.9651 62.5%, 0.9743 66.67%, 0.9852 70.83%, 0.995 75%, 1.0021 79.17%, 1.0062 83.33%, 1.0075 87.5%, 1.0069 91.67%, 1.0051 95.83%, 1);opacity:1;z-index:0;left:12px;top:156px;width:calc(50% - 18px);height:132px;transform:scale(1)}
+53.5205%{animation-timing-function:linear;opacity:1;z-index:0;left:12px;top:156px;width:calc(66.667% - 20px);height:204px;transform:scale(1)}
+65.9457%{animation-timing-function:cubic-bezier(0.65, 0, 0.35, 1);opacity:1;z-index:0;left:12px;top:156px;width:calc(66.667% - 20px);height:204px;transform:scale(1)}
+84.3534%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(50% + 6px);top:156px;width:calc(50% - 18px);height:132px;transform:scale(1)}
+100%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(50% + 6px);top:156px;width:calc(50% - 18px);height:132px;transform:scale(1)}
+}
+.tl-t4{background:#b8862b;opacity:1;z-index:0;left:calc(50% + 6px);top:300px;width:calc(50% - 18px);height:60px;transform:scale(1);animation-name:tl-k4}
+@keyframes tl-k4{
+0%{animation-timing-function:linear;opacity:0;z-index:0;left:calc(50% + 6px);top:300px;width:calc(50% - 18px);height:60px;transform:scale(1)}
+67.7865%{animation-timing-function:cubic-bezier(0.65, 0, 0.35, 1);opacity:0;z-index:0;left:calc(50% + 6px);top:300px;width:calc(50% - 18px);height:60px;transform:scale(1)}
+86.1942%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(50% + 6px);top:300px;width:calc(50% - 18px);height:60px;transform:scale(1)}
+100%{animation-timing-function:linear;opacity:1;z-index:0;left:calc(50% + 6px);top:300px;width:calc(50% - 18px);height:60px;transform:scale(1)}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="tl-eyebrow">Timeline review</p>
+<h1>Timeline review: 5-tile demo</h1>
+<p class="tl-lede">5 tiles, 4 steps, 4346 ms, loops. Grid: 12 columns, rows 60 px, gaps 12×12 px. Poster: s3.</p>
+</header>
+<h2>Preview</h2>
+<div class="tl-stage">
+<div class="tl-tile tl-t0" data-tile="a"><strong>A · Revenue</strong><span>move</span></div>
+<div class="tl-tile tl-t1" data-tile="b"><strong>B · Users</strong><span>resize</span></div>
+<div class="tl-tile tl-t2" data-tile="c"><strong>C · Latency</strong><span>reorder</span></div>
+<div class="tl-tile tl-t3" data-tile="d"><strong>D · Errors</strong><span>reorder</span></div>
+<div class="tl-tile tl-t4" data-tile="e"><strong>E · New</strong><span>enters at step 3</span></div>
+</div>
+<div class="tl-controls">
+<button type="button" id="tl-toggle">Pause</button>
+<input id="tl-scrub" type="range" min="0" max="4346" step="10" value="0" aria-label="Timeline position">
+<output id="tl-time" for="tl-scrub">0 ms</output>
+</div>
+<script>
+(function () {
+  var total = 4346, loop = true, steps = [[0,"s0"],[400,"s1"],[1400,"s2"],[2626,"s3"]], current;
+  var stage = document.querySelector(".tl-stage");
+  var toggle = document.getElementById("tl-toggle");
+  var scrub = document.getElementById("tl-scrub");
+  var out = document.getElementById("tl-time");
+  var playing = !matchMedia("(prefers-reduced-motion: reduce)").matches, prev, time = 0;
+  function anims() { return stage.getAnimations({ subtree: true }); }
+  function set(next) { playing = next; toggle.textContent = next ? "Pause" : "Play"; }
+  function seek(t) { time = t; anims().forEach(function (a) { a.currentTime = t; }); }
+  function pause() { anims().forEach(function (a) { a.pause(); }); set(false); }
+  function play() { stage.classList.add("tl-play"); anims().forEach(function (a) { a.play(); }); set(true); }
+  set(playing);
+  toggle.addEventListener("click", function () { playing ? pause() : play(); });
+  scrub.addEventListener("input", function () { stage.classList.add("tl-play"); pause(); seek(Number(scrub.value)); });
+  (function tick() {
+    var list = anims(), a = list[0];
+    // A breakpoint change restarts the CSS animations: put them back at their time and state.
+    if (a && prev && a !== prev) list.forEach(function (x) { x.currentTime = time; if (!playing) x.pause(); });
+    prev = a;
+    if (a && a.currentTime != null) {
+      time = a.currentTime;
+      var t = loop ? time % total : Math.min(time, total);
+      var id = "";
+      steps.forEach(function (s) { if (s[0] <= t) id = s[1]; });
+      out.textContent = Math.round(t) + " ms · " + id;
+      if (id !== current) {
+        current = id;
+        document.querySelectorAll("[data-step]").forEach(function (el) {
+          if (el.getAttribute("data-step") === id) el.setAttribute("aria-current", "step");
+          else el.removeAttribute("aria-current");
+        });
+      }
+      if (playing) scrub.value = t;
+      if (a.playState === "finished") set(false);
+    }
+    requestAnimationFrame(tick);
+  })();
+  function fromHash() {
+    var m = location.hash.match(/t=(\\d+)/);
+    if (m) { stage.classList.add("tl-play"); pause(); seek(Number(m[1])); scrub.value = m[1]; }
+  }
+  fromHash();
+  addEventListener("hashchange", function () { fromHash(); stage.scrollIntoView({ block: "nearest" }); });
+})();
+</script>
+<ul class="tl-steps" aria-label="Go to step">
+<li><a href="#t=0" data-step="s0">s0 · Start</a></li>
+<li><a href="#t=1100" data-step="s1">s1 · Move A down-right</a></li>
+<li><a href="#t=2326" data-step="s2">s2 · Resize B (spring)</a></li>
+<li><a href="#t=3746" data-step="s3">s3 · Reorder C/D, E enters</a></li>
+</ul>
+<p class="tl-muted">Each tile shows its id. To ask for a change, name the step and the tile, for example “at s1, a starts later”.</p>
+<h2>Tiles</h2>
+<ul class="tl-cast">
+<li><span class="tl-swatch" style="background:#3b6fd8"></span><code>a</code> A · Revenue</li>
+<li><span class="tl-swatch" style="background:#2f9e6e"></span><code>b</code> B · Users</li>
+<li><span class="tl-swatch" style="background:#c2563a"></span><code>c</code> C · Latency</li>
+<li><span class="tl-swatch" style="background:#8a4fc8"></span><code>d</code> D · Errors</li>
+<li><span class="tl-swatch" style="background:#b8862b"></span><code>e</code> E · New</li>
+</ul>
+<h2>Steps</h2>
+<p class="tl-muted">Each frame is the layout when the step ends. Outlined tiles change in that step; dashed ones leave. Select a frame to see it in the preview.</p>
+<ol class="tl-frames">
+<li id="step-s0">
+<a class="tl-frame" href="#t=0" style="aspect-ratio:1200/372" aria-label="Show s0 in the preview"><span class="tl-box" style="left:1%;top:3.226%;width:32%;height:35.484%;z-index:0;background:#3b6fd8">a</span><span class="tl-box" style="left:34%;top:3.226%;width:32%;height:35.484%;z-index:0;background:#2f9e6e">b</span><span class="tl-box" style="left:67%;top:3.226%;width:32%;height:35.484%;z-index:0;background:#c2563a">c</span><span class="tl-box" style="left:1%;top:41.935%;width:48.5%;height:35.484%;z-index:0;background:#8a4fc8">d</span></a>
+<h3><code>s0</code> Start</h3>
+<p class="tl-muted">0–400 ms</p>
+<ul><li>shows a (0,0) 4×2, b (4,0) 4×2, c (8,0) 4×2, d (0,2) 6×2</li><li>hidden: e</li></ul>
+</li>
+<li id="step-s1">
+<a class="tl-frame" href="#t=1100" style="aspect-ratio:1200/372" aria-label="Show s1 in the preview"><span class="tl-box tl-changed" style="left:50.5%;top:41.935%;width:32%;height:35.484%;z-index:0;background:#3b6fd8">a</span><span class="tl-box" style="left:34%;top:3.226%;width:32%;height:35.484%;z-index:0;background:#2f9e6e">b</span><span class="tl-box" style="left:67%;top:3.226%;width:32%;height:35.484%;z-index:0;background:#c2563a">c</span><span class="tl-box" style="left:1%;top:41.935%;width:48.5%;height:35.484%;z-index:0;background:#8a4fc8">d</span></a>
+<h3><code>s1</code> Move A down-right</h3>
+<p class="tl-muted">400–1100 ms, then holds 300 ms</p>
+<ul><li>a moves (0,0)→(6,2): +0 ms, 700 ms, ease-in-out</li></ul>
+</li>
+<li id="step-s2">
+<a class="tl-frame" href="#t=2326" style="aspect-ratio:1200/372" aria-label="Show s2 in the preview"><span class="tl-box tl-changed" style="left:67%;top:41.935%;width:32%;height:35.484%;z-index:0;background:#3b6fd8">a</span><span class="tl-box tl-changed" style="left:1%;top:3.226%;width:65%;height:35.484%;z-index:0;background:#2f9e6e">b</span><span class="tl-box" style="left:67%;top:3.226%;width:32%;height:35.484%;z-index:0;background:#c2563a">c</span><span class="tl-box tl-changed" style="left:1%;top:41.935%;width:65%;height:54.839%;z-index:0;background:#8a4fc8">d</span></a>
+<h3><code>s2</code> Resize B (spring)</h3>
+<p class="tl-muted">1400–2326 ms, then holds 300 ms</p>
+<ul><li>a moves (6,2)→(8,2): +0 ms, 500 ms, ease-out</li><li>b moves (4,0)→(0,0) and resizes 4×2→8×2: +0 ms, 926 ms, spring (stiffness 170, damping 12)</li><li>d resizes 6×2→8×3: +0 ms, 926 ms, spring (stiffness 170, damping 12)</li></ul>
+</li>
+<li id="step-s3">
+<a class="tl-frame" href="#t=3746" style="aspect-ratio:1200/372" aria-label="Show s3 in the preview"><span class="tl-box tl-changed" style="left:1%;top:3.226%;width:32%;height:35.484%;z-index:0;background:#3b6fd8">a</span><span class="tl-box tl-changed" style="left:34%;top:3.226%;width:65%;height:35.484%;z-index:0;background:#2f9e6e">b</span><span class="tl-box tl-changed" style="left:1%;top:41.935%;width:48.5%;height:54.839%;z-index:0;background:#c2563a">c</span><span class="tl-box tl-changed" style="left:50.5%;top:41.935%;width:48.5%;height:35.484%;z-index:0;background:#8a4fc8">d</span><span class="tl-box tl-changed" style="left:50.5%;top:80.645%;width:48.5%;height:16.129%;z-index:0;background:#b8862b">e</span></a>
+<h3><code>s3</code> Reorder C/D, E enters</h3>
+<p class="tl-muted">2626–3746 ms, then holds 600 ms</p>
+<ul><li>a moves (8,2)→(0,0): +0 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)</li><li>b moves (0,0)→(4,0): +80 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)</li><li>c moves (8,0)→(0,2) and resizes 4×2→6×3: +160 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)</li><li>d moves (0,2)→(6,2) and resizes 8×3→6×2: +240 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)</li><li>e enters (fade) at (6,4) 6×1: +320 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)</li></ul>
+</li>
+</ol>
+<h2>Text summary</h2>
+<pre>5 tiles, 4 steps, 4346 ms, loops. Grid: 12 columns, rows 60 px, gaps 12×12 px. Poster: s3.
+Tiles: a &quot;A · Revenue&quot;, b &quot;B · Users&quot;, c &quot;C · Latency&quot;, d &quot;D · Errors&quot;, e &quot;E · New&quot;.
+s0 &quot;Start&quot;: 0–400 ms
+  - shows a (0,0) 4×2, b (4,0) 4×2, c (8,0) 4×2, d (0,2) 6×2
+  - hidden: e
+s1 &quot;Move A down-right&quot;: 400–1100 ms, then holds 300 ms
+  - a moves (0,0)→(6,2): +0 ms, 700 ms, ease-in-out
+s2 &quot;Resize B (spring)&quot;: 1400–2326 ms, then holds 300 ms
+  - a moves (6,2)→(8,2): +0 ms, 500 ms, ease-out
+  - b moves (4,0)→(0,0) and resizes 4×2→8×2: +0 ms, 926 ms, spring (stiffness 170, damping 12)
+  - d resizes 6×2→8×3: +0 ms, 926 ms, spring (stiffness 170, damping 12)
+s3 &quot;Reorder C/D, E enters&quot;: 2626–3746 ms, then holds 600 ms
+  - a moves (8,2)→(0,0): +0 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)
+  - b moves (0,0)→(4,0): +80 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)
+  - c moves (8,0)→(0,2) and resizes 4×2→6×3: +160 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)
+  - d moves (0,2)→(6,2) and resizes 8×3→6×2: +240 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)
+  - e enters (fade) at (6,4) 6×1: +320 ms, 800 ms, cubic-bezier(0.65, 0, 0.35, 1)</pre>
+</main>
+</body>
+</html>
+"
+`;

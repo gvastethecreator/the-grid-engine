@@ -1,0 +1,225 @@
+{
+  "name": "tiled-engine",
+  "version": "0.1.0",
+  "description": "A React grid for draggable, resizable tiles with keyboard controls, responsive layouts and a standalone TypeScript core.",
+  "keywords": [
+    "accessibility",
+    "dashboard",
+    "drag-and-drop",
+    "grid",
+    "layout",
+    "react",
+    "resize",
+    "responsive",
+    "tiles",
+    "typescript"
+  ],
+  "homepage": "https://github.com/gvastethecreator/tiled-engine#readme",
+  "bugs": {
+    "url": "https://github.com/gvastethecreator/tiled-engine/issues"
+  },
+  "license": "MIT",
+  "author": "GVASTE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gvastethecreator/tiled-engine.git"
+  },
+  "files": [
+    "dist",
+    "docs/agent-guide.md",
+    "docs/api.md",
+    "docs/integration.md",
+    "!docs/README.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "sideEffects": [
+    "*.css"
+  ],
+  "packageManager": "pnpm@12.28.0",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./core": {
+      "import": {
+        "types": "./dist/core.d.ts",
+        "default": "./dist/core.mjs"
+      },
+      "require": {
+        "types": "./dist/core.d.cts",
+        "default": "./dist/core.cjs"
+      }
+    },
+    "./hooks": {
+      "import": {
+        "types": "./dist/hooks.d.ts",
+        "default": "./dist/hooks.mjs"
+      },
+      "require": {
+        "types": "./dist/hooks.d.cts",
+        "default": "./dist/hooks.cjs"
+      }
+    },
+    "./debug": {
+      "import": {
+        "types": "./dist/debug/index.d.ts",
+        "default": "./dist/debug/index.mjs"
+      },
+      "require": {
+        "types": "./dist/debug/index.d.cts",
+        "default": "./dist/debug/index.cjs"
+      }
+    },
+    "./static-grid": {
+      "import": {
+        "types": "./dist/static-grid.d.ts",
+        "default": "./dist/static-grid.mjs"
+      },
+      "require": {
+        "types": "./dist/static-grid.d.cts",
+        "default": "./dist/static-grid.cjs"
+      }
+    },
+    "./timeline": {
+      "import": {
+        "types": "./dist/timeline/index.d.ts",
+        "default": "./dist/timeline/index.mjs"
+      },
+      "require": {
+        "types": "./dist/timeline/index.d.cts",
+        "default": "./dist/timeline/index.cjs"
+      }
+    },
+    "./timeline/tools": {
+      "import": {
+        "types": "./dist/timeline/tools.d.ts",
+        "default": "./dist/timeline/tools.mjs"
+      },
+      "require": {
+        "types": "./dist/timeline/tools.d.cts",
+        "default": "./dist/timeline/tools.cjs"
+      }
+    },
+    "./timeline/gsap": {
+      "import": {
+        "types": "./dist/timeline/gsap.d.ts",
+        "default": "./dist/timeline/gsap.mjs"
+      },
+      "require": {
+        "types": "./dist/timeline/gsap.d.cts",
+        "default": "./dist/timeline/gsap.cjs"
+      }
+    },
+    "./gsap": {
+      "import": {
+        "types": "./dist/animation/gsap-adapter.d.ts",
+        "default": "./dist/animation/gsap-adapter.mjs"
+      },
+      "require": {
+        "types": "./dist/animation/gsap-adapter.d.cts",
+        "default": "./dist/animation/gsap-adapter.cjs"
+      }
+    },
+    "./styles.css": {
+      "import": {
+        "types": "./dist/styles.css.d.ts",
+        "default": "./dist/styles.css"
+      },
+      "require": {
+        "types": "./dist/styles.css.d.cts",
+        "default": "./dist/styles.css"
+      },
+      "default": "./dist/styles.css"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup && tsc --emitDeclarationOnly && node scripts/fix-dts-extensions.mjs",
+    "dev": "tsup --watch",
+    "playground": "vite --config playground/vite.config.ts",
+    "playground:build": "vite build --config playground/vite.config.ts",
+    "playground:preview": "vite preview --config playground/vite.config.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "deps:check": "pnpm outdated",
+    "audit": "pnpm audit --audit-level=high",
+    "verify": "pnpm run test && pnpm run build && node scripts/check-package.mjs",
+    "prepublishOnly": "pnpm run verify"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "esbuild": "0.28.2",
+    "gsap": "^3.15.1",
+    "jsdom": "^31.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^9.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "5.1.2"
+  },
+  "peerDependencies": {
+    "gsap": "^3.15.1",
+    "react": "^18.0.0 || ^19.0.0",
+    "react-dom": "^18.0.0 || ^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "gsap": {
+      "optional": true
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "core": [
+        "dist/core.d.ts"
+      ],
+      "hooks": [
+        "dist/hooks.d.ts"
+      ],
+      "debug": [
+        "dist/debug/index.d.ts"
+      ],
+      "static-grid": [
+        "dist/static-grid.d.ts"
+      ],
+      "timeline": [
+        "dist/timeline/index.d.ts"
+      ],
+      "timeline/tools": [
+        "dist/timeline/tools.d.ts"
+      ],
+      "timeline/gsap": [
+        "dist/timeline/gsap.d.ts"
+      ],
+      "gsap": [
+        "dist/animation/gsap-adapter.d.ts"
+      ],
+      "styles.css": [
+        "dist/styles.css.d.ts"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

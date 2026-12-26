@@ -1,0 +1,113 @@
+/* Shared look for the ?page=acceptance and ?page=perf fixtures: dark like the playground,
+   with visible tiles. Visual only: no size, margin or layout changes that probes measure. */
+.fixture-page {
+  min-height: 100%;
+  box-sizing: border-box;
+  padding: 16px 24px 48px;
+  background: #0b0d10;
+  color: #e8eaed;
+  color-scheme: dark;
+  font: 13px/1.4 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.fixture-page h1 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+.fixture-page h2 {
+  margin: 24px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #a3a3a3;
+}
+.fixture-lede {
+  margin: 0;
+  color: #8a8a8a;
+}
+.fixture-grid {
+  background: #16181d;
+  /* Outline, not border: the transfer hook reads the wrapper rect as the grid origin. */
+  outline: 1px solid #262a31;
+  border-radius: 8px;
+}
+.fixture-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.fixture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.fixture-page button:not(.grid-engine-resize-handle):not(.grid-engine-control-btn) {
+  min-height: 28px;
+  padding: 4px 10px;
+  border: 1px solid #333842;
+  border-radius: 6px;
+  background: #1f232a;
+  color: #e8eaed;
+  font: inherit;
+  cursor: pointer;
+}
+.fixture-page button:not(.grid-engine-resize-handle):not(.grid-engine-control-btn):hover {
+  background: #2a2f38;
+}
+.fixture-page :focus-visible {
+  outline: 2px solid #60a5fa;
+  outline-offset: 2px;
+}
+.fixture-page input {
+  min-height: 24px;
+  max-width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #333842;
+  border-radius: 4px;
+  background: #0b0d10;
+  color: inherit;
+  font: inherit;
+}
+.fixture-page a {
+  color: #93c5fd;
+}
+.fixture-readout {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 2px 12px;
+  margin: 8px 0 0;
+  font: 12px/1.4 ui-monospace, "SF Mono", Consolas, monospace;
+}
+.fixture-readout dt {
+  color: #8a8a8a;
+}
+.fixture-readout dd {
+  margin: 0;
+}
+/* Tiles: the fixtures render plain divs; give them a body so they can be seen. */
+.fixture-grid .grid-engine-item:not(.grid-engine-placeholder) {
+  box-sizing: border-box;
+  overflow: hidden;
+  padding: 4px 6px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font-weight: 600;
+}
+.fixture-grid .grid-engine-item:not(.grid-engine-placeholder):nth-child(3n + 2) {
+  background: #0d9488;
+}
+.fixture-grid .grid-engine-item:not(.grid-engine-placeholder):nth-child(3n) {
+  background: #9333ea;
+}
+.fixture-grid .grid-engine-item input {
+  width: 100%;
+}
+/* The perf fixture keeps tiles flat (no radius) so paint cost stays near the old baseline. */
+.fixture-perf .grid-engine-item:not(.grid-engine-placeholder) {
+  padding: 2px 4px;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 500;
+}
