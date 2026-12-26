@@ -141,13 +141,21 @@ export const useGridItemPointerSession = (handlers: GridItemPointerHandlerRefs) 
     const isActivePointer = (event: PointerEvent) =>
       activePointerIdRef.current !== null && event.pointerId === activePointerIdRef.current;
 
+    let lastMove: PointerEvent | undefined;
     const bundle: PointerListenerBundle = {
       pointerMove: (event) => {
         if (!isActivePointer(event)) return;
+        lastMove = event;
         handlers.dragMove.current?.(event);
       },
       pointerUp: (event) => {
         if (!isActivePointer(event)) return;
+        // A quick release can carry a position the browser never sent as a move.
+        // Only finish an active drag here. A pending press must remain a click.
+        if (dragPhaseRef.current === "active" && lastMove &&
+            (lastMove.clientX !== event.clientX || lastMove.clientY !== event.clientY)) {
+          handlers.dragMove.current?.(event);
+        }
         activePointerIdRef.current = null;
         handlers.dragEnd.current?.(event);
         releaseCapture();

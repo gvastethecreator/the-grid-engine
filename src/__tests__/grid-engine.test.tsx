@@ -802,6 +802,7 @@ describe("GridEngine", () => {
     const onLayoutChange = vi.fn();
     const { container } = render(
       <GridEngine
+        formatAnnouncement={({ itemId, kind }) => `${itemId}: ${kind}`}
         cols={12}
         containerPadding={[0, 0]}
         isResizable={true}
@@ -824,6 +825,7 @@ describe("GridEngine", () => {
 
     await waitFor(() => expect(item).not.toHaveClass("grid-engine-keyboard-active"));
     expect(onLayoutChange).not.toHaveBeenCalled();
+    expect(container.querySelector('[aria-live="polite"]')).toHaveTextContent("a: cancelled");
   });
 
   it("shrinks the neighbor of a keyboard resize with resizeNeighbors shrink", async () => {
@@ -1060,6 +1062,7 @@ describe("GridEngine", () => {
     const onDragStop = vi.fn();
     const { container } = render(
       <GridEngine
+        formatAnnouncement={({ itemId, kind }) => `${itemId}: ${kind}`}
         animateLayoutChanges={false}
         animationEngine="none"
         collisionThrottleMs={0}
@@ -1095,6 +1098,42 @@ describe("GridEngine", () => {
     expect((onDragStop.mock.calls.at(-1)?.[5] as HTMLElement | null)?.getAttribute("role")).toBe(
       "gridcell",
     );
+    expect(container.querySelector('[aria-live="polite"]')).toHaveTextContent("a: accepted");
+  });
+
+  it("swaps at the release position when the last move was still over the source", () => {
+    const onLayoutChange = vi.fn();
+    const layout = [
+      { i: "a", x: 0, y: 0, w: 1, h: 1 },
+      { i: "b", x: 1, y: 0, w: 1, h: 1 },
+    ];
+    const { container } = render(
+      <GridEngine
+        collisionMode="swap"
+        cols={2}
+        compactType={null}
+        containerPadding={[0, 0]}
+        layout={layout}
+        margin={[0, 0]}
+        maxRows={1}
+        onLayoutChange={onLayoutChange}
+        rowHeight={100}
+        width={200}
+      >
+        <div key="a">A</div>
+        <div key="b">B</div>
+      </GridEngine>,
+    );
+    const node = container.querySelector('[data-grid-id="a"]')!;
+    const pointer = { pointerId: 1, clientY: 50, button: 0 };
+    fireEvent.pointerDown(node, { ...pointer, clientX: 50 });
+    fireEvent.pointerMove(window, { ...pointer, clientX: 73 });
+    fireEvent.pointerUp(window, { ...pointer, clientX: 150 });
+    expect(onLayoutChange).toHaveBeenCalledTimes(1);
+    expect(onLayoutChange.mock.calls[0][0]).toEqual(expect.arrayContaining([
+      expect.objectContaining({ i: "a", x: 1 }),
+      expect.objectContaining({ i: "b", x: 0 }),
+    ]));
   });
 
   it("keeps the supplied layout when a controlled host declines a drag proposal", () => {

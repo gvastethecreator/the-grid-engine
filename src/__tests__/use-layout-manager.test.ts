@@ -101,6 +101,34 @@ describe("useLayoutManager", () => {
       expect(full).toMatchObject({ status: "rejected", layout: first.layout });
     });
 
+    it("inserts on an occupied cell without disturbing unrelated overlapping tiles", () => {
+      const layers = [
+        { i: "u", x: 0, y: 0, w: 2, h: 2 },
+        { i: "o", x: 1, y: 1, w: 2, h: 2 },
+      ];
+      const next = insertLayoutItem(
+        { cols: 8, maxRows: 4, collisionMode: "push", compactType: null },
+        [...layers, { i: "c", x: 4, y: 0, w: 1, h: 1 }],
+        { i: "new", x: 4, y: 0, w: 1, h: 1 },
+      );
+      expect(next.status).toBe("applied");
+      expect(next.layout.slice(0, 2)).toEqual(layers);
+      expect(next.layout.find((item) => item.i === "new")).toMatchObject({ x: 4, y: 0 });
+      expect(next.changedIds.sort()).toEqual(["c", "new"]);
+    });
+
+    it.each(["push", "overlap"] as const)("finds a free slot beside overflow in %s mode", (collisionMode) => {
+      const overflow = { i: "a", x: 7, y: 0, w: 3, h: 2 };
+      const next = insertLayoutItem(
+        { cols: 8, maxRows: 4, compactType: null, collisionMode },
+        [overflow],
+        { i: "new", w: 1, h: 1 },
+      );
+      expect(next).toMatchObject({
+        status: "applied", changedIds: ["new"], layout: [overflow, { i: "new", x: 0, y: 0 }],
+      });
+    });
+
     it("compacts vertically after adding when compactType is set", () => {
       // b sits below a; adding a small item should still end up below the stack (vertical compaction)
       const layout: Layout = [

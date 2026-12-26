@@ -73,7 +73,7 @@ import {
   resolveMotionSettings,
   resolveLayoutItemConfig,
 } from "./grid-engine-config-model";
-import { resolveGridItemElement } from "./grid-engine-dom-model";
+import { resolveGridItemElement, yieldsToTransfer } from "./grid-engine-dom-model";
 import { GridItem } from "./grid-item";
 import { normalizeDraggedItemOffset } from "./grid-item-model";
 
@@ -655,6 +655,16 @@ export const GridEngine = React.forwardRef<GridEngineRef, GridEngineProps>(funct
       resolveGridItemElement(itemId, target, containerRef.current),
     [],
   );
+  const announceStop = (callback: GridEngineProps["onDragStop"]): NonNullable<GridEngineProps["onDragStop"]> =>
+    (...args) => {
+      const [, , { i: itemId }, , , element, kind] = args;
+      if (kind === "accepted" || (kind === "cancelled" && !yieldsToTransfer(element, itemId))) {
+        setAnnouncement(
+          formatAnnouncementRef.current?.({ itemId, kind }) ?? `Item ${itemId} change ${kind}`,
+        );
+      }
+      callback?.(...args);
+    };
   const dragTransaction = useInteractionTransaction<{ x: number; y: number }>({
     steps: {
       start: hookDragStart,
@@ -673,7 +683,7 @@ export const GridEngine = React.forwardRef<GridEngineRef, GridEngineProps>(funct
     placeholder: (item) => item ?? dragStateRef.current.placeholder,
     onStart: onDragStart,
     onMove: onDrag,
-    onStop: onDragStop,
+    onStop: announceStop(onDragStop),
   });
   const resizeTransaction = useInteractionTransaction<{ w: number; h: number; x: number; y: number }>({
     steps: {
@@ -691,7 +701,7 @@ export const GridEngine = React.forwardRef<GridEngineRef, GridEngineProps>(funct
     placeholder: () => null,
     onStart: onResizeStart,
     onMove: onResize,
-    onStop: onResizeStop,
+    onStop: announceStop(onResizeStop),
   });
 
   // Handle item lock toggle

@@ -2,6 +2,7 @@
  * Tests for collision detection and layout utilities
  */
 import { describe, expect, it } from "vitest";
+import { resolveGridResize } from "../hooks/grid-layout-resize-model";
 import type { Layout, LayoutItem } from "../types";
 import {
   adaptiveSwapElements,
@@ -1070,6 +1071,40 @@ describe("collision utilities", () => {
   }); // moveElement static collision
 
   describe("accepted resize results", () => {
+    it("previews a stretch without separating unrelated layers", () => {
+      const layers = [
+        { i: "u", x: 0, y: 0, w: 2, h: 2 },
+        { i: "o", x: 1, y: 1, w: 2, h: 2 },
+      ];
+      const target = { x: 4, y: 0, w: 2, h: 2 };
+      const result = resolveGridResize({
+        phase: "frame",
+        policy: { cols: 8, maxRows: 4, compactType: null, collisionMode: "push", resizeNeighbors: "shrink" },
+        originalLayout: [...layers, { i: "c", x: 4, y: 0, w: 1, h: 1 }],
+        itemId: "c",
+        target,
+      });
+      expect(result).toMatchObject({
+        status: "applied", changedIds: ["c"], layout: [...layers, { i: "c", ...target }],
+      });
+    });
+
+    it("commits a resize without pulling an unrelated tile inside the grid", () => {
+      const overflow = { i: "a", x: 7, y: 0, w: 3, h: 2 };
+      const target = { x: 4, y: 2, w: 2, h: 2 };
+      const result = resolveGridResize({
+        phase: "stop",
+        policy: { cols: 8, maxRows: 4, compactType: null, collisionMode: "push", resizeNeighbors: "shrink" },
+        originalLayout: [overflow, { i: "c", x: 4, y: 3, w: 1, h: 1 }],
+        itemId: "c",
+        lastValidDraft: null,
+        target,
+      });
+      expect(result).toMatchObject({
+        status: "applied", changedIds: ["c"], layout: [overflow, { i: "c", ...target }],
+      });
+    });
+
     it("keeps a valid resize preview and rejects an exhausted cascade", () => {
       const layout: Layout = [
         { i: "R", x: 0, y: 0, w: 2, h: 1 },

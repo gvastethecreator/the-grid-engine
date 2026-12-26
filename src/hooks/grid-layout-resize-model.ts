@@ -3,6 +3,7 @@ import type { Layout } from "../layout-types";
 import {
   collectChangedIds,
   evaluateLayoutCandidate,
+  evaluateLocalCandidate,
   getLayoutItem,
   resolveResizeOperation,
   stopAtGridEdge,
@@ -65,6 +66,10 @@ export function resolveGridResize(input: ResolveGridResizeInput): LayoutResoluti
   const constraints = layoutPolicyConstraints(policy);
   const allowOverlap = layoutPolicyAllowsOverlap(policy);
   const collision = { allowOverlap, cols: policy.cols, maxRows: policy.maxRows };
+  const localBase = !policy.compactType && policy.collisionMode !== "fluid" ? originalLayout : undefined;
+  const evaluate = localBase ? evaluateLocalCandidate : evaluateLayoutCandidate;
+  const settle = (layout: Layout) =>
+    relayoutConstrainedItems(layout, constraints, policy.itemConstraints, "resize", collision, localBase);
   const current = getLayoutItem(originalLayout, itemId);
 
   const resizeTo = (target: ResizeTarget, budget: { iterations: number; pushItems: number }) => {
@@ -113,13 +118,7 @@ export function resolveGridResize(input: ResolveGridResizeInput): LayoutResoluti
       return reject(originalLayout, constrained?.unresolvedIds ?? [itemId], constrained?.reason ?? "constraint");
     }
     if (resolution.status === "rejected") return resolution;
-    const settled = relayoutConstrainedItems(
-      resolution.layout,
-      constraints,
-      policy.itemConstraints,
-      "resize",
-      collision,
-    );
+    const settled = settle(resolution.layout);
     if (settled.status === "rejected") return reject(originalLayout, settled.unresolvedIds, "constraint");
     // A frame always reports "applied": it replaces the preview even when nothing moved.
     return {
@@ -140,7 +139,7 @@ export function resolveGridResize(input: ResolveGridResizeInput): LayoutResoluti
   const candidate =
     resolution && resolution.status !== "rejected"
       ? resolution
-      : evaluateLayoutCandidate(originalLayout, lastValidDraft, collision);
+      : evaluate(originalLayout, lastValidDraft, collision);
   const candidateLayout = candidate.status === "rejected" ? originalLayout : candidate.layout;
 
   const accept = (layout: Layout): LayoutResolution => {
@@ -153,22 +152,10 @@ export function resolveGridResize(input: ResolveGridResizeInput): LayoutResoluti
     };
   };
 
-  const settled = relayoutConstrainedItems(
-    candidateLayout,
-    constraints,
-    policy.itemConstraints,
-    "resize",
-    collision,
-  );
+  const settled = settle(candidateLayout);
   if (settled.status !== "rejected") return accept(settled.layout);
 
-  const draftSettled = relayoutConstrainedItems(
-    lastValidDraft,
-    constraints,
-    policy.itemConstraints,
-    "resize",
-    collision,
-  );
+  const draftSettled = settle(lastValidDraft);
   if (draftSettled.status !== "rejected") return accept(draftSettled.layout);
 
   return reject(originalLayout, settled.unresolvedIds, "constraint");

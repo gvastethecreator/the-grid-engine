@@ -97,7 +97,7 @@ A pointer-dragged tile follows the pointer 1:1 in the same frame. The tile write
 
 ### Callbacks
 
-`onDrag`, `onResize`, `onDragStop`, and `onResizeStop` use the computed layout and item for that phase, plus the native event and the originating tile element. `outcome` is `"accepted"` | `"cancelled"` | `"rejected"` | `"no-op"` | `"preview"`. Cancellation is not an accepted stop. Keyboard move/finish/cancel pass the real key event; `null` is only for programmatic work or pointer-session Escape. `onLayoutChange` fires once for an accepted layout that actually changed. `useGridLayout` exposes `layoutDiagnostic` when an external snapshot is structurally invalid.
+`onDrag`, `onResize`, `onDragStop`, and `onResizeStop` use the computed layout and item for that phase, plus the native event and the originating tile element. `outcome` is `"accepted"` | `"cancelled"` | `"rejected"` | `"no-op"` | `"preview"`. The live region calls `formatAnnouncement` with `accepted` for an applied move or resize and `cancelled` for a cancellation. Handing a drag to another grid silently clears the origin preview. Rejected and unchanged stops never announce success. Keyboard move/finish/cancel pass the real key event; `null` is only for programmatic work or pointer-session Escape. `onLayoutChange` fires once for an accepted layout that actually changed. `useGridLayout` exposes `layoutDiagnostic` when an external snapshot is structurally invalid.
 
 ### Pure core and hooks
 
@@ -141,9 +141,11 @@ const result = drag.stop()
 
 Use a non-compacting policy for groups. `blocking` refuses occupied cells, `overlap` and `none` allow layers, `push` relocates neighbours and `swap` first tries the vacated positions. Group swaps skip single-item activation delays, size changes and thresholds. Compaction and `fluid` can break a selection apart, so grouped moves reject those policies.
 
+With `compactType: null` on a non-fluid grid, a resize or insert leaves unrelated overlaps and overflow intact. Each changed tile must still fit and respect the collision mode. Transfers and compacting operations validate the whole layout.
+
 With no explicit position, `insertLayoutItem` searches in reading order inside the intersection of grid and item regions. Use `compactType: null` to keep the slot. A full region rejects the insert. To repeat content, supply one new id per insert and stop on rejection. The app owns asset creation and undo.
 
-Drag moves are limited only by the animation frame: `GridEngine` resolves the last pointer move of each frame. `collisionThrottleMs` (default 0) adds a minimum time between resolutions; a move inside that window still resolves when it ends. While the drag target is refused (an occupied cell in `blocking`, a cell outside `allowedRegion`, a push past `maxRows`), `dragState.isInvalid` is true: the placeholder stays on the last valid cell with the invalid style, the cursor is `not-allowed`, and the live region announces it (`formatAnnouncement` kind `"blocked"`). A preview cut short by the collision budget is not invalid, because the drop resolves it without a budget.
+Drag moves are limited only by the animation frame: `GridEngine` resolves the last pointer move of each frame. `collisionThrottleMs` (default 0) adds a minimum time between resolutions; a move inside that window still resolves when it ends. An active drag resolves the release position even when it differs from the last pointer move. While the drag target is refused (an occupied cell in `blocking`, a cell outside `allowedRegion`, a push past `maxRows`), `dragState.isInvalid` is true: the placeholder stays on the last valid cell with the invalid style, the cursor is `not-allowed`, and the live region announces it (`formatAnnouncement` kind `"blocked"`). A preview cut short by the collision budget is not invalid, because the drop resolves it without a budget.
 
 `tiled-engine/hooks` is the public React interaction seam without `GridEngine`. `useGridLayout.setLayout` returns a proposal; the displayed layout stays on the controlled snapshot until the parent accepts it.
 

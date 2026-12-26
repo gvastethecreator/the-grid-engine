@@ -3,6 +3,7 @@ import {
   cloneLayoutItem,
   collectChangedIds,
   evaluateLayoutCandidate,
+  evaluateLocalCandidate,
   type LayoutResolution,
 } from "./collision";
 
@@ -301,11 +302,31 @@ export function relayoutConstrainedItems(
   itemConstraints: Record<string, ApplyConstraintsInput["itemConstraints"]> | undefined,
   operation: ConstraintOperation,
   collision: { allowOverlap?: boolean; cols: number; maxRows?: number },
+  localBase?: LayoutItem[],
 ): LayoutResolution {
+  // Preserve existing overflow on a free board. Still run configured transforms on
+  // in-bounds neighbours and validate every changed box against the entire board.
+  const changed = localBase && new Set(collectChangedIds(localBase, layout));
+  const untouched = new Set<string>();
+  if (changed) {
+    for (const item of layout) {
+      const outside = item.x < 0 || item.y < 0 || item.x + item.w > collision.cols ||
+        item.y + item.h > (collision.maxRows ?? Infinity);
+      if (outside && !changed.has(item.i)) {
+        untouched.add(item.i);
+      }
+    }
+  }
+  const checked = (items: LayoutItem[]) =>
+    untouched.size ? items.filter((item) => !untouched.has(item.i)) : items;
   let current = layout.map((item) => cloneLayoutItem(item));
   for (let pass = 0; pass < 4; pass++) {
     const next: LayoutItem[] = [];
     for (const item of current) {
+      if (untouched.has(item.i)) {
+        next.push(item);
+        continue;
+      }
       const applied = applyLayoutConstraints({
         item,
         constraints,
@@ -323,7 +344,9 @@ export function relayoutConstrainedItems(
       }
       next.push(applied.layout[0]);
     }
-    const evaluated = evaluateLayoutCandidate(current, next, collision);
+    const evaluated = localBase
+      ? evaluateLocalCandidate(localBase, next, collision)
+      : evaluateLayoutCandidate(current, next, collision);
     if (evaluated.status === "rejected") {
       return {
         status: "rejected",
@@ -334,7 +357,7 @@ export function relayoutConstrainedItems(
       };
     }
     current = evaluated.layout;
-    const failed = resolvedLayoutMeetsConstraints(current, constraints, itemConstraints, operation);
+    const failed = resolvedLayoutMeetsConstraints(checked(current), constraints, itemConstraints, operation);
     if (failed.length === 0) {
       const changedIds = collectChangedIds(layout, current);
       return {
@@ -349,7 +372,7 @@ export function relayoutConstrainedItems(
     status: "rejected",
     layout,
     changedIds: [],
-    unresolvedIds: resolvedLayoutMeetsConstraints(current, constraints, itemConstraints, operation),
+    unresolvedIds: resolvedLayoutMeetsConstraints(checked(current), constraints, itemConstraints, operation),
     reason: "constraint",
   };
 }

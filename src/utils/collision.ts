@@ -320,8 +320,8 @@ export function evaluateLayoutCandidate(
   return checkCandidate(start, candidate, options);
 }
 
-/** A free drag validates every changed box against the whole board, leaving unrelated boxes alone. */
-export function evaluateDragCandidate(
+/** A local edit validates every changed box against the whole board, leaving unrelated boxes alone. */
+export function evaluateLocalCandidate(
   start: LayoutInput,
   candidate: LayoutInput,
   options: LayoutValidityOptions,
@@ -1195,7 +1195,8 @@ export function resolveResizeOperation(input: ResolveResizeOperationInput): Layo
     ? compact(working, input.compactType, input.cols)
     : working;
 
-  return evaluateLayoutCandidate(input.originalLayout, candidate, {
+  const evaluate = input.compactType ? evaluateLayoutCandidate : evaluateLocalCandidate;
+  return evaluate(input.originalLayout, candidate, {
     allowOverlap: input.allowOverlap,
     cols: input.cols,
     maxRows: input.maxRows,

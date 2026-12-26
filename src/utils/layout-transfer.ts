@@ -7,7 +7,10 @@ import {
   correctBounds,
   diagnoseLayoutStructure,
   evaluateLayoutCandidate,
+  evaluateLocalCandidate,
+  getFirstCollision,
   getLayoutItem,
+  itemHasValidGeometry,
   type LayoutResolution,
 } from "./collision";
 import {
@@ -23,7 +26,7 @@ import {
   type LayoutPolicy,
 } from "./constraints";
 import { freeSlot } from "./free-slot";
-import { resolveGridDrag, type DragResolutionConfig } from "../hooks/grid-layout-drag-model";
+import { resolveGridDrag, resolveMovement, type DragResolutionConfig } from "../hooks/grid-layout-drag-model";
 import { resolveGridResize, type ResizeTarget } from "../hooks/grid-layout-resize-model";
 
 /** Placement constraints shared by palette insert and grid transfer. */
@@ -157,24 +160,13 @@ export function proposePaletteInsert(input: PaletteInsertInput): LayoutResolutio
   const compactType = insertionCompactType(collisionMode, input.compactType);
   const origin = cloneLayout(input.layout);
   const operation = input.operation ?? "drop";
-  if (collisionMode === "blocking" || allowOverlap) {
-    const candidate = [...origin, placed];
-    const evaluated = evaluateLayoutCandidate(origin, candidate, {
-      cols: input.cols,
-      maxRows: input.maxRows,
-      allowOverlap,
-    });
-    if (evaluated.status === "rejected") {
-      return {
-        status: "rejected",
-        layout: origin,
-        changedIds: [],
-        unresolvedIds: evaluated.unresolvedIds,
-        reason: evaluated.reason,
-      };
-    }
+  const collision = { allowOverlap, cols: input.cols, maxRows: input.maxRows };
+  const localBase = operation === "drop" && !compactType && collisionMode !== "fluid" &&
+    origin.some((item) => !itemHasValidGeometry(item, collision) || (!allowOverlap && getFirstCollision(origin, item)))
+    ? origin : undefined;
+  const finish = (candidate: Layout): LayoutResolution => {
     const settled = relayoutConstrainedItems(
-      evaluated.layout,
+      candidate,
       {
         cols: input.cols,
         maxRows: input.maxRows,
@@ -186,7 +178,8 @@ export function proposePaletteInsert(input: PaletteInsertInput): LayoutResolutio
       },
       constraintMapFor(input.itemConstraints, placed.i),
       operation,
-      { allowOverlap, cols: input.cols, maxRows: input.maxRows },
+      collision,
+      localBase,
     );
     if (settled.status === "rejected") {
       return {
@@ -204,6 +197,11 @@ export function proposePaletteInsert(input: PaletteInsertInput): LayoutResolutio
       changedIds,
       unresolvedIds: [],
     };
+  };
+  if (collisionMode === "blocking" || allowOverlap) {
+    const evaluate = localBase ? evaluateLocalCandidate : evaluateLayoutCandidate;
+    const evaluated = evaluate(origin, [...origin, placed], collision);
+    return evaluated.status === "rejected" ? evaluated : finish(evaluated.layout);
   }
   const maxY = origin.reduce((max, item) => Math.max(max, item.y + item.h), 0);
   const ghost = cloneLayoutItem(placed);
@@ -227,15 +225,24 @@ export function proposePaletteInsert(input: PaletteInsertInput): LayoutResolutio
     custom: input.custom,
     itemConstraints: constraintMapFor(input.itemConstraints, placed.i),
   };
-  const resolved = resolveGridDrag({
-    phase: "stop",
-    originalLayout: withItem,
-    currentLayout: withItem,
+  const placement = {
     itemId: placed.i,
     target: { x: placed.x, y: placed.y },
     config,
     activeCandidateId: null,
-  });
+  };
+  // An insert has no previous drag frame to fall back to. Settle the proposed
+  // placement once against the original board, never the parked placeholder.
+  const resolved = localBase
+    ? resolveMovement({
+        ...placement,
+        layout: withItem,
+        candidate: { kind: "compute" },
+        deferSwapReaction: false,
+        compactAfterSwap: false,
+        insertBase: localBase,
+      })
+    : resolveGridDrag({ ...placement, phase: "stop", originalLayout: withItem, currentLayout: withItem });
   if (resolved.status === "rejected") {
     return {
       status: "rejected",
@@ -245,37 +252,7 @@ export function proposePaletteInsert(input: PaletteInsertInput): LayoutResolutio
       reason: resolved.reason ?? "collision",
     };
   }
-  const settled = relayoutConstrainedItems(
-    resolved.layout,
-    {
-      cols: input.cols,
-      maxRows: input.maxRows,
-      stepX: input.stepX,
-      stepY: input.stepY,
-      aspectRatio: input.aspectRatio,
-      allowedRegion: input.allowedRegion,
-      custom: input.custom,
-    },
-    constraintMapFor(input.itemConstraints, placed.i),
-    operation,
-    { allowOverlap, cols: input.cols, maxRows: input.maxRows },
-  );
-  if (settled.status === "rejected") {
-    return {
-      status: "rejected",
-      layout: origin,
-      changedIds: [],
-      unresolvedIds: settled.unresolvedIds,
-      reason: "constraint",
-    };
-  }
-  const changedIds = collectChangedIds(origin, settled.layout);
-  return {
-    status: changedIds.length === 0 ? "unchanged" : "applied",
-    layout: settled.layout,
-    changedIds,
-    unresolvedIds: [],
-  };
+  return finish(resolved.layout);
 }
 
 function insertionCompactType(

@@ -7,7 +7,7 @@ import {
   compact,
   correctBounds,
   evaluateLayoutCandidate,
-  evaluateDragCandidate,
+  evaluateLocalCandidate,
   getBestSwapCandidate,
   getFirstCollision,
   getLayoutItem,
@@ -262,7 +262,7 @@ const applyCompactIfNeeded = (
   return effectiveCompact ? compact(layout, effectiveCompact, config.cols) : layout;
 };
 
-// Compaction and insert/transfer operate on a whole snapshot. A free drag
+// Compaction and transfers operate on a whole snapshot. A free drag
 // must never normalize unrelated items, including legacy layers and overflow.
 const localDrag = (config: DragResolutionConfig) =>
   !config.compactType && config.collisionMode !== "fluid" &&
@@ -274,10 +274,11 @@ function validateMove(
   config: DragResolutionConfig,
   movedItemId: string,
   candidate: GridDragResolution["candidate"],
+  insertBase?: Layout,
 ): GridDragResolution {
   const local = localDrag(config);
-  const evaluate = local ? evaluateDragCandidate : evaluateLayoutCandidate;
-  const evaluated = evaluate(start, layout, {
+  const evaluate = local || insertBase ? evaluateLocalCandidate : evaluateLayoutCandidate;
+  const evaluated = evaluate(insertBase ?? start, layout, {
     allowOverlap: config.allowOverlap || config.collisionMode === "none" || candidate.outcome === "deferred",
     cols: config.cols,
     maxRows: config.maxRows,
@@ -362,7 +363,7 @@ function translateSelection(
   });
 }
 
-const resolveMovement = (input: {
+export const resolveMovement = (input: {
   layout: Layout;
   itemId: string;
   target: DragTarget;
@@ -372,6 +373,7 @@ const resolveMovement = (input: {
   deferSwapReaction: boolean;
   itemIds?: readonly string[];
   compactAfterSwap: boolean;
+  insertBase?: Layout;
 }): GridDragResolution => {
   const baseline = input.layout;
   let layout = cloneLayout(input.layout);
@@ -459,7 +461,7 @@ const resolveMovement = (input: {
     matchedId: matchedCandidateId,
     activeId: activeCandidateId,
     outcome,
-  });
+  }, input.insertBase);
   if ((result.reason === "invalid-geometry" || result.reason === "constraint") && outcome === "pushed" &&
       localDrag(input.config) && Number.isFinite(input.config.maxRows)) {
     return translateSelection(baseline, item, [], target, input.config);

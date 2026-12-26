@@ -75,6 +75,7 @@ import {
 } from "./grid-item-drag-session";
 import { resolveGridItemKeyboardAction } from "./grid-item-interaction-runtime";
 import { resolveGridItemResizePlan } from "./grid-item-resize-session";
+import { yieldsToTransfer } from "./grid-engine-dom-model";
 import { gridItemPropsAreEqual, normalizeDraggedItemOffset } from "./grid-item-model";
 import { useGridItemPointerSession } from "./use-grid-item-pointer-session";
 
@@ -1371,7 +1372,7 @@ const GridItemComponent = forwardRef<HTMLDivElement, GridItemProps>(function Gri
         }),
       );
 
-      if (boundedX !== currentItem.x || boundedY !== currentItem.y) {
+      if (e?.type === "pointerup" || boundedX !== currentItem.x || boundedY !== currentItem.y) {
         callbacksRef.current.onDrag?.(currentItem.i, boundedX, boundedY, e);
       }
       return true;
@@ -1403,11 +1404,7 @@ const GridItemComponent = forwardRef<HTMLDivElement, GridItemProps>(function Gri
   }, [motion, resetDrag, setInteractionPreview, setNextDragPhysicsState, stopEdgeAutoScroll]);
 
   const handleDragEnd = useCallback((event?: Event | null) => {
-    const yieldToTransfer =
-      elementRef.current
-        ?.closest("[data-tiled-engine-transfer]")
-        ?.getAttribute("data-tiled-engine-transfer") === itemRef.current.i;
-    if (yieldToTransfer) {
+    if (yieldsToTransfer(elementRef.current, itemRef.current.i)) {
       handleDragCancel(event);
       return;
     }
