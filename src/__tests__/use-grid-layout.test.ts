@@ -721,6 +721,26 @@ describe("useGridLayout", () => {
       expect(item?.w).toBe(4); // Should be clamped to maxW
     });
 
+    it("keeps a single west pull delivered in the same batch as resize start", () => {
+      const layout = [
+        { i: "M", x: 0, y: 0, w: 5, h: 4 },
+        { i: "I", x: 5, y: 0, w: 2, h: 4 },
+        { i: "T", x: 7, y: 0, w: 5, h: 4 },
+      ];
+      const { result } = renderHook(() => useGridLayout({
+        layout, cols: 12, maxRows: 4, compactType: null, collisionMode: "swap", resizeNeighbors: "shrink",
+      }));
+      act(() => {
+        result.current.onResizeStart("T");
+        result.current.onResize("T", 9, 4, 3, 0);
+      });
+      act(() => {
+        expect(result.current.onResizeStop("T").layout).toMatchObject([
+          layout[0], { i: "I", x: 5, w: 1 }, { i: "T", x: 6, w: 6 },
+        ]);
+      });
+    });
+
     it("finalizes on resize stop", () => {
       const onLayoutChange = vi.fn();
 

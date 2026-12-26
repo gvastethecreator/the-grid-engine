@@ -621,8 +621,7 @@ export function useGridLayout(options: UseGridLayoutOptions): UseGridLayoutResul
   // Handle resize
   const onResize = useCallback(
     (itemId: string, w: number, h: number, x: number, y: number): LayoutResolution | undefined => {
-      if (!resizeState.resizing) return undefined;
-
+      // The first touch move can run before React renders the active resize.
       const originalLayout = resizeOriginalLayoutRef.current;
       if (!originalLayout) return undefined;
 
@@ -650,7 +649,7 @@ export function useGridLayout(options: UseGridLayoutOptions): UseGridLayoutResul
       }
       return resolution;
     },
-    [layoutPolicy, resizeState],
+    [layoutPolicy],
   );
 
   const onResizeStop = useCallback(
