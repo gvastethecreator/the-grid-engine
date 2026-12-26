@@ -63,20 +63,18 @@ export const resolveGridItemResizePlan = (input: {
     margin: input.margin,
     containerPadding: input.containerPadding,
   });
-  const size = geometry.sizeAt(
-    { width: constrainedWidth, height: constrainedHeight },
-    input.start.itemX,
-  );
-  let x = input.start.itemX;
+  const west = input.start.handle?.includes("w");
+  let x = west ? geometry.cellAt({ x: left, y: input.start.pixelTop }, 1).x : input.start.itemX;
+  const size = geometry.sizeAt({ width: constrainedWidth, height: constrainedHeight }, x);
   let y = input.start.itemY;
-  if (input.start.handle?.includes("w")) {
-    x = geometry.cellAt({ x: left, y: input.start.pixelTop }, size.w).x;
-  }
   if (input.start.handle?.includes("n")) {
     y = geometry.cellAt({ x: input.start.pixelLeft, y: top }, input.start.itemW).y;
   }
 
-  const w = Math.max(input.item.minW ?? 1, Math.min(size.w, input.item.maxW ?? input.cols - x));
+  // A west pull keeps the original right edge, even past the grid or a size limit.
+  const right = input.start.itemX + input.start.itemW;
+  const w = Math.max(input.item.minW ?? 1, Math.min(west ? right - x : size.w, input.item.maxW ?? input.cols - x));
+  if (west) x = right - w;
   const h = Math.max(
     input.item.minH ?? 1,
     Math.min(size.h, input.item.maxH ?? Number.POSITIVE_INFINITY),

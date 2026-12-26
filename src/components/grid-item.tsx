@@ -382,8 +382,8 @@ const GridItemComponent = forwardRef<HTMLDivElement, GridItemProps>(function Gri
     pixelTop: 0,
     pixelWidth: 0,
     pixelHeight: 0,
-    pointerOffsetX: 0,
-    pointerOffsetY: 0,
+    grabX: 0,
+    grabY: 0,
     gridClientLeft: 0,
     gridClientTop: 0,
     hasGridRect: false,
@@ -666,6 +666,22 @@ const GridItemComponent = forwardRef<HTMLDivElement, GridItemProps>(function Gri
     recordDragTarget(dragFollowRef.current, preview, performance.now());
     advanceDragFollowRef.current();
   }, []);
+
+  // An adaptive swap can change the box between pointer samples. Re-anchor
+  // the visual immediately without sending another move to the layout.
+  useClientLayoutEffect(() => {
+    const target = dragTargetRef.current;
+    if (!localDragging || !target) return;
+    const { width, height } = position;
+    if (target.width === width && target.height === height) return;
+    const { grabX, grabY } = dragStateRef.current;
+    followDragPointer({
+      width,
+      height,
+      left: target.left + (target.width - width) * grabX,
+      top: target.top + (target.height - height) * grabY,
+    });
+  }, [localDragging, position, followDragPointer]);
 
   const startSettlingPhase = useCallback((mode: "drag" | "resize") => {
     if (settleMs <= 0) {
@@ -1194,7 +1210,9 @@ const GridItemComponent = forwardRef<HTMLDivElement, GridItemProps>(function Gri
 
       const pointerOffsetX = Math.max(0, Math.min(localClientX - itemLeft, itemWidth));
       const pointerOffsetY = Math.max(0, Math.min(localClientY - itemTop, itemHeight));
-      dragOriginRef.current = `${pointerOffsetX}px ${pointerOffsetY}px`;
+      const grabX = itemWidth > 0 ? pointerOffsetX / itemWidth : 0;
+      const grabY = itemHeight > 0 ? pointerOffsetY / itemHeight : 0;
+      dragOriginRef.current = `${grabX * 100}% ${grabY * 100}%`;
 
       dragStateRef.current = {
         startX: clientX,
@@ -1205,8 +1223,8 @@ const GridItemComponent = forwardRef<HTMLDivElement, GridItemProps>(function Gri
         pixelTop: positionRef.current.top,
         pixelWidth: itemWidth,
         pixelHeight: itemHeight,
-        pointerOffsetX,
-        pointerOffsetY,
+        grabX,
+        grabY,
         gridClientLeft: gridRect?.left ?? 0,
         gridClientTop: gridRect?.top ?? 0,
         hasGridRect: Boolean(gridRect),
@@ -1276,8 +1294,8 @@ const GridItemComponent = forwardRef<HTMLDivElement, GridItemProps>(function Gri
         itemY: _itemY,
         pixelLeft: _pixelLeft,
         pixelTop: _pixelTop,
-        pointerOffsetX,
-        pointerOffsetY,
+        grabX,
+        grabY,
         gridClientLeft,
         gridClientTop,
         hasGridRect,
@@ -1311,7 +1329,8 @@ const GridItemComponent = forwardRef<HTMLDivElement, GridItemProps>(function Gri
           )
         : { x: clientX, y: clientY };
 
-      // Position element using pointer offset from drag start, plus cursor offset
+      const pointerOffsetX = grabX * positionRef.current.width;
+      const pointerOffsetY = grabY * positionRef.current.height;
       const gridLeft = local.x - pointerOffsetX;
       const gridTop = local.y - pointerOffsetY;
 

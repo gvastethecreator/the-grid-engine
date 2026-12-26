@@ -311,7 +311,7 @@ Each preset also brings its drag motion. `MOTION_PRESETS` (root export) holds th
 <GridEngine feedbackPreset="subtle" motion={{ liftScale: 1.01, settleDuration: 220 }} /* … */ />
 ```
 
-The lift grows over `--tiled-duration-lift` (100 ms, ease-out). Lift and tilt pivot on the grab point, and on drop they settle back with the glide. No preset has momentum: inertia fights aiming at a cell. Under reduced motion (with `respectReducedMotion`) there is no lift scale and no tilt, and the tile jumps to its cell; the shadow still fades. An invalid field (not a finite number, or a negative one) keeps the preset value.
+The lift grows over `--tiled-duration-lift` (100 ms, ease-out). When a swap changes tile size, the grab point stays at the same fraction of its width and height. Lift and tilt pivot on the grab point, and on drop they settle back with the glide. No preset has momentum: inertia fights aiming at a cell. Under reduced motion (with `respectReducedMotion`) there is no lift scale and no tilt, and the tile jumps to its cell; the shadow still fades. An invalid field (not a finite number, or a negative one) keeps the preset value.
 
 ## Animation
 

@@ -41,6 +41,17 @@ describe("grid item resize session", () => {
     expect(plan.preview).toEqual({ height: 320, left: 110, top: 110, width: 320 });
   });
 
+  it.each(["w", "nw", "sw"] as const)("grows from %s against the right edge", (handle) => {
+    const plan = resolveGridItemResizePlan({
+      ...baseInput,
+      clientX: start.startX - 110,
+      clientY: start.startY,
+      start: { ...start, handle, itemX: 4, pixelLeft: 440 },
+      item: { ...baseInput.item, x: 4 },
+    });
+    expect(plan).toMatchObject({ x: 3, w: 3, y: 1, h: 2 });
+  });
+
   it("keeps west and north edges stable when pixel minimums clamp", () => {
     const plan = resolveGridItemResizePlan({
       ...baseInput,

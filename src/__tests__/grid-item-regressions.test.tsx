@@ -1164,6 +1164,32 @@ describe("GridItem interaction fixes", () => {
       expect(onDrag).toHaveBeenLastCalledWith("a", 2, 0, expect.anything());
     });
 
+    it("keeps the same point under a stationary pointer when a swap changes both dimensions", () => {
+      const onDrag = vi.fn();
+      const tile = (w: number, h: number) => (
+        <GridItem
+          cols={12} containerPadding={[0, 0]} containerWidth={1200}
+          isDraggable isDragging={false} isResizable={false} isResizing={false}
+          item={{ i: "a", x: 0, y: 0, w, h }} margin={[0, 0]} onDrag={onDrag}
+          rowHeight={60} transformScale={1} useCSSTransforms={false}
+        >
+          <div>Item</div>
+        </GridItem>
+      );
+      const { container, rerender } = render(tile(2, 2));
+      const node = container.querySelector(".grid-engine-item") as HTMLElement;
+      node.getBoundingClientRect = rect(0, 0, 200, 120);
+      fireEvent.pointerDown(node, { clientX: 50, clientY: 90 });
+      fireEvent.pointerMove(window, { clientX: 350, clientY: 210 });
+      rerender(tile(4, 4));
+      expect(node.style.left).toBe("250px");
+      expect(node.style.top).toBe("30px");
+      expect(onDrag).toHaveBeenCalledTimes(1);
+      fireEvent.pointerMove(window, { clientX: 370, clientY: 230 });
+      expect(node.style.left).toBe("270px");
+      expect(node.style.top).toBe("50px");
+    });
+
     it("resizes from the measured size in local px at scale 0.5", () => {
       const onResize = vi.fn();
       const { grid, node } = renderInGrid({ item: { i: "a", x: 0, y: 0, w: 2, h: 2 }, transformScale: 0.5, onResize });
