@@ -6,7 +6,7 @@ Build a React dashboard where people can drag, resize and arrange tiles using a 
 
 ## Try the grid
 
-To try the [playground](https://github.com/gvastethecreator/tiled-engine/tree/main/playground) before the first npm release, clone this repository and run these commands with Node 26 and pnpm 12.28.0.
+[Open the playground](https://tiled-engine.gvaste.dev/playground/) to try the grid and copy the React code for your board. To run it locally, clone this repository and use Node 26 and pnpm 12.28.0.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -15,7 +15,7 @@ pnpm run playground
 
 ## Install in your app
 
-To use the source build, run `pnpm run build` and `pnpm pack` in this repository. Copy the archive into your app and run `pnpm add ./tiled-engine-0.1.0.tgz`. Once 0.1.0 is published, you can use `pnpm add tiled-engine` directly.
+Install [tiled-engine from npm](https://www.npmjs.com/package/tiled-engine) with `npm install tiled-engine` or `pnpm add tiled-engine`.
 
 For server rendering use Node 20 or newer. Use matching React and React DOM versions (18 or 19). Install `gsap` only for the two GSAP entries. Both ESM and CommonJS include TypeScript declarations.
 

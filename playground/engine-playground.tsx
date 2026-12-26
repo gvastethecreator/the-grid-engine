@@ -756,9 +756,9 @@ function CodePanel({ active, code, sceneId }: { active: string | null; code: str
 
 // --- Page -------------------------------------------------------------------
 
-function CopyBuild() {
+function CopyInstall() {
   const [copied, setCopied] = useState(false);
-  const command = "pnpm build && pnpm pack";
+  const command = "pnpm add tiled-engine";
   return (
     <button
       className="install"
@@ -924,7 +924,7 @@ export function EnginePlayground() {
       <header className="top">
         <Wordmark />
         <p>A grid you can drag, for React</p>
-        <CopyBuild />
+        <CopyInstall />
         <a href="https://github.com/gvastethecreator/tiled-engine#readme">Read the docs</a>
       </header>
 
