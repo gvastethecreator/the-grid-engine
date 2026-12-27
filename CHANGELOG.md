@@ -1,6 +1,19 @@
 # Changelog
 
-## 0.1.0 · Unreleased
+## 0.2.0 · 2026-12-27
+
+The package is now `the-grid-engine`. Behavior is the same as `tiled-engine` 0.1.0. To move from it, change these names:
+
+- Package and imports: `tiled-engine` is `the-grid-engine`, with the same subpaths.
+- CSS custom properties: `--tiled-*` is `--grid-engine-*`.
+- Default drag handle class: `tiled-drag-handle` is `grid-engine-drag-handle`, with the same `--minimal`, `--grip`, `--dots` and `--corner` variants.
+- Default container of `generateGridCss`: `.tiled-responsive-grid` is `.grid-engine-responsive`.
+- Saved timelines: `format` is `"the-grid-engine/timeline"`.
+
+## 0.1.0 · 2026-12-26
+
+Published as `tiled-engine`.
+
 
 - Controlled and responsive grids for React 18 and 19 with pointer and keyboard controls.
 - Layout operations, constraints, collision policies, transfers, and static CSS generation.

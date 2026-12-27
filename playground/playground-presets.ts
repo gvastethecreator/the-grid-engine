@@ -9,8 +9,8 @@ import type {
   ResizeHandleAxis,
   ResizeNeighbors,
   ResponsiveLayouts,
-} from "tiled-engine";
-import { TIMELINE_FORMAT, TIMELINE_VERSION, type TimelineDocument } from "tiled-engine/timeline";
+} from "the-grid-engine";
+import { TIMELINE_FORMAT, TIMELINE_VERSION, type TimelineDocument } from "the-grid-engine/timeline";
 
 /** Everything the "Rules" panel can change. Each field maps to one engine prop in the copied code. */
 export type BoardSettings = {
@@ -342,7 +342,7 @@ export const SCENES: readonly Scene[] = [
   {
     id: "timeline",
     name: "Timeline",
-    prop: "tiled-engine/timeline",
+    prop: "the-grid-engine/timeline",
     rule: "A grid animation is a list of layouts.",
     todo: "Press play, or drag the bar through it.",
     hero: "a",

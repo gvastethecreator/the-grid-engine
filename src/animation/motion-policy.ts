@@ -1,8 +1,8 @@
 /**
  * Motion tokens and the per-grid motion policy.
  *
- * `MOTION_TOKENS` mirrors the `--tiled-ease-*` and `--tiled-duration-*` tokens in
- * `styles.css` (a test keeps them equal). `--tiled-ease-spring` is the `linear()`
+ * `MOTION_TOKENS` mirrors the `--grid-engine-ease-*` and `--grid-engine-duration-*` tokens in
+ * `styles.css` (a test keeps them equal). `--grid-engine-ease-spring` is the `linear()`
  * that {@link springToLinearEasing} bakes for the default spring.
  *
  * A grid owns one {@link ReducedMotionSource} (one `matchMedia` listener) and turns
@@ -15,24 +15,24 @@ import type { ReducedMotionMode } from "../types";
 
 /** JS side of the motion tokens. Durations are in ms. */
 export const MOTION_TOKENS = {
-  /** `--tiled-ease-out`: pickup, release, settle, resize follow. */
+  /** `--grid-engine-ease-out`: pickup, release, settle, resize follow. */
   easeOut: "cubic-bezier(0.23, 1, 0.32, 1)",
-  /** `--tiled-ease-in-out`. */
+  /** `--grid-engine-ease-in-out`. */
   easeInOut: "cubic-bezier(0.77, 0, 0.175, 1)",
-  /** `--tiled-duration-feedback`: hover, handles, shadow and opacity changes. */
+  /** `--grid-engine-duration-feedback`: hover, handles, shadow and opacity changes. */
   durationFeedback: 120,
-  /** `--tiled-duration-lift`: pickup of the dragged tile. */
+  /** `--grid-engine-duration-lift`: pickup of the dragged tile. */
   durationLift: 100,
   /**
-   * `--tiled-duration-release`: the dropped tile glides to its cell with the default
+   * `--grid-engine-duration-release`: the dropped tile glides to its cell with the default
    * preset ("marked"). Each feedback preset and `motion.settleDuration` set their own.
    */
   durationRelease: 300,
-  /** `--tiled-duration-settle`: last step after a release or a resize. */
+  /** `--grid-engine-duration-settle`: last step after a release or a resize. */
   durationSettle: 96,
-  /** `--tiled-duration-reflow`: tiles moved by a layout change (`animationDuration` default). */
+  /** `--grid-engine-duration-reflow`: tiles moved by a layout change (`animationDuration` default). */
   durationReflow: 300,
-  /** `--tiled-duration-resize`: the resized tile follows its preview box. */
+  /** `--grid-engine-duration-resize`: the resized tile follows its preview box. */
   durationResize: 80,
 } as const;
 
@@ -198,17 +198,17 @@ export function resolveMotionPolicy(options: {
 }
 
 /**
- * `--tiled-duration-*` values a grid writes on its root when it leaves "follow the
+ * `--grid-engine-duration-*` values a grid writes on its root when it leaves "follow the
  * system at token speed": each token times `durationScale`, and 0ms for the spatial
  * tokens when reduced. `undefined` when the stylesheet values already apply.
  */
 export function motionTokenStyle(
   policy: MotionPolicy,
   forced: boolean,
-): Record<`--tiled-duration-${MotionPhase}`, string> | undefined {
+): Record<`--grid-engine-duration-${MotionPhase}`, string> | undefined {
   if (!forced && policy.durationScale === 1) return undefined;
   const phases: MotionPhase[] = ["feedback", "lift", "release", "settle", "reflow", "resize"];
   return Object.fromEntries(
-    phases.map((phase) => [`--tiled-duration-${phase}`, `${policy.duration(phase)}ms`]),
-  ) as Record<`--tiled-duration-${MotionPhase}`, string>;
+    phases.map((phase) => [`--grid-engine-duration-${phase}`, `${policy.duration(phase)}ms`]),
+  ) as Record<`--grid-engine-duration-${MotionPhase}`, string>;
 }

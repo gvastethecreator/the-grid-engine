@@ -1,6 +1,6 @@
-// tiled-engine - Custom Grid Layout Engine
+// the-grid-engine - Custom Grid Layout Engine
 // A hybrid grid system with swap/push behavior
-// https://github.com/gvastethecreator/tiled-engine
+// https://github.com/gvastethecreator/the-grid-engine
 
 // ============================================================================
 // Runtime components

@@ -802,7 +802,7 @@ const GridItemComponent = forwardRef<HTMLDivElement, GridItemProps>(function Gri
       ...style,
       position: "absolute",
       zIndex,
-      // Drop feedback opacity comes from the --tiled-drop-* tokens in styles.css.
+      // Drop feedback opacity comes from the --grid-engine-drop-* tokens in styles.css.
       opacity: !isPlaceholder && (isLocalDrag || isDragging) ? draggingOpacity : 1,
       border: "none",
     };
@@ -1922,7 +1922,7 @@ const GridItemComponent = forwardRef<HTMLDivElement, GridItemProps>(function Gri
     );
   })();
 
-  // Keep a stable fallback for generic tiled-engine consumers. Product
+  // Keep a stable fallback for generic the-grid-engine consumers. Product
   // surfaces pass a catalog-backed formatter through GridEngineProps.
   const actions = [isDraggable && "Enter to drag", isResizable && "R to resize"].filter(Boolean);
   const hint = keyboardActive
@@ -1966,7 +1966,7 @@ const GridItemComponent = forwardRef<HTMLDivElement, GridItemProps>(function Gri
       {isDraggable && !item.static && dragHandleConfig && dragHandleConfig.enabled !== false
         ? (dragHandleConfig.render?.({ isDragging: localDragging || isDragging }) ?? (
             <DragHandle
-              className={dragHandleConfig.className ?? "tiled-drag-handle"}
+              className={dragHandleConfig.className ?? "grid-engine-drag-handle"}
               position={dragHandleConfig.position}
               size={Math.max(24, dragHandleConfig.size ?? 24)}
               style={dragHandleConfig.style}

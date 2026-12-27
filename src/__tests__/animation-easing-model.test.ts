@@ -57,7 +57,7 @@ describe("animation easing model", () => {
     for (const progress of [0, 0.1, 0.25, 0.5, 0.66, 0.9, 1]) {
       expect((gsapEase as (p: number) => number)(progress)).toBe(cssEase?.(progress));
     }
-    // Resorte del token --tiled-ease-spring: ~1,2 % de sobrepaso, sin rebote.
+    // Resorte del token --grid-engine-ease-spring: ~1,2 % de sobrepaso, sin rebote.
     expect(peak(cssEase!)).toBeCloseTo(1.012, 3);
   });
 
@@ -86,7 +86,7 @@ describe("animation easing model", () => {
     const tokens = block(":where(:root) {");
     const reduced = block("@media (prefers-reduced-motion: reduce) {");
     const read = (source: string, name: string) =>
-      source.match(new RegExp(`--tiled-${name}:\\s*([^;]+);`))?.[1].trim();
+      source.match(new RegExp(`--grid-engine-${name}:\\s*([^;]+);`))?.[1].trim();
 
     expect(read(tokens, "ease-spring")).toBe(springToLinearEasing());
     expect(read(tokens, "ease-out")).toBe(MOTION_TOKENS.easeOut);
@@ -130,9 +130,9 @@ describe("animation easing model", () => {
     expect(slow.transitions.settle).toContain("transform 384ms");
     expect(slow.transitions.resize).toContain("width 320ms");
     expect(motionTokenStyle(slow, false)).toMatchObject({
-      "--tiled-duration-lift": "400ms",
-      "--tiled-duration-settle": "384ms",
-      "--tiled-duration-resize": "320ms",
+      "--grid-engine-duration-lift": "400ms",
+      "--grid-engine-duration-settle": "384ms",
+      "--grid-engine-duration-resize": "320ms",
     });
 
     const reducedSlow = resolve({ reducedMotion: "always", durationScale: 4 });
@@ -140,8 +140,8 @@ describe("animation easing model", () => {
     expect(reducedSlow.duration("reflow", 300)).toBe(0);
     expect(reducedSlow.duration("feedback")).toBe(480);
     expect(motionTokenStyle(reducedSlow, true)).toMatchObject({
-      "--tiled-duration-feedback": "480ms",
-      "--tiled-duration-lift": "0ms",
+      "--grid-engine-duration-feedback": "480ms",
+      "--grid-engine-duration-lift": "0ms",
     });
 
     // Default speed and following the system: the stylesheet tokens apply as they are.

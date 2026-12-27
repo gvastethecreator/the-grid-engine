@@ -1,6 +1,6 @@
 {
-  "name": "tiled-engine",
-  "version": "0.1.0",
+  "name": "the-grid-engine",
+  "version": "0.2.0",
   "description": "A React grid for draggable, resizable tiles with keyboard controls, responsive layouts and a standalone TypeScript core.",
   "keywords": [
     "accessibility",
@@ -14,15 +14,15 @@
     "tiles",
     "typescript"
   ],
-  "homepage": "https://tiled-engine.gvaste.dev",
+  "homepage": "https://the-grid-engine.gvaste.dev",
   "bugs": {
-    "url": "https://github.com/gvastethecreator/tiled-engine/issues"
+    "url": "https://github.com/gvastethecreator/the-grid-engine/issues"
   },
   "license": "MIT",
   "author": "GVASTE",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gvastethecreator/tiled-engine.git"
+    "url": "git+https://github.com/gvastethecreator/the-grid-engine.git"
   },
   "files": [
     "dist",
@@ -37,7 +37,7 @@
   "sideEffects": [
     "*.css"
   ],
-  "packageManager": "pnpm@12.28.0",
+  "packageManager": "pnpm@12.30.1",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
@@ -164,17 +164,17 @@
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
-    "@types/node": "^26.6.11",
-    "@types/react": "^19.3.3",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "esbuild": "0.28.2",
     "gsap": "^3.15.1",
-    "jsdom": "^31.0.1",
+    "jsdom": "^31.3.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "tsup": "^9.0.0",
-    "typescript": "^7.0.2",
+    "typescript": "^7.1.2",
     "vite": "^8.4.2",
     "vitest": "5.1.2"
   },

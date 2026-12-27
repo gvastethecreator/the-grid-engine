@@ -4,7 +4,7 @@ import { describeTimeline, renderTimelineReview } from "../timeline/tools";
 import { breakpointTimeline, demoTimeline } from "./timeline-fixture";
 
 const small: TimelineDocument = {
-  format: "tiled-engine/timeline",
+  format: "the-grid-engine/timeline",
   version: 1,
   geometry: { cols: 12, rowHeight: 40, margin: [8, 8] },
   tiles: [{ id: "a", label: "Alpha" }, { id: "b" }, { id: "c" }],

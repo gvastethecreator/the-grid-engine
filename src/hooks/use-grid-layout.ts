@@ -542,10 +542,10 @@ export function useGridLayout(options: UseGridLayoutOptions): UseGridLayoutResul
     const startedAt = typeof performance === "undefined" ? 0 : performance.now();
     const step = session.move({ x, y });
     // Perf seam (development tooling, not product API): when a page sets
-    // `globalThis.__tiledEngineDragWork = []`, every resolved drag move pushes its
+    // `globalThis.__gridEngineDragWork = []`, every resolved drag move pushes its
     // resolution time in ms. The playground perf page reads it. Unset: one property
     // read per move, nothing recorded.
-    const dragWork = (globalThis as { __tiledEngineDragWork?: number[] }).__tiledEngineDragWork;
+    const dragWork = (globalThis as { __gridEngineDragWork?: number[] }).__gridEngineDragWork;
     if (step.resolution && Array.isArray(dragWork) && typeof performance !== "undefined") {
       dragWork.push(performance.now() - startedAt);
     }

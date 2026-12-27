@@ -282,14 +282,14 @@ export type ControlsPosition = "top-left" | "top-right" | "bottom-left" | "botto
 export type PlaceholderStyle = "none" | "minimal" | "soft" | "strong";
 
 /**
- * Look of the handles and the drop feedback, from `tiled-engine/styles.css`.
+ * Look of the handles and the drop feedback, from `the-grid-engine/styles.css`.
  * - `"subtle"`: only the corner mark on hover; borderless tinted drop target.
  * - `"marked"` (default): grip chip, corner marks and edge bars; dashed drop target with a tint.
  * - `"expressive"`: round handles; drop target with a halo.
  */
 export type FeedbackPreset = "subtle" | "marked" | "expressive";
 
-/** Curve of the dropped tile's glide to its cell: the default spring or `--tiled-ease-out`. */
+/** Curve of the dropped tile's glide to its cell: the default spring or `--grid-engine-ease-out`. */
 export type MotionSettleEasing = "spring" | "ease-out";
 
 /**
@@ -324,13 +324,13 @@ export interface FeedbackTokenSettings {
 }
 
 /**
- * Feedback tokens written as `--tiled-*` custom properties on the grid element.
+ * Feedback tokens written as `--grid-engine-*` custom properties on the grid element.
  * Unset fields keep the stylesheet value (light and dark).
  */
 export interface FeedbackStyle {
-  /** `--tiled-handle-color`, `--tiled-handle-opacity`, `--tiled-handle-thickness` */
+  /** `--grid-engine-handle-color`, `--grid-engine-handle-opacity`, `--grid-engine-handle-thickness` */
   handle?: FeedbackTokenSettings;
-  /** `--tiled-drop-color`, `--tiled-drop-opacity`, `--tiled-drop-thickness` */
+  /** `--grid-engine-drop-color`, `--grid-engine-drop-opacity`, `--grid-engine-drop-thickness` */
   drop?: FeedbackTokenSettings;
 }
 
@@ -486,11 +486,11 @@ interface GridAnimationConfig {
   animationRuntime?: import("./animation").AnimationRuntime;
   /** Enable animations (default: true) */
   animateLayoutChanges?: boolean;
-  /** Reflow duration in milliseconds (default: 300, the `--tiled-duration-reflow` token) */
+  /** Reflow duration in milliseconds (default: 300, the `--grid-engine-duration-reflow` token) */
   animationDuration?: number;
   /**
    * Easing function (default: "spring"). `"spring"` is the same `linear()` curve in
-   * every engine; with the default stiffness and damping it equals `--tiled-ease-spring`.
+   * every engine; with the default stiffness and damping it equals `--grid-engine-ease-spring`.
    */
   animationEasing?:
     | "linear"
@@ -508,7 +508,7 @@ interface GridAnimationConfig {
    * Respect `prefers-reduced-motion: reduce` (default: true). The grid holds one
    * `matchMedia` listener and follows system changes live. When reduced, reflow,
    * pickup, release and settle jump to place (duration 0, no follow lerp, no scale or
-   * skew); shadow and opacity feedback keep `--tiled-duration-feedback`.
+   * skew); shadow and opacity feedback keep `--grid-engine-duration-feedback`.
    * `false` is the same as `reducedMotion="never"`.
    */
   respectReducedMotion?: boolean;
@@ -517,13 +517,13 @@ interface GridAnimationConfig {
    * `prefers-reduced-motion` (when `respectReducedMotion` is on); `"always"` runs the
    * reduced path whatever the system says (it also wins over
    * `respectReducedMotion={false}`); `"never"` runs full motion. A forced mode sets
-   * `data-reduced-motion` on the grid root and writes the `--tiled-duration-*` tokens there.
+   * `data-reduced-motion` on the grid root and writes the `--grid-engine-duration-*` tokens there.
    */
   reducedMotion?: ReducedMotionMode;
   /**
    * Multiplier on every motion duration the grid uses (default: 1; finite and ≥ 0, else 1):
    * reflow, lift, release glide, settle, resize, feedback, follow smoothing, in every
-   * animation engine, and the `--tiled-duration-*` tokens on the grid root. `4` plays
+   * animation engine, and the `--grid-engine-duration-*` tokens on the grid root. `4` plays
    * motion four times slower. Reduced motion still wins: spatial phases stay 0.
    */
   durationScale?: number;
@@ -682,7 +682,7 @@ export interface GridEngineProps extends GridAnimationConfig {
   placeholderStyle?: PlaceholderStyle;
   /** Look of handles and drop feedback (default: "marked"). Set as `data-feedback-preset`. */
   feedbackPreset?: FeedbackPreset;
-  /** Color, opacity and thickness of handles and drop feedback, written as `--tiled-*` tokens. */
+  /** Color, opacity and thickness of handles and drop feedback, written as `--grid-engine-*` tokens. */
   feedbackStyle?: FeedbackStyle;
   /**
    * Drag motion: lift scale, tilt and the drop glide. Defaults come from `feedbackPreset`

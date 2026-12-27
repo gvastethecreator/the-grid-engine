@@ -20,9 +20,9 @@ import {
 
 type State = Omit<TimelineKey, "time" | "easing">;
 
-/** Default step duration in ms: the `--tiled-duration-reflow` token. */
+/** Default step duration in ms: the `--grid-engine-duration-reflow` token. */
 const DEFAULT_DURATION = MOTION_TOKENS.durationReflow;
-/** Default step easing: the `--tiled-ease-in-out` token. */
+/** Default step easing: the `--grid-engine-ease-in-out` token. */
 const DEFAULT_EASING = MOTION_TOKENS.easeInOut;
 /** Keys closer than this (ms) are the same instant. */
 const SAME_TIME = 0.5;

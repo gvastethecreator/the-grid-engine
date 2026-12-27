@@ -40,7 +40,7 @@ export interface UseLayoutManagerResult {
 
 /**
  * Thin hook over `insertLayoutItem`, `removeLayoutItem` and `setItemLayer` from
- * `tiled-engine/core`. Prefer those pure functions outside React.
+ * `the-grid-engine/core`. Prefer those pure functions outside React.
  *
  * @example
  * ```tsx

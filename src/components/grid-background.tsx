@@ -115,7 +115,7 @@ export function GridBackground({
   }, [rows, height, effectivePadding, margin, rowHeight, effectiveAnimationEngine]);
 
   const [rowCount, setRowCount] = useState(targetRowCount);
-  const patternId = `tiled-grid-bg${useId().replace(/:/g, "")}`;
+  const patternId = `grid-engine-bg${useId().replace(/:/g, "")}`;
 
   useEffect(() => {
     setRowCount((prev) => {

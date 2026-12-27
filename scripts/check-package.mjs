@@ -52,7 +52,7 @@ for (const [format, core] of [
 
 // One behavioral smoke per format on the timeline subpath (no React).
 const timelineDoc = {
-  format: "tiled-engine/timeline",
+  format: "the-grid-engine/timeline",
   version: 1,
   geometry: { cols: 4, rowHeight: 40, margin: [8, 8] },
   tiles: [{ id: "a" }],

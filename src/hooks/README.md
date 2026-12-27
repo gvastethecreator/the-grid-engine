@@ -17,7 +17,7 @@ useContainerWidth
 | `useLayoutManager` | Add, remove, update, and reorder items | `use-layout-manager.test.ts` |
 | `useGridTransfer` | Coordinate a drag between two controlled grids | `use-grid-transfer.test.ts` |
 
-All five hooks ship from the public subpath `tiled-engine/hooks` (`src/hooks.ts`). See `docs/api.md` for the contract.
+All five hooks ship from the public subpath `the-grid-engine/hooks` (`src/hooks.ts`). See `docs/api.md` for the contract.
 
 Defaults shared by the components live in `src/constants.ts`; stable defaults are re-exported from `src/index.ts`.
 

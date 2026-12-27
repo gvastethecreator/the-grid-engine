@@ -1,10 +1,10 @@
-# Working on tiled-engine
+# Working on the-grid-engine
 
-Use Node 26 and pnpm 12.28.0. Run `pnpm install --frozen-lockfile --ignore-scripts` and `pnpm run verify` for a full check. For one change use `pnpm exec vitest run collision` or another filename in `src/__tests__`. Render interaction and motion changes in a browser with keyboard, pointer and reduced motion.
+Use Node 26 and pnpm 12.30.1. Run `pnpm install --frozen-lockfile --ignore-scripts` and `pnpm run verify` for a full check. For one change use `pnpm exec vitest run collision` or another filename in `src/__tests__`. Render interaction and motion changes in a browser with keyboard, pointer and reduced motion.
 
 ## Integrating the package
 
-Start with the [consumer agent guide](docs/agent-guide.md). Read [integration](docs/integration.md) and [API](docs/api.md). Import by package name using the entries in package.json. Match every React child key to its layout id, keep snapshots immutable and commit changes in the parent. For server output use a known width or `tiled-engine/static-grid`. For layout math use `tiled-engine/core`. Validate external input before applying it. Keep debug tools out of production views.
+Start with the [consumer agent guide](docs/agent-guide.md). Read [integration](docs/integration.md) and [API](docs/api.md). Import by package name using the entries in package.json. Match every React child key to its layout id, keep snapshots immutable and commit changes in the parent. For server output use a known width or `the-grid-engine/static-grid`. For layout math use `the-grid-engine/core`. Validate external input before applying it. Keep debug tools out of production views.
 
 ## Editing the engine
 

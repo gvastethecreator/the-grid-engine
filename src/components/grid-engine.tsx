@@ -94,15 +94,15 @@ export interface GridEngineRef {
 
 const EMPTY_STYLE: CSSProperties = {};
 
-/** `feedbackStyle` as `--tiled-*` custom properties for the grid element. */
+/** `feedbackStyle` as `--grid-engine-*` custom properties for the grid element. */
 function feedbackStyleTokens(feedbackStyle: FeedbackStyle | undefined): Record<string, string> {
   const tokens: Record<string, string> = {};
   const write = (group: "handle" | "drop", settings: FeedbackTokenSettings | undefined) => {
     if (!settings) return;
-    if (settings.color !== undefined) tokens[`--tiled-${group}-color`] = settings.color;
-    if (settings.opacity !== undefined) tokens[`--tiled-${group}-opacity`] = String(settings.opacity);
+    if (settings.color !== undefined) tokens[`--grid-engine-${group}-color`] = settings.color;
+    if (settings.opacity !== undefined) tokens[`--grid-engine-${group}-opacity`] = String(settings.opacity);
     if (settings.thickness !== undefined) {
-      tokens[`--tiled-${group}-thickness`] =
+      tokens[`--grid-engine-${group}-thickness`] =
         typeof settings.thickness === "number" ? `${settings.thickness}px` : settings.thickness;
     }
   };
@@ -543,7 +543,7 @@ export const GridEngine = React.forwardRef<GridEngineRef, GridEngineProps>(funct
 
   const configuredHandleSelector =
     dragHandleConfig && dragHandleConfig.enabled !== false
-      ? `.${(dragHandleConfig.className ?? "tiled-drag-handle").trim().split(/\s+/)[0]}`
+      ? `.${(dragHandleConfig.className ?? "grid-engine-drag-handle").trim().split(/\s+/)[0]}`
       : undefined;
   const resolvedDraggableHandle = configuredHandleSelector ?? effectiveDraggableHandle;
 
@@ -583,7 +583,7 @@ export const GridEngine = React.forwardRef<GridEngineRef, GridEngineProps>(funct
 
     if (!tunedCollisionRuntime) return;
 
-    console.info("[tiled-engine] collision runtime tuning active via GridEngineProps.");
+    console.info("[the-grid-engine] collision runtime tuning active via GridEngineProps.");
   }, [
     collisionThrottleMs,
     collisionMaxIterations,

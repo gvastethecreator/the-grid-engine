@@ -1,6 +1,6 @@
 /**
  * Breakpoint resolution shared by `ResponsiveGridEngine` (`useResponsiveBreakpoint`,
- * `resolveResponsiveProjection`) and `tiled-engine/timeline`. No React.
+ * `resolveResponsiveProjection`) and `the-grid-engine/timeline`. No React.
  */
 
 /** Breakpoint names, widest min width first. */

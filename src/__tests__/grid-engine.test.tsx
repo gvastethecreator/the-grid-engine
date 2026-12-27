@@ -662,7 +662,7 @@ describe("GridEngine", () => {
       <GridEngine
         cols={4}
         containerPadding={[0, 0]}
-        dragHandleConfig={{ enabled: true, position: "nw", className: "tiled-drag-handle" }}
+        dragHandleConfig={{ enabled: true, position: "nw", className: "grid-engine-drag-handle" }}
         layout={layout}
         margin={[0, 0]}
         rowHeight={40}
@@ -672,7 +672,7 @@ describe("GridEngine", () => {
       </GridEngine>,
     );
 
-    const handle = container.querySelector(".tiled-drag-handle") as HTMLElement;
+    const handle = container.querySelector(".grid-engine-drag-handle") as HTMLElement;
     expect(handle).not.toBeNull();
     expect(handle.getBoundingClientRect().width).toBeGreaterThanOrEqual(0);
   });
@@ -694,7 +694,7 @@ describe("GridEngine", () => {
       </GridEngine>,
     );
 
-    expect(container.querySelector(".tiled-drag-handle")).toBeNull();
+    expect(container.querySelector(".grid-engine-drag-handle")).toBeNull();
   });
 
   it("passes native event context and flushes the latest drag before RAF", () => {
@@ -987,7 +987,7 @@ describe("GridEngine", () => {
     const grid = container.querySelector(".grid-engine") as HTMLElement;
     expect(grid).toHaveAttribute("data-feedback-preset", "marked");
     expect(grid).toHaveAttribute("data-drag-physics", "disabled");
-    expect(grid.style.getPropertyValue("--tiled-handle-color")).toBe("");
+    expect(grid.style.getPropertyValue("--grid-engine-handle-color")).toBe("");
 
     rerender(
       <GridEngine
@@ -999,7 +999,7 @@ describe("GridEngine", () => {
         }}
         layout={layout}
         rowHeight={40}
-        style={{ ["--tiled-drop-opacity" as string]: "0.5" }}
+        style={{ ["--grid-engine-drop-opacity" as string]: "0.5" }}
         width={400}
       >
         <div key="a">A</div>
@@ -1010,12 +1010,12 @@ describe("GridEngine", () => {
     expect(grid).toHaveAttribute("data-drag-physics", "enabled");
     const token = (name: string) => grid.style.getPropertyValue(name);
     expect({
-      handleColor: token("--tiled-handle-color"),
-      handleOpacity: token("--tiled-handle-opacity"),
-      handleThickness: token("--tiled-handle-thickness"),
-      dropColor: token("--tiled-drop-color"),
-      dropOpacity: token("--tiled-drop-opacity"),
-      dropThickness: token("--tiled-drop-thickness"),
+      handleColor: token("--grid-engine-handle-color"),
+      handleOpacity: token("--grid-engine-handle-opacity"),
+      handleThickness: token("--grid-engine-handle-thickness"),
+      dropColor: token("--grid-engine-drop-color"),
+      dropOpacity: token("--grid-engine-drop-opacity"),
+      dropThickness: token("--grid-engine-drop-thickness"),
     }).toEqual({
       handleColor: "#f59e0b",
       handleOpacity: "0.6",

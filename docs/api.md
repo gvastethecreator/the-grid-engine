@@ -1,6 +1,6 @@
 # API reference
 
-The public package name is `tiled-engine`. Only exports from `src/index.ts` and the documented package subpaths are stable package APIs.
+The public package name is `the-grid-engine`. Only exports from `src/index.ts` and the documented package subpaths are stable package APIs.
 
 ## Core imports
 
@@ -12,8 +12,8 @@ import {
   type Layout,
   type LayoutItem,
   type ResponsiveLayouts,
-} from "tiled-engine";
-import "tiled-engine/styles.css";
+} from "the-grid-engine";
+import "the-grid-engine/styles.css";
 ```
 
 ### `GridEngine`
@@ -102,11 +102,11 @@ A pointer-dragged tile follows the pointer 1:1 in the same frame. The tile write
 ### Pure core and hooks
 
 ```ts
-import { applyLayoutConstraints, proposePaletteInsert, proposeGridTransfer } from "tiled-engine/core";
-import { useGridLayout, useGridTransfer } from "tiled-engine/hooks";
+import { applyLayoutConstraints, proposePaletteInsert, proposeGridTransfer } from "the-grid-engine/core";
+import { useGridLayout, useGridTransfer } from "the-grid-engine/hooks";
 ```
 
-`tiled-engine/core` has no React or DOM types. Public core inputs accept `LayoutInput` (readonly arrays/items/handles). Results stay mutable `Layout` where the documented result type is a new layout.
+`the-grid-engine/core` has no React or DOM types. Public core inputs accept `LayoutInput` (readonly arrays/items/handles). Results stay mutable `Layout` where the documented result type is a new layout.
 
 `createGridGeometry({ cols, width, rowHeight, margin, containerPadding })` is the grid's pixel geometry, the same one `GridEngine` renders with: `itemRect` (rounded px), `itemLinearRect` (`percent% + px`, as in `generateGridCss`), `cellAt`, `sizeAt`, `containerHeight`, and `clientToLocal`. Without `containerPadding`, the padding is equal to `margin`. `resolveGridPadding(margin, containerPadding)` is that padding rule on its own. Types: `GridGeometry`, `GridGeometryInput`, `GridRect`, `GridLinearRect`, `GridLinearLength`, `GridBox`, `GridPoint`.
 
@@ -120,7 +120,7 @@ import { useGridLayout, useGridTransfer } from "tiled-engine/hooks";
 | `resize-stop` | the end of a resize | No budget; an impossible target keeps `lastValidDraft`. |
 | `insert` | a palette drop | Same as `proposePaletteInsert`. |
 
-`insertLayoutItem(policy, layout, item)`, `removeLayoutItem(layout, itemId, policy?)` and `setItemLayer(layout, itemId, "front" | "back")` are the pure layout edits behind `useLayoutManager`. `insertLayoutItem` follows `policy` like a palette drop (without `x`/`y` the item takes the first free slot) and returns a `LayoutResolution`. `removeLayoutItem` compacts only when you pass a `policy` with `compactType`. `useLayoutManager` stays in `tiled-engine/hooks` as a thin wrapper over them.
+`insertLayoutItem(policy, layout, item)`, `removeLayoutItem(layout, itemId, policy?)` and `setItemLayer(layout, itemId, "front" | "back")` are the pure layout edits behind `useLayoutManager`. `insertLayoutItem` follows `policy` like a palette drop (without `x`/`y` the item takes the first free slot) and returns a `LayoutResolution`. `removeLayoutItem` compacts only when you pass a `policy` with `compactType`. `useLayoutManager` stays in `the-grid-engine/hooks` as a thin wrapper over them.
 
 `resolveGridResize` is the resize step on its own (`phase: "frame"` or `"stop"`, with `ResizeTarget`). `GridEngine` and `useGridLayout` use these same functions. `resolveResizeOperation` takes `resizeNeighbors` too.
 
@@ -147,7 +147,7 @@ With no explicit position, `insertLayoutItem` searches in reading order inside t
 
 Drag moves are limited only by the animation frame: `GridEngine` resolves the last pointer move of each frame. `collisionThrottleMs` (default 0) adds a minimum time between resolutions; a move inside that window still resolves when it ends. An active drag resolves the release position even when it differs from the last pointer move. While the drag target is refused (an occupied cell in `blocking`, a cell outside `allowedRegion`, a push past `maxRows`), `dragState.isInvalid` is true: the placeholder stays on the last valid cell with the invalid style, the cursor is `not-allowed`, and the live region announces it (`formatAnnouncement` kind `"blocked"`). A preview cut short by the collision budget is not invalid, because the drop resolves it without a budget.
 
-`tiled-engine/hooks` is the public React interaction seam without `GridEngine`. `useGridLayout.setLayout` returns a proposal; the displayed layout stays on the controlled snapshot until the parent accepts it.
+`the-grid-engine/hooks` is the public React interaction seam without `GridEngine`. `useGridLayout.setLayout` returns a proposal; the displayed layout stays on the controlled snapshot until the parent accepts it.
 
 `useGridTransfer` is the pointer coordinator for a joint origin/destination proposal. It starts only from a primary-button drag on an eligible origin tile, not from resize handles, buttons, or static/non-draggable items. Hidden or zero-size destinations do not accept a drop. `proposeGridTransfer` remains the pure resolver.
 
@@ -174,7 +174,7 @@ If you used the earlier unpublished code, these names changed. There is no alias
 Measures its container and selects a layout by breakpoint. It accepts the shared `GridEngine` behavior props without `width`, `layout`, or scalar `cols`.
 
 ```tsx
-import { ResponsiveGridEngine, type ResponsiveLayouts } from "tiled-engine";
+import { ResponsiveGridEngine, type ResponsiveLayouts } from "the-grid-engine";
 
 const layouts: ResponsiveLayouts = {
   lg: [{ i: "a", x: 0, y: 0, w: 4, h: 2 }],
@@ -233,42 +233,42 @@ There is no `smart` or `custom` mode. Use `swap` or `push` instead of `smart`, a
 
 ## Styling tokens
 
-`tiled-engine/styles.css` reads the interaction feedback from `--tiled-*` custom properties. Set them on `.grid-engine`, on a wrapper, or on `:root`. The defaults sit in `:where(:root)`, which has zero specificity, so any consumer declaration wins.
+`the-grid-engine/styles.css` reads the interaction feedback from `--grid-engine-*` custom properties. Set them on `.grid-engine`, on a wrapper, or on `:root`. The defaults sit in `:where(:root)`, which has zero specificity, so any consumer declaration wins.
 
 | Token | Controls | Default |
 | --- | --- | --- |
-| `--tiled-accent` | Focus, active handles, and drop feedback | `#3b82f6` |
-| `--tiled-danger` | Invalid drop and delete hover | `#ef4444` |
-| `--tiled-handle-color` | Resize and drag handle glyphs, corner marks, edge bars | near black / white in dark |
-| `--tiled-handle-contrast` | Halo and drag-handle chip behind the handle color | white / black in dark |
-| `--tiled-handle-opacity` | Opacity of a shown handle (hover, focus) | `0.9` |
-| `--tiled-handle-thickness` | Edge bar thickness; corner stroke is half | `4px` |
-| `--tiled-focus-color` | Focus ring | falls back to `--tiled-accent` |
-| `--tiled-focus-width` | Focus ring width | `2px` |
-| `--tiled-drop-color` | Placeholder and drop preview border and tint | falls back to `--tiled-accent` |
-| `--tiled-drop-opacity` | Drop tint opacity (invalid stripes use 2.5×) | `0.14` (`0.18` dark) |
-| `--tiled-drop-thickness` | Drop border width | `2px` |
-| `--tiled-drop-radius` | Drop corner radius | `8px` |
-| `--tiled-item-radius` | Corner radius of the tile box: the drag shadow and focus ring follow it. Match your tile content | `8px` |
-| `--tiled-lift-shadow` | Shadow of the dragged tile | `0 20px 40px -10px rgb(0 0 0 / 0.25)` |
-| `--tiled-control-bg`, `--tiled-control-color`, `--tiled-control-hover-bg` | Item controls (lock, delete) | light / dark pairs |
-| `--tiled-ease-out` | Feedback, pickup, release, settle, and resize easing | `cubic-bezier(0.23, 1, 0.32, 1)` |
-| `--tiled-ease-in-out` | Symmetric moves | `cubic-bezier(0.77, 0, 0.175, 1)` |
-| `--tiled-ease-spring` | The `linear()` curve of `animationEasing: "spring"` with the default spring (stiffness 600, damping 40) | `linear(0, …, 1)` |
-| `--tiled-duration-feedback` | Hover, handle, control, placeholder, and shadow fades | `120ms` |
-| `--tiled-duration-lift` | Pickup of the dragged tile | `100ms` |
-| `--tiled-duration-release` | Glide of a released tile to its cell with the default preset; each preset and `motion.settleDuration` set the runtime value | `300ms` |
-| `--tiled-duration-settle` | Settle after the release glide | `96ms` |
-| `--tiled-duration-reflow` | Reflow of the other tiles (matches the `animationDuration` default) | `300ms` |
-| `--tiled-duration-resize` | Resize follow | `80ms` |
+| `--grid-engine-accent` | Focus, active handles, and drop feedback | `#3b82f6` |
+| `--grid-engine-danger` | Invalid drop and delete hover | `#ef4444` |
+| `--grid-engine-handle-color` | Resize and drag handle glyphs, corner marks, edge bars | near black / white in dark |
+| `--grid-engine-handle-contrast` | Halo and drag-handle chip behind the handle color | white / black in dark |
+| `--grid-engine-handle-opacity` | Opacity of a shown handle (hover, focus) | `0.9` |
+| `--grid-engine-handle-thickness` | Edge bar thickness; corner stroke is half | `4px` |
+| `--grid-engine-focus-color` | Focus ring | falls back to `--grid-engine-accent` |
+| `--grid-engine-focus-width` | Focus ring width | `2px` |
+| `--grid-engine-drop-color` | Placeholder and drop preview border and tint | falls back to `--grid-engine-accent` |
+| `--grid-engine-drop-opacity` | Drop tint opacity (invalid stripes use 2.5×) | `0.14` (`0.18` dark) |
+| `--grid-engine-drop-thickness` | Drop border width | `2px` |
+| `--grid-engine-drop-radius` | Drop corner radius | `8px` |
+| `--grid-engine-item-radius` | Corner radius of the tile box: the drag shadow and focus ring follow it. Match your tile content | `8px` |
+| `--grid-engine-lift-shadow` | Shadow of the dragged tile | `0 20px 40px -10px rgb(0 0 0 / 0.25)` |
+| `--grid-engine-control-bg`, `--grid-engine-control-color`, `--grid-engine-control-hover-bg` | Item controls (lock, delete) | light / dark pairs |
+| `--grid-engine-ease-out` | Feedback, pickup, release, settle, and resize easing | `cubic-bezier(0.23, 1, 0.32, 1)` |
+| `--grid-engine-ease-in-out` | Symmetric moves | `cubic-bezier(0.77, 0, 0.175, 1)` |
+| `--grid-engine-ease-spring` | The `linear()` curve of `animationEasing: "spring"` with the default spring (stiffness 600, damping 40) | `linear(0, …, 1)` |
+| `--grid-engine-duration-feedback` | Hover, handle, control, placeholder, and shadow fades | `120ms` |
+| `--grid-engine-duration-lift` | Pickup of the dragged tile | `100ms` |
+| `--grid-engine-duration-release` | Glide of a released tile to its cell with the default preset; each preset and `motion.settleDuration` set the runtime value | `300ms` |
+| `--grid-engine-duration-settle` | Settle after the release glide | `96ms` |
+| `--grid-engine-duration-reflow` | Reflow of the other tiles (matches the `animationDuration` default) | `300ms` |
+| `--grid-engine-duration-resize` | Resize follow | `80ms` |
 
-Under `prefers-reduced-motion: reduce`, every duration except `--tiled-duration-feedback` is `0ms`: tiles jump to place, and shadow and opacity feedback still fade. With `respectReducedMotion` (default `true`) each grid holds one media-query listener and follows system changes live.
+Under `prefers-reduced-motion: reduce`, every duration except `--grid-engine-duration-feedback` is `0ms`: tiles jump to place, and shadow and opacity feedback still fade. With `respectReducedMotion` (default `true`) each grid holds one media-query listener and follows system changes live.
 
 `reducedMotion` forces the mode: `"always"` runs the reduced path whatever the system says (it also wins over `respectReducedMotion={false}`), `"never"` runs full motion, and `"system"` (default) follows the preference as above. `respectReducedMotion={false}` is the same as `"never"`. A forced mode holds no media-query listener and sets `data-reduced-motion="always"` or `"never"` on `.grid-engine`, so the stylesheet's reduced rules follow the grid, not the system.
 
 `durationScale` multiplies every motion duration the grid uses: reflow (`animationDuration`), lift, release glide (`motion.settleDuration`), settle, resize, feedback fades, and the `dragPhysics.smoothingMs` follow, in the WAAPI, CSS and GSAP engines. `4` plays everything four times slower; an invalid value (not finite, or negative) is `1`. Reduced motion still wins: spatial phases stay `0ms` and only feedback is scaled.
 
-With `durationScale` other than `1` or a forced mode, the grid writes the six `--tiled-duration-*` values on its root (each token times the scale, spatial ones `0ms` when reduced). A `:root` override of those tokens then does not reach that grid; set them on the grid's `style` instead.
+With `durationScale` other than `1` or a forced mode, the grid writes the six `--grid-engine-duration-*` values on its root (each token times the scale, spatial ones `0ms` when reduced). A `:root` override of those tokens then does not reach that grid; set them on the grid's `style` instead.
 
 Dark values apply with `prefers-color-scheme: dark` (unless `:root[data-theme="light"]`), with `:root[data-theme="dark"]`, or inside an element with the `.dark` class.
 
@@ -288,14 +288,14 @@ All three read the same tokens. `feedbackStyle` sets the handle and drop tokens 
 <GridEngine
   feedbackPreset="expressive"
   feedbackStyle={{
-    handle: { color: "#f59e0b", opacity: 1, thickness: 6 }, // --tiled-handle-*
-    drop: { color: "rgb(16 185 129)", opacity: 0.3, thickness: "0.25rem" }, // --tiled-drop-*
+    handle: { color: "#f59e0b", opacity: 1, thickness: 6 }, // --grid-engine-handle-*
+    drop: { color: "rgb(16 185 129)", opacity: 0.3, thickness: "0.25rem" }, // --grid-engine-drop-*
   }}
   /* … */
 />
 ```
 
-A number `thickness` is in px. A set field applies in light and dark; an unset field keeps the stylesheet value. A `--tiled-*` declaration in `style` wins over `feedbackStyle`. The `"subtle"` drop target has no border, so `drop.thickness` does not change it. The halo behind a handle uses `--tiled-handle-contrast`; set it in CSS when a custom handle color needs a different halo.
+A number `thickness` is in px. A set field applies in light and dark; an unset field keeps the stylesheet value. A `--grid-engine-*` declaration in `style` wins over `feedbackStyle`. The `"subtle"` drop target has no border, so `drop.thickness` does not change it. The halo behind a handle uses `--grid-engine-handle-contrast`; set it in CSS when a custom handle color needs a different halo.
 
 ### Drag motion
 
@@ -303,23 +303,23 @@ Each preset also brings its drag motion. `MOTION_PRESETS` (root export) holds th
 
 | Preset | Lift (`liftScale`) | Tilt (`tilt`) | Drop glide (`settleDuration`, `settleEasing`) |
 | --- | --- | --- | --- |
-| `"subtle"` | `1`: shadow only | `0` | `180` ms, `"ease-out"` (`--tiled-ease-out`) |
-| `"marked"` (default) | `1.02` with the shadow | `0` | `300` ms, `"spring"` (`--tiled-ease-spring`, 1.2 % overshoot) |
+| `"subtle"` | `1`: shadow only | `0` | `180` ms, `"ease-out"` (`--grid-engine-ease-out`) |
+| `"marked"` (default) | `1.02` with the shadow | `0` | `300` ms, `"spring"` (`--grid-engine-ease-spring`, 1.2 % overshoot) |
 | `"expressive"` | `1.03` with the shadow | up to `3`° from the pointer velocity | `300` ms, `"spring"` |
 
 ```tsx
 <GridEngine feedbackPreset="subtle" motion={{ liftScale: 1.01, settleDuration: 220 }} /* … */ />
 ```
 
-The lift grows over `--tiled-duration-lift` (100 ms, ease-out). When a swap changes tile size, the grab point stays at the same fraction of its width and height. Lift and tilt pivot on the grab point, and on drop they settle back with the glide. No preset has momentum: inertia fights aiming at a cell. Under reduced motion (with `respectReducedMotion`) there is no lift scale and no tilt, and the tile jumps to its cell; the shadow still fades. An invalid field (not a finite number, or a negative one) keeps the preset value.
+The lift grows over `--grid-engine-duration-lift` (100 ms, ease-out). When a swap changes tile size, the grab point stays at the same fraction of its width and height. Lift and tilt pivot on the grab point, and on drop they settle back with the glide. No preset has momentum: inertia fights aiming at a cell. Under reduced motion (with `respectReducedMotion`) there is no lift scale and no tilt, and the tile jumps to its cell; the shadow still fades. An invalid field (not a finite number, or a negative one) keeps the preset value.
 
 ## Animation
 
 WAAPI and CSS adapters ship in the core package. Give each grid an instance runtime. GSAP is optional:
 
 ```ts
-import { createAnimationRuntime, GridEngine } from "tiled-engine";
-import { GSAPAdapter } from "tiled-engine/gsap";
+import { createAnimationRuntime, GridEngine } from "the-grid-engine";
+import { GSAPAdapter } from "the-grid-engine/gsap";
 
 const runtime = createAnimationRuntime();
 runtime.register(GSAPAdapter);
@@ -329,9 +329,9 @@ runtime.register(GSAPAdapter);
 </GridEngine>
 ```
 
-Install `gsap` in the consumer before using `tiled-engine/gsap`. `registerAdapter` remains a debug/global helper; do not use it to isolate two grids.
+Install `gsap` in the consumer before using `the-grid-engine/gsap`. `registerAdapter` remains a debug/global helper; do not use it to isolate two grids.
 
-`tiled-engine/gsap` also exports `resolveGsapTweenConfig({ duration, easing, stiffness, damping, mass })`, the timing the adapter gives each tween: `durationSec` (`duration` in ms ÷ 1000, default 300 ms) and `ease`. `ease` is a GSAP ease name for named easings, or a function for `"spring"` (the same baked curve as WAAPI and CSS; the spring keeps the caller's duration). Use it to run your own GSAP tween with the grid's timing.
+`the-grid-engine/gsap` also exports `resolveGsapTweenConfig({ duration, easing, stiffness, damping, mass })`, the timing the adapter gives each tween: `durationSec` (`duration` in ms ÷ 1000, default 300 ms) and `ease`. `ease` is a GSAP ease name for named easings, or a function for `"spring"` (the same baked curve as WAAPI and CSS; the spring keeps the caller's duration). Use it to run your own GSAP tween with the grid's timing.
 
 ## Constraints
 
@@ -344,7 +344,7 @@ Resize previews use a bounded collision budget. Finishing the gesture resolves t
 ## Static grid
 
 ```ts
-import { generateGridCss } from "tiled-engine/static-grid";
+import { generateGridCss } from "the-grid-engine/static-grid";
 
 const css = generateGridCss({ layouts });
 ```
@@ -353,13 +353,13 @@ This subpath exports `DEFAULT_BREAKPOINTS`, `generateGridCss`, `resolveStaticGri
 
 ## Timeline
 
-`tiled-engine/timeline` describes a grid animation as data, compiles it to keyframe tracks, plays it in the DOM, and exports it as standalone HTML or an ES module. No React; only the player touches the DOM.
+`the-grid-engine/timeline` describes a grid animation as data, compiles it to keyframe tracks, plays it in the DOM, and exports it as standalone HTML or an ES module. No React; only the player touches the DOM.
 
 ```ts
-import { compileTimeline, validateTimeline, type TimelineDocument } from "tiled-engine/timeline";
+import { compileTimeline, validateTimeline, type TimelineDocument } from "the-grid-engine/timeline";
 
 const doc: TimelineDocument = {
-  format: "tiled-engine/timeline",
+  format: "the-grid-engine/timeline",
   version: 1,
   geometry: { cols: 12, rowHeight: 60, margin: [12, 12] },
   tiles: [{ id: "a", label: "Revenue" }, { id: "b", label: "Users" }],
@@ -380,7 +380,7 @@ const compiled = compileTimeline(doc); // duration, steps (start, reached, end),
 
 - Each step stores the full layout reached at its end. The first step only holds. A later step lasts as long as its slowest changing tile, then holds for `hold` ms.
 - A tile missing from a step's layout is hidden. It enters and exits in place (`enter`/`exit`: `"fade"` default, `"scale"`, `"none"`), at its nearest visible box.
-- Per tile: `delay` = `overrides[id].delay`, else `stagger` × its index among the tiles that change. Duration = the override, else a spring's settle time, else the step `duration` (default 300 ms). Easing defaults to `--tiled-ease-in-out`.
+- Per tile: `delay` = `overrides[id].delay`, else `stagger` × its index among the tiles that change. Duration = the override, else a spring's settle time, else the step `duration` (default 300 ms). Easing defaults to `--grid-engine-ease-in-out`.
 - `poster` names the still step (default the last). `loop` defaults to false.
 - Tile and step ids use letters, digits, `_` and `-`. Tile colors cannot contain `;`, braces, quotes, or angle brackets.
 - Keys with the same time in a track are a jump: the state before, then the state after.
@@ -417,7 +417,7 @@ const responsive: TimelineDocument = {
 When `reducedMotion` is omitted, a running timeline pauses in place if the system switches to reduced motion. Call `play()` to resume and `destroy()` when the stage unmounts.
 
 ```ts
-import { createTimelinePlayer, renderTimelineTile } from "tiled-engine/timeline";
+import { createTimelinePlayer, renderTimelineTile } from "the-grid-engine/timeline";
 
 const player = createTimelinePlayer(doc, stageElement, { units: "px", autoplay: true });
 player.seekStep(1); // the moment step 1 reaches its layout
@@ -440,11 +440,11 @@ player.destroy(); // removes the tiles and restores the stage style
 
 #### GSAP driver
 
-`tiled-engine/timeline/gsap` exports `gsapDriver`, which plays the same tracks with GSAP. Install `gsap` first; `tiled-engine/timeline` itself never imports it.
+`the-grid-engine/timeline/gsap` exports `gsapDriver`, which plays the same tracks with GSAP. Install `gsap` first; `the-grid-engine/timeline` itself never imports it.
 
 ```ts
-import { createTimelinePlayer } from "tiled-engine/timeline";
-import { gsapDriver } from "tiled-engine/timeline/gsap";
+import { createTimelinePlayer } from "the-grid-engine/timeline";
+import { gsapDriver } from "the-grid-engine/timeline/gsap";
 
 const player = createTimelinePlayer(doc, stage, { driver: gsapDriver });
 ```
@@ -456,7 +456,7 @@ const player = createTimelinePlayer(doc, stage, { driver: gsapDriver });
 ### Export
 
 ```ts
-import { exportTimelineHtml, exportTimelineModule } from "tiled-engine/timeline";
+import { exportTimelineHtml, exportTimelineModule } from "the-grid-engine/timeline";
 
 const html = exportTimelineHtml(doc, { title: "Q3 layout", controls: true });
 const moduleSource = exportTimelineModule(doc); // `export const timeline` + `mount(stage, options)`
@@ -473,11 +473,11 @@ const moduleSource = exportTimelineModule(doc); // `export const timeline` + `mo
 
 ### Agent tools: build, validate, describe, review, export
 
-`tiled-engine/timeline/tools` helps an agent make an animation with a person, without a visual editor. It is a separate subpath, so a player bundle never includes it.
+`the-grid-engine/timeline/tools` helps an agent make an animation with a person, without a visual editor. It is a separate subpath, so a player bundle never includes it.
 
 ```ts
-import { compileTimeline, exportTimelineHtml, exportTimelineModule, validateTimeline } from "tiled-engine/timeline";
-import { describeTimeline, renderTimelineReview } from "tiled-engine/timeline/tools";
+import { compileTimeline, exportTimelineHtml, exportTimelineModule, validateTimeline } from "the-grid-engine/timeline";
+import { describeTimeline, renderTimelineReview } from "the-grid-engine/timeline/tools";
 
 // 1. Build: write the JSON (here the 5-tile demo from the spike: move, spring resize, staggered reorder, one tile entering).
 const doc = JSON.parse(source);
@@ -511,16 +511,16 @@ const moduleSource = exportTimelineModule(doc);
 ## Debug surface
 
 ```tsx
-import { GridDebugProvider, GridDebugOverlay } from "tiled-engine/debug";
+import { GridDebugProvider, GridDebugOverlay } from "the-grid-engine/debug";
 ```
 
-These helpers are for development tooling. See [debug.md](https://github.com/gvastethecreator/tiled-engine/blob/main/docs/debug.md).
+These helpers are for development tooling. See [debug.md](https://github.com/gvastethecreator/the-grid-engine/blob/main/docs/debug.md).
 
 ## Export inventory
 
 Name and one line for every runtime export, by subpath. Types are listed in each entry's `.d.ts`.
 
-### `tiled-engine` (root)
+### `the-grid-engine` (root)
 
 - `GridEngine`: controlled grid component.
 - `ResponsiveGridEngine`: grid that measures its container and picks a layout by breakpoint.
@@ -533,7 +533,7 @@ Name and one line for every runtime export, by subpath. Types are listed in each
 - `calcGridColWidth`: width of one column in px.
 - Types: the public props, layout, feedback, and motion types (`GridEngineProps`, `Layout`, `FeedbackPreset`, `MotionSettings`, …).
 
-### `tiled-engine/core` (no React)
+### `the-grid-engine/core` (no React)
 
 - Layout edits: `cloneLayout`, `cloneLayoutItem`, `getLayoutItem`, `insertLayoutItem`, `removeLayoutItem`, `setItemLayer`.
 - Collision and compaction: `collides`, `collectChangedIds`, `collectOverlappingIds`, `compact`, `compactForCollisionPolicy`, `compactTypeForCollisionPolicy`, `correctBounds`, `moveElement`, `resolveMoveElement`, `resolveResizeOperation`, `evaluateLayoutCandidate`.
@@ -545,7 +545,7 @@ Name and one line for every runtime export, by subpath. Types are listed in each
 - Scroll and breakpoints: `resolveEdgeAutoScroll`, `resolveResponsiveProjection`.
 - Auto layout: `autoLayout`, `findOptimalStrategy`.
 
-### `tiled-engine/hooks`
+### `the-grid-engine/hooks`
 
 - `useGridLayout`: layout, drag, and resize state under the collision policy.
 - `useContainerWidth`: measured container width.
@@ -554,7 +554,7 @@ Name and one line for every runtime export, by subpath. Types are listed in each
 - `useGridTransfer`: pointer coordinator for a transfer between two grids.
 - `layoutItemsAreEqual`, `layoutsAreEqual`: layout equality.
 
-### `tiled-engine/timeline` (no React)
+### `the-grid-engine/timeline` (no React)
 
 - `validateTimeline`: diagnostics with path, message, and fix.
 - `migrateTimeline`: bring stored JSON to the current model.
@@ -565,17 +565,17 @@ Name and one line for every runtime export, by subpath. Types are listed in each
 - `sanitizeHtml`, `renderTimelineTile`: safe HTML content for tiles.
 - `TIMELINE_FORMAT`, `TIMELINE_VERSION`, `TIMELINE_PRESENCE_SCALE`, `TimelineError`: format constants and the error type.
 
-### `tiled-engine/timeline/tools`
+### `the-grid-engine/timeline/tools`
 
 - `describeTimeline`, `summarizeTimeline`: the animation as text, or as data.
 - `renderTimelineReview`: one HTML page to review the animation with a person.
 
 ### Other subpaths
 
-- `tiled-engine/static-grid`: `DEFAULT_BREAKPOINTS`, `generateGridCss`, `resolveStaticGridItemMetrics`.
-- `tiled-engine/gsap`: `GSAPAdapter`, `resolveGsapTweenConfig`.
-- `tiled-engine/timeline/gsap`: `gsapDriver`, a GSAP driver for `createTimelinePlayer` (needs `gsap`).
-- `tiled-engine/debug`: `GridDebugProvider`, `GridDebugOverlay` and their props (development only).
-- `tiled-engine/styles.css`: grid and feedback styles.
+- `the-grid-engine/static-grid`: `DEFAULT_BREAKPOINTS`, `generateGridCss`, `resolveStaticGridItemMetrics`.
+- `the-grid-engine/gsap`: `GSAPAdapter`, `resolveGsapTweenConfig`.
+- `the-grid-engine/timeline/gsap`: `gsapDriver`, a GSAP driver for `createTimelinePlayer` (needs `gsap`).
+- `the-grid-engine/debug`: `GridDebugProvider`, `GridDebugOverlay` and their props (development only).
+- `the-grid-engine/styles.css`: grid and feedback styles.
 
 Internal hooks, components, and utility modules are not package subpaths unless listed above.

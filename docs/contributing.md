@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping improve `tiled-engine`.
+Thanks for helping improve `the-grid-engine`.
 
 ## Development
 

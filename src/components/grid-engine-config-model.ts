@@ -76,7 +76,7 @@ export function resolveGridEngineConfig(input: GridEngineConfigInput): ResolvedG
       input.dragHandleMode === "item"
         ? undefined
         : input.dragHandleMode === "handle"
-          ? (input.draggableHandle ?? ".tiled-drag-handle")
+          ? (input.draggableHandle ?? ".grid-engine-drag-handle")
           : input.draggableHandle,
   };
 }

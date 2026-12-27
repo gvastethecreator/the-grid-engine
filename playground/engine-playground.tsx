@@ -19,10 +19,10 @@ import {
   type Layout,
   type LayoutItem,
   type ResponsiveLayouts,
-} from "tiled-engine";
-import { collectChangedIds, insertLayoutItem, resolveLayoutOperation, type LayoutPolicy } from "tiled-engine/core";
-import { GSAPAdapter } from "tiled-engine/gsap";
-import { compileTimeline, createTimelinePlayer, type TimelinePlayer } from "tiled-engine/timeline";
+} from "the-grid-engine";
+import { collectChangedIds, insertLayoutItem, resolveLayoutOperation, type LayoutPolicy } from "the-grid-engine/core";
+import { GSAPAdapter } from "the-grid-engine/gsap";
+import { compileTimeline, createTimelinePlayer, type TimelinePlayer } from "the-grid-engine/timeline";
 import { boardCode, screensCode, timelineCode } from "./layout-code";
 import { SceneGlyph } from "./playground-icons";
 import {
@@ -758,7 +758,7 @@ function CodePanel({ active, code, sceneId }: { active: string | null; code: str
 
 function CopyInstall() {
   const [copied, setCopied] = useState(false);
-  const command = "pnpm add tiled-engine";
+  const command = "pnpm add the-grid-engine";
   return (
     <button
       className="install"
@@ -780,8 +780,9 @@ function CopyInstall() {
 }
 
 const Wordmark = () => (
-  <h1 aria-label="tiled-engine" className="wordmark">
-    {[..."tiled"].map((letter, index) => (
+  <h1 aria-label="the-grid-engine" className="wordmark">
+    <span aria-hidden="true">the</span>
+    {[..."grid"].map((letter, index) => (
       <span aria-hidden="true" key={index}>
         {letter}
       </span>
@@ -925,7 +926,7 @@ export function EnginePlayground() {
         <Wordmark />
         <p>A grid you can drag, for React</p>
         <CopyInstall />
-        <a href="https://github.com/gvastethecreator/tiled-engine#readme">Read the docs</a>
+        <a href="https://github.com/gvastethecreator/the-grid-engine#readme">Read the docs</a>
       </header>
 
       <nav aria-label="Examples" className="rail" ref={railRef}>

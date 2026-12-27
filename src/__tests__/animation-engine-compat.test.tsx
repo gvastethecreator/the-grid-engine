@@ -268,7 +268,7 @@ describe("animation engine compatibility", () => {
       const { container, rerender } = render(grid({ reducedMotion: "never", durationScale: 4 }));
       const root = container.querySelector(".grid-engine") as HTMLElement;
       const item = container.querySelector(".grid-engine-item") as HTMLElement;
-      const token = (name: string) => root.style.getPropertyValue(`--tiled-duration-${name}`);
+      const token = (name: string) => root.style.getPropertyValue(`--grid-engine-duration-${name}`);
       expect(listeners.size).toBe(0);
       expect(root.dataset.reducedMotion).toBe("never");
       expect(item.style.transition).toBe("");

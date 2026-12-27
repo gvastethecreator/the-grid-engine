@@ -1,6 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import "tiled-engine/styles.css";
+import "the-grid-engine/styles.css";
 import { AcceptanceHarness } from "./acceptance";
 import { EnginePlayground } from "./engine-playground";
 import { PerfHarness } from "./perf";

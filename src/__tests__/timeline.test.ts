@@ -13,7 +13,7 @@ import {
 import { breakpointTimeline, demoTimeline } from "./timeline-fixture";
 
 const doc = (steps: TimelineStep[], tiles = ["a"]): TimelineDocument => ({
-  format: "tiled-engine/timeline",
+  format: "the-grid-engine/timeline",
   version: 1,
   geometry: { cols: 12, rowHeight: 40, margin: [8, 8] },
   tiles: tiles.map((id) => ({ id })),
@@ -289,7 +289,7 @@ describe("validateTimeline", () => {
 
   it("rejects a value that is not a timeline", () => {
     expect(validateTimeline(null).valid).toBe(false);
-    expect(validateTimeline({ ...demoTimeline, version: 2 }).diagnostics[0]).toMatchObject({ code: "version", fix: "Upgrade tiled-engine" });
+    expect(validateTimeline({ ...demoTimeline, version: 2 }).diagnostics[0]).toMatchObject({ code: "version", fix: "Upgrade the-grid-engine" });
   });
 });
 
@@ -300,6 +300,6 @@ describe("migrateTimeline", () => {
     expect(migrateTimeline(breakpointTimeline)).toBe(breakpointTimeline);
     expect(() => migrateTimeline({ ...demoTimeline, version: 2 })).toThrow(/newer than this package/);
     expect(() => migrateTimeline({ ...demoTimeline, version: 0 })).toThrow(TimelineError);
-    expect(() => migrateTimeline({ format: "other" })).toThrow(/Not a tiled-engine timeline/);
+    expect(() => migrateTimeline({ format: "other" })).toThrow(/Not a the-grid-engine timeline/);
   });
 });

@@ -17,5 +17,5 @@ export function resolveGridItemElement(
 
 /** The origin cancels its own preview when the destination takes the drop. */
 export function yieldsToTransfer(element: HTMLElement | null, itemId: string): boolean {
-  return element?.closest("[data-tiled-engine-transfer]")?.getAttribute("data-tiled-engine-transfer") === itemId;
+  return element?.closest("[data-grid-engine-transfer]")?.getAttribute("data-grid-engine-transfer") === itemId;
 }

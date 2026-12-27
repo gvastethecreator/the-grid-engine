@@ -1,5 +1,5 @@
 /**
- * `tiled-engine/timeline`: author grid animations as data (steps of layout
+ * `the-grid-engine/timeline`: author grid animations as data (steps of layout
  * snapshots), check them, compile them to keyframe tracks, play them in the DOM
  * (`createTimelinePlayer`), and export them as standalone HTML or an ES module.
  * No React. Only the player touches the DOM.

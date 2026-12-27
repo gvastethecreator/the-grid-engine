@@ -131,7 +131,7 @@ export function validateTimeline(input: unknown): TimelineValidation {
   }
   keys(input, KEYS.root, "");
   if (input.format !== TIMELINE_FORMAT) {
-    error("format", "format", "Not a tiled-engine timeline", `Set format to "${TIMELINE_FORMAT}"`);
+    error("format", "format", "Not a the-grid-engine timeline", `Set format to "${TIMELINE_FORMAT}"`);
   }
   const { version } = input;
   if (version !== TIMELINE_VERSION) {
@@ -140,7 +140,7 @@ export function validateTimeline(input: unknown): TimelineValidation {
       "version",
       "version",
       future ? `Version ${version} is newer than this package (${TIMELINE_VERSION})` : `Unsupported version ${JSON.stringify(version)}`,
-      future ? "Upgrade tiled-engine" : `Run migrateTimeline, or set version to ${TIMELINE_VERSION}`,
+      future ? "Upgrade the-grid-engine" : `Run migrateTimeline, or set version to ${TIMELINE_VERSION}`,
     );
   }
 

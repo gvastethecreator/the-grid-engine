@@ -5,14 +5,14 @@
  * Supports elastic/spring-like easing, Draggable, and precise animation control.
  *
  * @see https://gsap.com
- * Note: `gsap` is an optional peer dependency of tiled-engine.
+ * Note: `gsap` is an optional peer dependency of the-grid-engine.
  * Install: pnpm add gsap @gsap/react
  *
  * This adapter is intentionally NOT re-exported from the main `animation/index.ts`
  * to avoid bundling GSAP when unused. Import directly:
- *   import { GSAPAdapter } from "tiled-engine/gsap"
+ *   import { GSAPAdapter } from "the-grid-engine/gsap"
  * Then register it once before using the "gsap" engine:
- *   import { registerAdapter } from "tiled-engine"
+ *   import { registerAdapter } from "the-grid-engine"
  *   registerAdapter(GSAPAdapter)
  */
 

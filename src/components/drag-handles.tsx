@@ -34,7 +34,7 @@ export interface DragHandleProps {
  * Then set draggableHandle=".my-handle" on GridEngine
  */
 export function DragHandle({
-  className = "tiled-drag-handle",
+  className = "grid-engine-drag-handle",
   style,
   position,
   children,
@@ -57,7 +57,7 @@ export function DragHandle({
  * Minimal handle - simple lines
  */
 export function MinimalHandle({
-  className = "tiled-drag-handle tiled-drag-handle--minimal",
+  className = "grid-engine-drag-handle grid-engine-drag-handle--minimal",
   style,
   position,
   size = 20,
@@ -86,7 +86,7 @@ export function MinimalHandle({
  * Grip handle - classic dots pattern
  */
 export function GripHandle({
-  className = "tiled-drag-handle tiled-drag-handle--grip",
+  className = "grid-engine-drag-handle grid-engine-drag-handle--grip",
   style,
   position,
   size = 20,
@@ -111,7 +111,7 @@ export function GripHandle({
  * Dot grid handle - grid of small dots
  */
 export function DotGridHandle({
-  className = "tiled-drag-handle tiled-drag-handle--dots",
+  className = "grid-engine-drag-handle grid-engine-drag-handle--dots",
   style,
   position,
   size = 16,
@@ -139,7 +139,7 @@ export function DotGridHandle({
  * Corner handle - positioned in corner
  */
 export function CornerHandle({
-  className = "tiled-drag-handle tiled-drag-handle--corner",
+  className = "grid-engine-drag-handle grid-engine-drag-handle--corner",
   style,
   position,
   size = 24,

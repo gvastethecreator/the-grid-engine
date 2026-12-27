@@ -1,17 +1,17 @@
-# Add tiled-engine to an existing app
+# Add the-grid-engine to an existing app
 
-Use the app’s package manager, state store and test commands. Check the installed version before editing. From an installed package, read this file at `node_modules/tiled-engine/docs/agent-guide.md`.
+Use the app’s package manager, state store and test commands. Check the installed version before editing. From an installed package, read this file at `node_modules/the-grid-engine/docs/agent-guide.md`.
 
 ## Choose an entry
 
 | Need | Import |
 | --- | --- |
-| A controlled grid with a measured width | `GridEngine` from `tiled-engine` |
-| Different layouts by container width | `ResponsiveGridEngine` from `tiled-engine` |
-| Move, resize or validate boxes without React | `tiled-engine/core` |
-| Static server output | `tiled-engine/static-grid` |
+| A controlled grid with a measured width | `GridEngine` from `the-grid-engine` |
+| Different layouts by container width | `ResponsiveGridEngine` from `the-grid-engine` |
+| Move, resize or validate boxes without React | `the-grid-engine/core` |
+| Static server output | `the-grid-engine/static-grid` |
 
-Use the [integration example](integration.md) and [API reference](api.md) for exact props. Import only exported package paths. Load `tiled-engine/styles.css` once for an interactive grid. Add GSAP only when the host uses a GSAP adapter.
+Use the [integration example](integration.md) and [API reference](api.md) for exact props. Import only exported package paths. Load `the-grid-engine/styles.css` once for an interactive grid. Add GSAP only when the host uses a GSAP adapter.
 
 ## Keep user data intact
 

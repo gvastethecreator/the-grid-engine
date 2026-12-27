@@ -17,7 +17,7 @@ const fail = (code: string, path: string, message: string, fix: string): never =
  */
 export function migrateTimeline(input: unknown): TimelineDocument {
   if (typeof input !== "object" || input === null || (input as { format?: unknown }).format !== TIMELINE_FORMAT) {
-    fail("format", "format", "Not a tiled-engine timeline", `Set format to "${TIMELINE_FORMAT}"`);
+    fail("format", "format", "Not a the-grid-engine timeline", `Set format to "${TIMELINE_FORMAT}"`);
   }
   let doc = input as Record<string, unknown>;
   let version = doc.version as number;
@@ -25,7 +25,7 @@ export function migrateTimeline(input: unknown): TimelineDocument {
     fail("version", "version", `Unsupported version ${JSON.stringify(version)}`, `Set version to ${TIMELINE_VERSION}`);
   }
   if (version > TIMELINE_VERSION) {
-    fail("version", "version", `Version ${version} is newer than this package (${TIMELINE_VERSION})`, "Upgrade tiled-engine");
+    fail("version", "version", `Version ${version} is newer than this package (${TIMELINE_VERSION})`, "Upgrade the-grid-engine");
   }
   while (version < TIMELINE_VERSION) {
     doc = { ...MIGRATIONS[version](doc), version: version + 1 };

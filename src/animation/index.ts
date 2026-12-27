@@ -10,7 +10,7 @@ import type { AnimationAdapter, AnimationAdapterConfig, AnimationEngine } from "
 import { WaapiAdapter } from "./waapi-adapter"; // WAAPI — zero external deps
 
 const MISSING_GSAP_ADAPTER_WARNING =
-  "[tiled-engine] GSAP adapter not registered. Call registerAdapter(GSAPAdapter) first.";
+  "[the-grid-engine] GSAP adapter not registered. Call registerAdapter(GSAPAdapter) first.";
 
 const adapters: Record<AnimationEngine, AnimationAdapter | null> = {
   waapi: null,
@@ -40,8 +40,8 @@ const warnedMissingExternalAdapters = new Set<AnimationEngine>();
  * for consumers that don't need it.
  *
  * @example
- * import { GSAPAdapter } from "tiled-engine/gsap";
- * import { registerAdapter } from "tiled-engine";
+ * import { GSAPAdapter } from "the-grid-engine/gsap";
+ * import { registerAdapter } from "the-grid-engine";
  * registerAdapter(GSAPAdapter);
  */
 export function registerAdapter(adapter: AnimationAdapter): void {

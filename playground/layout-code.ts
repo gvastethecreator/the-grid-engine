@@ -1,5 +1,5 @@
-import type { Layout, LayoutInput, LayoutItem, ResponsiveLayouts } from "tiled-engine";
-import type { TimelineDocument } from "tiled-engine/timeline";
+import type { Layout, LayoutInput, LayoutItem, ResponsiveLayouts } from "the-grid-engine";
+import type { TimelineDocument } from "the-grid-engine/timeline";
 import { EDGES, ENGINE_DEFAULTS, type BoardSettings } from "./playground-presets";
 
 /** The code panel prints what `boardCode` returns, and Copy copies the same string. */
@@ -40,7 +40,7 @@ function settingProps(settings: BoardSettings, touch = false): string[] {
   return props;
 }
 
-const GSAP_IMPORTS = ['import { GSAPAdapter } from "tiled-engine/gsap"; // needs: pnpm add gsap'];
+const GSAP_IMPORTS = ['import { GSAPAdapter } from "the-grid-engine/gsap"; // needs: pnpm add gsap'];
 const GSAP_SETUP = ["const runtime = createAnimationRuntime();", "runtime.register(GSAPAdapter);", ""];
 
 const TILES = [
@@ -99,10 +99,10 @@ export function boardCode(layout: Layout, settings: BoardSettings, options: Boar
   }
   return [
     'import { useState } from "react";',
-    `import { ${[...values, ...types].join(", ")} } from "tiled-engine";`,
+    `import { ${[...values, ...types].join(", ")} } from "the-grid-engine";`,
     ...(gsap ? GSAP_IMPORTS : []),
-    'import { useContainerWidth } from "tiled-engine/hooks";',
-    'import "tiled-engine/styles.css";',
+    'import { useContainerWidth } from "the-grid-engine/hooks";',
+    'import "the-grid-engine/styles.css";',
     "",
     ...(edges ? [`const edges: ResizeHandleAxis[] = [${EDGES.map((edge) => `"${edge}"`).join(", ")}];`, ""] : []),
     "const initialLayout: Layout = [",
@@ -151,9 +151,9 @@ export function screensCode(
   const gsap = settings.animationEngine === "gsap";
   return [
     'import { useState } from "react";',
-    `import { ResponsiveGridEngine, ${gsap ? "createAnimationRuntime, " : ""}type ResponsiveLayouts } from "tiled-engine";`,
+    `import { ResponsiveGridEngine, ${gsap ? "createAnimationRuntime, " : ""}type ResponsiveLayouts } from "the-grid-engine";`,
     ...(gsap ? GSAP_IMPORTS : []),
-    'import "tiled-engine/styles.css";',
+    'import "the-grid-engine/styles.css";',
     "",
     "const initialLayouts: ResponsiveLayouts = {",
     ...Object.entries(layouts).flatMap(([name, layout]) => [`  ${name}: [`, ...layoutLines(layout ?? [], "    "), "  ],"]),
@@ -190,7 +190,7 @@ export function timelineCode(doc: TimelineDocument): string {
     step.easing ? [`      easing: ${JSON.stringify(step.easing).replaceAll('"type"', "type").replaceAll('"stiffness"', "stiffness").replaceAll('"damping"', "damping").replaceAll(/([:,])(?=\S)/g, "$1 ")},`] : [];
   const field = (name: string, value: unknown) => (value === undefined ? [] : [`      ${name}: ${JSON.stringify(value)},`]);
   return [
-    'import { createTimelinePlayer, type TimelineDocument } from "tiled-engine/timeline";',
+    'import { createTimelinePlayer, type TimelineDocument } from "the-grid-engine/timeline";',
     "",
     "const timeline: TimelineDocument = {",
     `  format: "${doc.format}",`,

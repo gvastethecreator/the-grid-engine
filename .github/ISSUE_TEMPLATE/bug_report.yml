@@ -42,7 +42,7 @@ body:
     id: version
     attributes:
       label: Package version
-      description: What version of tiled-engine are you running?
+      description: What version of the-grid-engine are you running?
       placeholder: e.g., 1.0.0
     validations:
       required: true

@@ -8,7 +8,7 @@
  */
 
 /** Value of `TimelineDocument.format`. */
-export const TIMELINE_FORMAT = "tiled-engine/timeline";
+export const TIMELINE_FORMAT = "the-grid-engine/timeline";
 /** Current document version. `migrateTimeline` upgrades older versions to it. */
 export const TIMELINE_VERSION = 1;
 
@@ -89,7 +89,7 @@ export interface TimelineStep {
   layouts?: Record<string, TimelineLayoutItem[]>;
   /** Transition length in ms (default 300). Ignored on the first step and for springs. */
   duration?: number;
-  /** Transition easing (default the `--tiled-ease-in-out` token). */
+  /** Transition easing (default the `--grid-engine-ease-in-out` token). */
   easing?: TimelineEasing;
   /** Extra delay in ms per changing tile, in `tiles` order. */
   stagger?: number;

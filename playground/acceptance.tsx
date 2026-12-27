@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
-import { GridEngine, ResponsiveGridEngine, type Layout, type LayoutItem } from "tiled-engine";
-import { proposeGridTransfer } from "tiled-engine/core";
-import { useGridTransfer } from "tiled-engine/hooks";
-import "tiled-engine/styles.css";
+import { GridEngine, ResponsiveGridEngine, type Layout, type LayoutItem } from "the-grid-engine";
+import { proposeGridTransfer } from "the-grid-engine/core";
+import { useGridTransfer } from "the-grid-engine/hooks";
+import "the-grid-engine/styles.css";
 import "./fixtures.css";
 
 const ORIGIN: Layout = [
@@ -95,7 +95,7 @@ export function AcceptanceHarness() {
   // default is 20 empty rows); palette and auto-scroll keep the default because they need it.
   return (
     <div className="fixture-page">
-      <h1>tiled-engine acceptance</h1>
+      <h1>the-grid-engine acceptance</h1>
       <p className="fixture-lede">Integration fixtures driven by the browser probes.</p>
       <section data-testid="hydration">
         <h2>Hydration</h2>

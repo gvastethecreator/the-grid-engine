@@ -1,12 +1,12 @@
-# tiled-engine
+# the-grid-engine
 
-[Try tiled-engine in your browser](https://tiled-engine.gvaste.dev)
+[Try the-grid-engine in your browser](https://the-grid-engine.gvaste.dev)
 
-Build a React dashboard where people can drag, resize and arrange tiles using a pointer or keyboard. You own the layout and decide where to save it. This independent library has no affiliation with the Tiled map editor.
+Build a React dashboard where people can drag, resize and arrange tiles using a pointer or keyboard. You own the layout and decide where to save it. This independent library has no affiliation with `grid-engine`, the Phaser plugin. Version 0.1.0 was published as `tiled-engine`. To move from it, see the [changelog](https://github.com/gvastethecreator/the-grid-engine/blob/main/CHANGELOG.md).
 
 ## Try the grid
 
-[Open the playground](https://tiled-engine.gvaste.dev/playground/) to try the grid and copy the React code for your board. To run it locally, clone this repository and use Node 26 and pnpm 12.28.0.
+[Open the playground](https://the-grid-engine.gvaste.dev/playground/) to try the grid and copy the React code for your board. To run it locally, clone this repository and use Node 26 and pnpm 12.30.1.
 
 ```sh
 pnpm install --frozen-lockfile --ignore-scripts
@@ -15,7 +15,7 @@ pnpm run playground
 
 ## Install in your app
 
-Install [tiled-engine from npm](https://www.npmjs.com/package/tiled-engine) with `npm install tiled-engine` or `pnpm add tiled-engine`.
+Install [the-grid-engine from npm](https://www.npmjs.com/package/the-grid-engine) with `npm install the-grid-engine` or `pnpm add the-grid-engine`.
 
 For server rendering use Node 20 or newer. Use matching React and React DOM versions (18 or 19). Install `gsap` only for the two GSAP entries. Both ESM and CommonJS include TypeScript declarations.
 
@@ -23,8 +23,8 @@ For server rendering use Node 20 or newer. Use matching React and React DOM vers
 
 ```tsx
 import { useState } from "react";
-import { GridEngine, type Layout } from "tiled-engine";
-import "tiled-engine/styles.css";
+import { GridEngine, type Layout } from "the-grid-engine";
+import "the-grid-engine/styles.css";
 
 const initialLayout: Layout = [
   { i: "a", x: 0, y: 0, w: 2, h: 2 },
@@ -62,8 +62,8 @@ To try the keyboard, focus a tile and press Enter to grab it or R to resize it. 
 - Responsive layouts through `ResponsiveGridEngine`
 - Keyboard interaction and reduced-motion support
 - WAAPI, CSS and optional GSAP animation adapters
-- Selectable feedback presets (`"subtle"`, `"marked"`, `"expressive"`) with drag motion and `--tiled-*` tokens
-- Grid animations as data: `tiled-engine/timeline` plays and exports them, and `tiled-engine/timeline/tools` helps an agent review them
+- Selectable feedback presets (`"subtle"`, `"marked"`, `"expressive"`) with drag motion and `--grid-engine-*` tokens
+- Grid animations as data: `the-grid-engine/timeline` plays and exports them, and `the-grid-engine/timeline/tools` helps an agent review them
 - Static CSS generation for non-interactive output
 - Development diagnostics provider and overlay
 
@@ -75,7 +75,7 @@ By default a resize pushes the items in its way. With `resizeNeighbors="shrink"`
 <GridEngine cols={6} maxRows={4} resizeNeighbors="shrink" layout={layout} width={width} rowHeight={80}>
 ```
 
-The same option is a field of `LayoutPolicy` for `tiled-engine/core` (`resolveLayoutOperation`, `resolveGridResize`) and of `useGridLayout`.
+The same option is a field of `LayoutPolicy` for `the-grid-engine/core` (`resolveLayoutOperation`, `resolveGridResize`) and of `useGridLayout`.
 
 - A neighbour keeps at least `minW` × `minH` (1×1 by default). It gives the side that loses the fewest cells.
 - `static` items and items with `isResizable: false` give nothing. A neighbour is never pushed to make room for another one.
@@ -88,20 +88,20 @@ The same option is a field of `LayoutPolicy` for `tiled-engine/core` (`resolveLa
 
 | Import | Purpose |
 | --- | --- |
-| `tiled-engine` | Components, helpers, constants, and public types |
-| `tiled-engine/core` | Pure layout: collision, drag and resize steps, constraints, geometry, palette insert, grid transfer, and layout edits. No React. |
-| `tiled-engine/hooks` | Public React hooks for a custom presentation |
-| `tiled-engine/styles.css` | Required runtime styles |
-| `tiled-engine/static-grid` | Static layout CSS helpers |
-| `tiled-engine/debug` | Development diagnostics provider and overlay |
-| `tiled-engine/gsap` | Optional GSAP adapter and `resolveGsapTweenConfig` |
-| `tiled-engine/timeline` | Timeline model, validator, compiler, player, and HTML or module export. No React. |
-| `tiled-engine/timeline/tools` | `describeTimeline` and `renderTimelineReview` for agents |
-| `tiled-engine/timeline/gsap` | Optional GSAP driver for the timeline player (`gsapDriver`) |
+| `the-grid-engine` | Components, helpers, constants, and public types |
+| `the-grid-engine/core` | Pure layout: collision, drag and resize steps, constraints, geometry, palette insert, grid transfer, and layout edits. No React. |
+| `the-grid-engine/hooks` | Public React hooks for a custom presentation |
+| `the-grid-engine/styles.css` | Required runtime styles |
+| `the-grid-engine/static-grid` | Static layout CSS helpers |
+| `the-grid-engine/debug` | Development diagnostics provider and overlay |
+| `the-grid-engine/gsap` | Optional GSAP adapter and `resolveGsapTweenConfig` |
+| `the-grid-engine/timeline` | Timeline model, validator, compiler, player, and HTML or module export. No React. |
+| `the-grid-engine/timeline/tools` | `describeTimeline` and `renderTimelineReview` for agents |
+| `the-grid-engine/timeline/gsap` | Optional GSAP driver for the timeline player (`gsapDriver`) |
 
 ```ts
-import { proposePaletteInsert, resolveMoveElement } from "tiled-engine/core";
-import { useGridLayout } from "tiled-engine/hooks";
+import { proposePaletteInsert, resolveMoveElement } from "the-grid-engine/core";
+import { useGridLayout } from "the-grid-engine/hooks";
 ```
 
 ## Documentation
@@ -111,15 +111,15 @@ import { useGridLayout } from "tiled-engine/hooks";
 | [API reference](docs/api.md) | Public exports by subpath, props, layout model, presets, and timeline |
 | [Integration](docs/integration.md) | Consumer setup and runtime boundaries |
 | [Guide for coding agents](docs/agent-guide.md) | Add a grid to an existing app and verify it |
-| [Setup](https://github.com/gvastethecreator/tiled-engine/blob/main/docs/setup.md) | Local development, build, and release |
-| [Debug tools](https://github.com/gvastethecreator/tiled-engine/blob/main/docs/debug.md) | Inspect tile positions and collisions |
-| [Contributing](https://github.com/gvastethecreator/tiled-engine/blob/main/docs/contributing.md) | Contribution workflow |
-| [Security](https://github.com/gvastethecreator/tiled-engine/blob/main/SECURITY.md) | Vulnerability reporting |
+| [Setup](https://github.com/gvastethecreator/the-grid-engine/blob/main/docs/setup.md) | Local development, build, and release |
+| [Debug tools](https://github.com/gvastethecreator/the-grid-engine/blob/main/docs/debug.md) | Inspect tile positions and collisions |
+| [Contributing](https://github.com/gvastethecreator/the-grid-engine/blob/main/docs/contributing.md) | Contribution workflow |
+| [Security](https://github.com/gvastethecreator/the-grid-engine/blob/main/SECURITY.md) | Vulnerability reporting |
 
 ## Development
 
-Use Node 26 and pnpm 12.28.0. Run `pnpm install --frozen-lockfile --ignore-scripts` and `pnpm run verify`. See [AGENTS.md](https://github.com/gvastethecreator/tiled-engine/blob/main/AGENTS.md) for entry points and editing guidance.
+Use Node 26 and pnpm 12.30.1. Run `pnpm install --frozen-lockfile --ignore-scripts` and `pnpm run verify`. See [AGENTS.md](https://github.com/gvastethecreator/the-grid-engine/blob/main/AGENTS.md) for entry points and editing guidance.
 
 ## License
 
-MIT © [tiled-engine contributors](https://github.com/gvastethecreator/tiled-engine)
+MIT © [the-grid-engine contributors](https://github.com/gvastethecreator/the-grid-engine)

@@ -19,10 +19,10 @@
   --text: "Anybody", system-ui, sans-serif;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
 
-  --tiled-accent: var(--orange);
-  --tiled-item-radius: 5px;
-  --tiled-drop-radius: 5px;
-  --tiled-lift-shadow: 0 22px 34px -12px rgb(0 0 0 / 0.75);
+  --grid-engine-accent: var(--orange);
+  --grid-engine-item-radius: 5px;
+  --grid-engine-drop-radius: 5px;
+  --grid-engine-lift-shadow: 0 22px 34px -12px rgb(0 0 0 / 0.75);
 
   display: grid;
   grid-template: 60px minmax(0, 1fr) / 124px minmax(0, 1fr) clamp(360px, 27vw, 460px);
@@ -96,12 +96,12 @@
   text-align: center;
 }
 
-.wordmark span:nth-child(1) { width: 26px; font-stretch: 130%; }
-.wordmark span:nth-child(2) { width: 12px; }
-.wordmark span:nth-child(3) { width: 12px; }
-.wordmark span:nth-child(4) { width: 38px; font-stretch: 150%; background: var(--orange); color: #111; }
-.wordmark span:nth-child(5) { width: 24px; font-stretch: 110%; }
-.wordmark span:nth-child(6) { width: auto; padding: 0 0 0 5px; background: none; color: var(--soft); font-weight: 500; }
+.wordmark span:nth-child(2) { width: 38px; font-stretch: 150%; background: var(--orange); color: #111; }
+.wordmark span:nth-child(3) { width: 18px; }
+.wordmark span:nth-child(4) { width: 12px; }
+.wordmark span:nth-child(5) { width: 26px; font-stretch: 130%; }
+.wordmark span:is(:first-child, :last-child) { width: auto; padding: 0 2px 0 0; background: none; color: var(--soft); font-weight: 500; }
+.wordmark span:last-child { padding: 0 0 0 2px; }
 
 .top p {
   color: var(--soft);
@@ -896,13 +896,13 @@
 }
 
 .board-swap {
-  --tiled-item-radius: 3px;
+  --grid-engine-item-radius: 3px;
 }
 
 /* --- Tiles: bricks ------------------------------------------------------- */
 
 .board-fluid {
-  --tiled-item-radius: 3px;
+  --grid-engine-item-radius: 3px;
   background-image: none;
 }
 
@@ -1096,8 +1096,8 @@
 /* --- Tiles: front page --------------------------------------------------- */
 
 .board-shrink {
-  --tiled-item-radius: 0px;
-  --tiled-drop-radius: 0px;
+  --grid-engine-item-radius: 0px;
+  --grid-engine-drop-radius: 0px;
   border-radius: 0;
   background: #dcdcdc;
 }

@@ -8,7 +8,7 @@ Please **do not** open a public issue for security reports.
 
 Use GitHub’s private vulnerability reporting form when available.
 
-https://github.com/gvastethecreator/tiled-engine/security/advisories/new
+https://github.com/gvastethecreator/the-grid-engine/security/advisories/new
 
 Include:
 
@@ -21,7 +21,7 @@ We will acknowledge reports as soon as practical and coordinate disclosure.
 
 ## Scope notes
 
-`tiled-engine` is a client-side React layout library. Typical risks include:
+`the-grid-engine` is a client-side React layout library. Typical risks include:
 
 - XSS if host apps inject unsanitized HTML into tile children
 - Prototype pollution via untrusted layout payloads (validate external input at app boundary)

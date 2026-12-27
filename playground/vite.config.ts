@@ -8,13 +8,13 @@ const packageRoot = path.resolve(playgroundRoot, "..");
 
 /** Package names to source files, longest first. Vitest uses the same map. */
 export const engineAliases = {
-  "tiled-engine/styles.css": path.resolve(packageRoot, "src/styles.css"),
-  "tiled-engine/static-grid": path.resolve(packageRoot, "src/static-grid.ts"),
-  "tiled-engine/timeline": path.resolve(packageRoot, "src/timeline/index.ts"),
-  "tiled-engine/gsap": path.resolve(packageRoot, "src/animation/gsap-adapter.ts"),
-  "tiled-engine/core": path.resolve(packageRoot, "src/core.ts"),
-  "tiled-engine/hooks": path.resolve(packageRoot, "src/hooks.ts"),
-  "tiled-engine": path.resolve(packageRoot, "src/index.ts"),
+  "the-grid-engine/styles.css": path.resolve(packageRoot, "src/styles.css"),
+  "the-grid-engine/static-grid": path.resolve(packageRoot, "src/static-grid.ts"),
+  "the-grid-engine/timeline": path.resolve(packageRoot, "src/timeline/index.ts"),
+  "the-grid-engine/gsap": path.resolve(packageRoot, "src/animation/gsap-adapter.ts"),
+  "the-grid-engine/core": path.resolve(packageRoot, "src/core.ts"),
+  "the-grid-engine/hooks": path.resolve(packageRoot, "src/hooks.ts"),
+  "the-grid-engine": path.resolve(packageRoot, "src/index.ts"),
 };
 
 export default defineConfig({

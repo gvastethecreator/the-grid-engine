@@ -1,7 +1,7 @@
 /**
  * Grid Engine Styles
  *
- * Default styling for GridEngine. Import once: `import "tiled-engine/styles.css"`.
+ * Default styling for GridEngine. Import once: `import "the-grid-engine/styles.css"`.
  *
  * ---------------------------------------------------------------------------
  * Feedback tokens
@@ -10,45 +10,45 @@
  * use zero specificity, so a consumer declaration always wins.
  *
  *   Base
- *   --tiled-accent             Accent for focus, active handles and drop.   #3b82f6
- *   --tiled-danger             Invalid drop and delete hover.               #ef4444
+ *   --grid-engine-accent             Accent for focus, active handles and drop.   #3b82f6
+ *   --grid-engine-danger             Invalid drop and delete hover.               #ef4444
  *
  *   Handles (resize handles and the drag handle)
- *   --tiled-handle-color       Glyph, corner marks and edge bars.           near black / white
- *   --tiled-handle-contrast    Halo and drag-handle chip behind the color.  white / black
- *   --tiled-handle-opacity     Opacity of a shown handle (hover, focus).    0.9
- *   --tiled-handle-thickness   Edge bar thickness; corner stroke is half.   4px
+ *   --grid-engine-handle-color       Glyph, corner marks and edge bars.           near black / white
+ *   --grid-engine-handle-contrast    Halo and drag-handle chip behind the color.  white / black
+ *   --grid-engine-handle-opacity     Opacity of a shown handle (hover, focus).    0.9
+ *   --grid-engine-handle-thickness   Edge bar thickness; corner stroke is half.   4px
  *
  *   Focus
- *   --tiled-focus-color        Focus ring. Falls back to --tiled-accent.
- *   --tiled-focus-width        Focus ring width.                            2px
+ *   --grid-engine-focus-color        Focus ring. Falls back to --grid-engine-accent.
+ *   --grid-engine-focus-width        Focus ring width.                            2px
  *
  *   Drop feedback (placeholder and palette/transfer preview)
- *   --tiled-drop-color         Border and tint. Falls back to --tiled-accent.
- *   --tiled-drop-opacity       Tint opacity (invalid stripes use 2.5x).     0.14
- *   --tiled-drop-thickness     Border width.                                2px
- *   --tiled-drop-radius        Corner radius.                               8px
+ *   --grid-engine-drop-color         Border and tint. Falls back to --grid-engine-accent.
+ *   --grid-engine-drop-opacity       Tint opacity (invalid stripes use 2.5x).     0.14
+ *   --grid-engine-drop-thickness     Border width.                                2px
+ *   --grid-engine-drop-radius        Corner radius.                               8px
  *
  *   Tiles
- *   --tiled-item-radius        Corner radius of a tile box: the drag shadow and
+ *   --grid-engine-item-radius        Corner radius of a tile box: the drag shadow and
  *                              the focus ring follow it. Match your content.  8px
- *   --tiled-lift-shadow        Shadow of the dragged tile.                  0 20px 40px -10px rgb(0 0 0 / 0.25)
+ *   --grid-engine-lift-shadow        Shadow of the dragged tile.                  0 20px 40px -10px rgb(0 0 0 / 0.25)
  *
  *   Item controls (lock, delete)
- *   --tiled-control-bg, --tiled-control-color, --tiled-control-hover-bg
+ *   --grid-engine-control-bg, --grid-engine-control-color, --grid-engine-control-hover-bg
  *
  *   Motion (the JS runtime uses the same values: MOTION_TOKENS)
- *   --tiled-ease-out           Pickup, release, settle, feedback.           cubic-bezier(0.23, 1, 0.32, 1)
- *   --tiled-ease-in-out                                                     cubic-bezier(0.77, 0, 0.175, 1)
- *   --tiled-ease-spring        animationEasing "spring": stiffness 600,     linear(...)
+ *   --grid-engine-ease-out           Pickup, release, settle, feedback.           cubic-bezier(0.23, 1, 0.32, 1)
+ *   --grid-engine-ease-in-out                                                     cubic-bezier(0.77, 0, 0.175, 1)
+ *   --grid-engine-ease-spring        animationEasing "spring": stiffness 600,     linear(...)
  *                              damping 40, mass 1 (springToLinearEasing()).
- *   --tiled-duration-feedback  Hover, handle, control and shadow fades.     120ms
- *   --tiled-duration-lift      Pickup of the dragged tile.                  100ms
- *   --tiled-duration-release   Dropped tile glides to its cell ("marked";   300ms
+ *   --grid-engine-duration-feedback  Hover, handle, control and shadow fades.     120ms
+ *   --grid-engine-duration-lift      Pickup of the dragged tile.                  100ms
+ *   --grid-engine-duration-release   Dropped tile glides to its cell ("marked";   300ms
  *                              each preset and motion.settleDuration set their own).
- *   --tiled-duration-settle    Last step after a release or resize.         96ms
- *   --tiled-duration-reflow    Tiles moved by a layout change.              300ms
- *   --tiled-duration-resize    Resized tile follows its preview box.        80ms
+ *   --grid-engine-duration-settle    Last step after a release or resize.         96ms
+ *   --grid-engine-duration-reflow    Tiles moved by a layout change.              300ms
+ *   --grid-engine-duration-resize    Resized tile follows its preview box.        80ms
  *   With prefers-reduced-motion: reduce, every duration except feedback is 0ms.
  *   A grid with `durationScale` or a forced `reducedMotion` writes these six
  *   durations on its root (scaled, spatial ones 0ms when reduced), so a :root
@@ -76,61 +76,61 @@
    Tokens
    ============================================================================ */
 :where(:root) {
-  --tiled-accent: #3b82f6;
-  --tiled-danger: #ef4444;
-  --tiled-handle-color: rgb(17 24 39);
-  --tiled-handle-contrast: rgb(255 255 255);
-  --tiled-handle-opacity: 0.9;
-  --tiled-handle-thickness: 4px;
-  --tiled-focus-width: 2px;
-  --tiled-drop-opacity: 0.14;
-  --tiled-drop-thickness: 2px;
-  --tiled-drop-radius: 8px;
-  --tiled-item-radius: 8px;
-  --tiled-lift-shadow: 0 20px 40px -10px rgb(0 0 0 / 0.25);
-  --tiled-control-bg: rgb(255 255 255 / 0.92);
-  --tiled-control-color: #374151;
-  --tiled-control-hover-bg: #f3f4f6;
-  --tiled-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --tiled-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --grid-engine-accent: #3b82f6;
+  --grid-engine-danger: #ef4444;
+  --grid-engine-handle-color: rgb(17 24 39);
+  --grid-engine-handle-contrast: rgb(255 255 255);
+  --grid-engine-handle-opacity: 0.9;
+  --grid-engine-handle-thickness: 4px;
+  --grid-engine-focus-width: 2px;
+  --grid-engine-drop-opacity: 0.14;
+  --grid-engine-drop-thickness: 2px;
+  --grid-engine-drop-radius: 8px;
+  --grid-engine-item-radius: 8px;
+  --grid-engine-lift-shadow: 0 20px 40px -10px rgb(0 0 0 / 0.25);
+  --grid-engine-control-bg: rgb(255 255 255 / 0.92);
+  --grid-engine-control-color: #374151;
+  --grid-engine-control-hover-bg: #f3f4f6;
+  --grid-engine-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --grid-engine-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   /* Keep equal to springToLinearEasing() for the default spring (a test checks it). */
-  --tiled-ease-spring: linear(0, 0.0433 4.17%, 0.1453 8.33%, 0.2737 12.5%, 0.4076 16.67%, 0.534 20.83%, 0.6459 25%, 0.7404 29.17%, 0.817 33.33%, 0.8768 37.5%, 0.9221 41.67%, 0.9551 45.83%, 0.9782 50%, 0.9936 54.17%, 1.0032 58.33%, 1.0086 62.5%, 1.0112 66.67%, 1.0118 70.83%, 1.0112 75%, 1.0099 79.17%, 1.0084 83.33%, 1.0069 87.5%, 1.0054 91.67%, 1.0041 95.83%, 1);
-  --tiled-duration-feedback: 120ms;
-  --tiled-duration-lift: 100ms;
-  --tiled-duration-release: 300ms;
-  --tiled-duration-settle: 96ms;
-  --tiled-duration-reflow: 300ms;
-  --tiled-duration-resize: 80ms;
+  --grid-engine-ease-spring: linear(0, 0.0433 4.17%, 0.1453 8.33%, 0.2737 12.5%, 0.4076 16.67%, 0.534 20.83%, 0.6459 25%, 0.7404 29.17%, 0.817 33.33%, 0.8768 37.5%, 0.9221 41.67%, 0.9551 45.83%, 0.9782 50%, 0.9936 54.17%, 1.0032 58.33%, 1.0086 62.5%, 1.0112 66.67%, 1.0118 70.83%, 1.0112 75%, 1.0099 79.17%, 1.0084 83.33%, 1.0069 87.5%, 1.0054 91.67%, 1.0041 95.83%, 1);
+  --grid-engine-duration-feedback: 120ms;
+  --grid-engine-duration-lift: 100ms;
+  --grid-engine-duration-release: 300ms;
+  --grid-engine-duration-settle: 96ms;
+  --grid-engine-duration-reflow: 300ms;
+  --grid-engine-duration-resize: 80ms;
 }
 
 @media (prefers-reduced-motion: reduce) {
   :where(:root) {
-    --tiled-duration-lift: 0ms;
-    --tiled-duration-release: 0ms;
-    --tiled-duration-settle: 0ms;
-    --tiled-duration-reflow: 0ms;
-    --tiled-duration-resize: 0ms;
+    --grid-engine-duration-lift: 0ms;
+    --grid-engine-duration-release: 0ms;
+    --grid-engine-duration-settle: 0ms;
+    --grid-engine-duration-reflow: 0ms;
+    --grid-engine-duration-resize: 0ms;
   }
 }
 
 @media (prefers-color-scheme: dark) {
   :where(:root:not([data-theme="light"])) {
-    --tiled-handle-color: rgb(255 255 255);
-    --tiled-handle-contrast: rgb(0 0 0);
-    --tiled-drop-opacity: 0.18;
-    --tiled-control-bg: rgb(55 65 81 / 0.92);
-    --tiled-control-color: #e5e7eb;
-    --tiled-control-hover-bg: #4b5563;
+    --grid-engine-handle-color: rgb(255 255 255);
+    --grid-engine-handle-contrast: rgb(0 0 0);
+    --grid-engine-drop-opacity: 0.18;
+    --grid-engine-control-bg: rgb(55 65 81 / 0.92);
+    --grid-engine-control-color: #e5e7eb;
+    --grid-engine-control-hover-bg: #4b5563;
   }
 }
 
 :where(:root[data-theme="dark"], .dark) {
-  --tiled-handle-color: rgb(255 255 255);
-  --tiled-handle-contrast: rgb(0 0 0);
-  --tiled-drop-opacity: 0.18;
-  --tiled-control-bg: rgb(55 65 81 / 0.92);
-  --tiled-control-color: #e5e7eb;
-  --tiled-control-hover-bg: #4b5563;
+  --grid-engine-handle-color: rgb(255 255 255);
+  --grid-engine-handle-contrast: rgb(0 0 0);
+  --grid-engine-drop-opacity: 0.18;
+  --grid-engine-control-bg: rgb(55 65 81 / 0.92);
+  --grid-engine-control-color: #e5e7eb;
+  --grid-engine-control-hover-bg: #4b5563;
 }
 
 /* ============================================================================
@@ -165,10 +165,10 @@
 .grid-engine-item {
   box-sizing: border-box;
   /* The box is invisible, but its shadow and focus ring follow this radius. */
-  border-radius: var(--tiled-item-radius);
+  border-radius: var(--grid-engine-item-radius);
   touch-action: none;
   user-select: none;
-  transition: box-shadow var(--tiled-duration-feedback) ease;
+  transition: box-shadow var(--grid-engine-duration-feedback) ease;
   cursor: grab;
   pointer-events: auto;
 }
@@ -181,8 +181,8 @@
 /* The animation adapter owns movement. CSS keeps only non-spatial feedback. */
 .grid-engine-item.grid-engine-animate-layout {
   transition:
-    box-shadow var(--tiled-duration-feedback) ease,
-    opacity var(--tiled-duration-feedback) ease;
+    box-shadow var(--grid-engine-duration-feedback) ease,
+    opacity var(--grid-engine-duration-feedback) ease;
 }
 
 .grid-engine-item.grid-engine-item-gsap.grid-engine-animate-layout {
@@ -200,20 +200,20 @@
 }
 
 .grid-engine-item:focus-visible {
-  outline: var(--tiled-focus-width) solid var(--tiled-focus-color, var(--tiled-accent));
+  outline: var(--grid-engine-focus-width) solid var(--grid-engine-focus-color, var(--grid-engine-accent));
   outline-offset: 2px;
 }
 
 /* Keyboard move/resize mode: dashed ring, distinct from plain focus. */
 .grid-engine-item.grid-engine-keyboard-active {
-  outline: var(--tiled-focus-width) dashed var(--tiled-focus-color, var(--tiled-accent));
+  outline: var(--grid-engine-focus-width) dashed var(--grid-engine-focus-color, var(--grid-engine-accent));
   outline-offset: 3px;
 }
 
 .grid-engine-item.grid-engine-dragging {
   z-index: 1000;
   cursor: grabbing;
-  box-shadow: var(--tiled-lift-shadow);
+  box-shadow: var(--grid-engine-lift-shadow);
   /* OPTIMIZATION: Force GPU acceleration for smoother dragging */
   will-change: transform, left, top;
   transform: translateZ(0);
@@ -221,8 +221,8 @@
   pointer-events: none;
   /* Faster animation for snappier feel */
   animation-name: grid-item-float-in;
-  animation-duration: var(--tiled-duration-lift);
-  animation-timing-function: var(--tiled-ease-out);
+  animation-duration: var(--grid-engine-duration-lift);
+  animation-timing-function: var(--grid-engine-ease-out);
   animation-fill-mode: both;
 }
 
@@ -252,7 +252,7 @@
 
 .grid-engine-item.grid-engine-origin-clone .grid-engine-controls,
 .grid-engine-item.grid-engine-origin-clone .grid-engine-resize-handle,
-.grid-engine-item.grid-engine-origin-clone .tiled-drag-handle {
+.grid-engine-item.grid-engine-origin-clone .grid-engine-drag-handle {
   display: none !important;
 }
 
@@ -281,7 +281,7 @@
 .grid-engine-placeholder {
   z-index: 0;
   pointer-events: none;
-  animation: grid-placeholder-enter var(--tiled-duration-feedback) var(--tiled-ease-out);
+  animation: grid-placeholder-enter var(--grid-engine-duration-feedback) var(--grid-engine-ease-out);
 }
 
 .grid-engine.grid-engine-animation-gsap .grid-engine-placeholder,
@@ -291,60 +291,60 @@
 
 /* Static target: a border plus a tint layer, no pulse. placeholderStyle and the
    feedback preset scale the tokens through private factors on .grid-engine:
-   --_tiled-ghost-border/-tint (placeholderStyle) and --_tiled-preset-border/-tint. */
+   --_grid-engine-ghost-border/-tint (placeholderStyle) and --_grid-engine-preset-border/-tint. */
 .grid-engine-placeholder-content {
-  --_tiled-drop-c: var(--tiled-drop-color, var(--tiled-accent));
-  --_tiled-drop-w: calc(
-    var(--tiled-drop-thickness) * var(--_tiled-ghost-border, 1) * var(--_tiled-preset-border, 1)
+  --_grid-engine-drop-c: var(--grid-engine-drop-color, var(--grid-engine-accent));
+  --_grid-engine-drop-w: calc(
+    var(--grid-engine-drop-thickness) * var(--_grid-engine-ghost-border, 1) * var(--_grid-engine-preset-border, 1)
   );
   position: relative;
   box-sizing: border-box;
   width: 100%;
   height: 100%;
-  border: var(--_tiled-drop-w) dashed var(--_tiled-drop-c);
-  border-radius: var(--tiled-drop-radius);
+  border: var(--_grid-engine-drop-w) dashed var(--_grid-engine-drop-c);
+  border-radius: var(--grid-engine-drop-radius);
 }
 
 .grid-engine-placeholder-content::before {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: max(0px, calc(var(--tiled-drop-radius) - var(--_tiled-drop-w)));
-  background: var(--_tiled-drop-c);
+  border-radius: max(0px, calc(var(--grid-engine-drop-radius) - var(--_grid-engine-drop-w)));
+  background: var(--_grid-engine-drop-c);
   opacity: calc(
-    var(--tiled-drop-opacity) * var(--_tiled-ghost-tint, 1) * var(--_tiled-preset-tint, 1)
+    var(--grid-engine-drop-opacity) * var(--_grid-engine-ghost-tint, 1) * var(--_grid-engine-preset-tint, 1)
   );
 }
 
 /* placeholderStyle variants. "soft" is the base. */
 .grid-engine.grid-engine-ghost-minimal {
-  --_tiled-ghost-border: 0.5;
-  --_tiled-ghost-tint: 0.5;
+  --_grid-engine-ghost-border: 0.5;
+  --_grid-engine-ghost-tint: 0.5;
 }
 
 .grid-engine.grid-engine-ghost-strong {
-  --_tiled-ghost-border: 1.5;
-  --_tiled-ghost-tint: 1.6;
+  --_grid-engine-ghost-border: 1.5;
+  --_grid-engine-ghost-tint: 1.6;
 }
 
 .grid-engine.grid-engine-ghost-strong .grid-engine-placeholder-content {
-  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--_tiled-drop-c) 60%, transparent);
+  box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--_grid-engine-drop-c) 60%, transparent);
 }
 
 /* Invalid drop: the danger color, a solid border and stripes, readable without color. */
 .grid-engine-placeholder-invalid .grid-engine-placeholder-content {
-  --_tiled-drop-c: var(--tiled-danger);
+  --_grid-engine-drop-c: var(--grid-engine-danger);
   border-style: solid;
 }
 
 .grid-engine-placeholder-invalid .grid-engine-placeholder-content::before {
   background: repeating-linear-gradient(
     135deg,
-    color-mix(in srgb, var(--tiled-danger) 40%, transparent) 0 6px,
-    var(--tiled-danger) 6px 12px
+    color-mix(in srgb, var(--grid-engine-danger) 40%, transparent) 0 6px,
+    var(--grid-engine-danger) 6px 12px
   );
   opacity: calc(
-    var(--tiled-drop-opacity) * 2.5 * var(--_tiled-ghost-tint, 1) * var(--_tiled-preset-tint, 1)
+    var(--grid-engine-drop-opacity) * 2.5 * var(--_grid-engine-ghost-tint, 1) * var(--_grid-engine-preset-tint, 1)
   );
 }
 
@@ -372,34 +372,34 @@
 .grid-engine-controls {
   /* Resize hit areas reach half their size into the tile on every edge and corner,
      so the controls start past them and never cover a handle. */
-  --_tiled-controls-inset: calc(var(--_tiled-hit) / 2 + 2px);
+  --_grid-engine-controls-inset: calc(var(--_grid-engine-hit) / 2 + 2px);
   position: absolute;
   display: flex;
   gap: 4px;
   opacity: 0;
-  transition: opacity var(--tiled-duration-feedback) var(--tiled-ease-out);
+  transition: opacity var(--grid-engine-duration-feedback) var(--grid-engine-ease-out);
   z-index: 20;
 }
 
 /* Controls positions */
 .grid-engine-controls-top-left {
-  top: var(--_tiled-controls-inset);
-  left: var(--_tiled-controls-inset);
+  top: var(--_grid-engine-controls-inset);
+  left: var(--_grid-engine-controls-inset);
 }
 
 .grid-engine-controls-top-right {
-  top: var(--_tiled-controls-inset);
-  right: var(--_tiled-controls-inset);
+  top: var(--_grid-engine-controls-inset);
+  right: var(--_grid-engine-controls-inset);
 }
 
 .grid-engine-controls-bottom-left {
-  bottom: var(--_tiled-controls-inset);
-  left: var(--_tiled-controls-inset);
+  bottom: var(--_grid-engine-controls-inset);
+  left: var(--_grid-engine-controls-inset);
 }
 
 .grid-engine-controls-bottom-right {
-  bottom: var(--_tiled-controls-inset);
-  right: var(--_tiled-controls-inset);
+  bottom: var(--_grid-engine-controls-inset);
+  right: var(--_grid-engine-controls-inset);
 }
 
 .grid-engine-item:hover .grid-engine-controls,
@@ -416,43 +416,43 @@
   padding: 0;
   border: none;
   border-radius: 4px;
-  background: var(--tiled-control-bg);
-  color: var(--tiled-control-color);
+  background: var(--grid-engine-control-bg);
+  color: var(--grid-engine-control-color);
   cursor: pointer;
   transition:
-    background-color var(--tiled-duration-feedback) ease,
-    color var(--tiled-duration-feedback) ease,
-    transform var(--tiled-duration-feedback) var(--tiled-ease-out);
+    background-color var(--grid-engine-duration-feedback) ease,
+    color var(--grid-engine-duration-feedback) ease,
+    transform var(--grid-engine-duration-feedback) var(--grid-engine-ease-out);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
 .grid-engine-control-btn:hover {
-  background: var(--tiled-control-hover-bg);
+  background: var(--grid-engine-control-hover-bg);
 }
 
 .grid-engine-control-btn:focus-visible {
-  outline: var(--tiled-focus-width) solid var(--tiled-focus-color, var(--tiled-accent));
+  outline: var(--grid-engine-focus-width) solid var(--grid-engine-focus-color, var(--grid-engine-accent));
   outline-offset: 2px;
 }
 
 .grid-engine-control-lock.active {
-  background: var(--tiled-accent);
+  background: var(--grid-engine-accent);
   color: white;
 }
 
 .grid-engine-control-lock.active:hover {
-  background: color-mix(in srgb, var(--tiled-accent) 88%, black);
+  background: color-mix(in srgb, var(--grid-engine-accent) 88%, black);
 }
 
 .grid-engine-control-delete:hover {
-  background: var(--tiled-danger);
+  background: var(--grid-engine-danger);
   color: white;
 }
 
 /* ============================================================================
    Drag Handle (dragHandleConfig and the DragHandle components)
    ============================================================================ */
-.tiled-drag-handle {
+.grid-engine-drag-handle {
   position: absolute;
   z-index: 12; /* above resize handles (10) */
   box-sizing: border-box;
@@ -461,16 +461,16 @@
   min-width: 24px;
   min-height: 24px;
   border-radius: 6px;
-  color: var(--tiled-handle-color);
-  background: color-mix(in srgb, var(--tiled-handle-contrast) 72%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tiled-handle-color) 18%, transparent);
-  opacity: var(--tiled-handle-opacity);
+  color: var(--grid-engine-handle-color);
+  background: color-mix(in srgb, var(--grid-engine-handle-contrast) 72%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--grid-engine-handle-color) 18%, transparent);
+  opacity: var(--grid-engine-handle-opacity);
   cursor: grab;
   touch-action: none;
-  transition: opacity var(--tiled-duration-feedback) var(--tiled-ease-out);
+  transition: opacity var(--grid-engine-duration-feedback) var(--grid-engine-ease-out);
 }
 
-.tiled-drag-handle:active {
+.grid-engine-drag-handle:active {
   cursor: grabbing;
 }
 
@@ -481,7 +481,7 @@
    reach into the gap and can overlap a neighbor, so a handle takes the pointer
    only while its own tile is hovered, focused or resizing (always on touch). */
 .grid-engine-item {
-  --_tiled-hit: 24px;
+  --_grid-engine-hit: 24px;
 }
 
 .grid-engine-resize-handle {
@@ -494,11 +494,11 @@
   font: inherit;
   position: absolute;
   z-index: 10;
-  width: var(--_tiled-hit);
-  height: var(--_tiled-hit);
+  width: var(--_grid-engine-hit);
+  height: var(--_grid-engine-hit);
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--tiled-duration-feedback) var(--tiled-ease-out);
+  transition: opacity var(--grid-engine-duration-feedback) var(--grid-engine-ease-out);
   touch-action: none;
 }
 
@@ -509,22 +509,22 @@
   pointer-events: none;
   width: 10px;
   height: 10px;
-  border: 0 solid var(--tiled-handle-color);
+  border: 0 solid var(--grid-engine-handle-color);
   /* Two halos: one was too faint for a white mark on a white tile (dark theme). */
-  filter: drop-shadow(0 0 1px var(--tiled-handle-contrast))
-    drop-shadow(0 0 1px var(--tiled-handle-contrast));
-  opacity: var(--tiled-handle-opacity);
+  filter: drop-shadow(0 0 1px var(--grid-engine-handle-contrast))
+    drop-shadow(0 0 1px var(--grid-engine-handle-contrast));
+  opacity: var(--grid-engine-handle-opacity);
   transition:
-    border-color var(--tiled-duration-feedback) ease,
-    background-color var(--tiled-duration-feedback) ease,
-    opacity var(--tiled-duration-feedback) ease,
-    transform var(--tiled-duration-feedback) var(--tiled-ease-out);
+    border-color var(--grid-engine-duration-feedback) ease,
+    background-color var(--grid-engine-duration-feedback) ease,
+    opacity var(--grid-engine-duration-feedback) ease,
+    transform var(--grid-engine-duration-feedback) var(--grid-engine-ease-out);
 }
 
 .grid-engine-resize-handle:hover::after,
 .grid-engine-resize-handle:active::after,
 .grid-engine-resize-handle.active::after {
-  border-color: var(--tiled-accent);
+  border-color: var(--grid-engine-accent);
   opacity: 1;
 }
 
@@ -533,92 +533,92 @@
 .grid-engine-resize-handle-sw,
 .grid-engine-resize-handle-nw,
 .grid-engine-resize-handle-ne {
-  --_tiled-stroke: max(2px, calc(var(--tiled-handle-thickness) / 2));
+  --_grid-engine-stroke: max(2px, calc(var(--grid-engine-handle-thickness) / 2));
 }
 
 .grid-engine-resize-handle-se {
-  right: calc(var(--_tiled-hit) / -2);
-  bottom: calc(var(--_tiled-hit) / -2);
+  right: calc(var(--_grid-engine-hit) / -2);
+  bottom: calc(var(--_grid-engine-hit) / -2);
   cursor: se-resize;
 }
 
 .grid-engine-resize-handle-se::after {
   right: calc(50% + 3px);
   bottom: calc(50% + 3px);
-  border-right-width: var(--_tiled-stroke);
-  border-bottom-width: var(--_tiled-stroke);
+  border-right-width: var(--_grid-engine-stroke);
+  border-bottom-width: var(--_grid-engine-stroke);
 }
 
 .grid-engine-resize-handle-sw {
-  left: calc(var(--_tiled-hit) / -2);
-  bottom: calc(var(--_tiled-hit) / -2);
+  left: calc(var(--_grid-engine-hit) / -2);
+  bottom: calc(var(--_grid-engine-hit) / -2);
   cursor: sw-resize;
 }
 
 .grid-engine-resize-handle-sw::after {
   left: calc(50% + 3px);
   bottom: calc(50% + 3px);
-  border-left-width: var(--_tiled-stroke);
-  border-bottom-width: var(--_tiled-stroke);
+  border-left-width: var(--_grid-engine-stroke);
+  border-bottom-width: var(--_grid-engine-stroke);
 }
 
 .grid-engine-resize-handle-nw {
-  left: calc(var(--_tiled-hit) / -2);
-  top: calc(var(--_tiled-hit) / -2);
+  left: calc(var(--_grid-engine-hit) / -2);
+  top: calc(var(--_grid-engine-hit) / -2);
   cursor: nw-resize;
 }
 
 .grid-engine-resize-handle-nw::after {
   left: calc(50% + 3px);
   top: calc(50% + 3px);
-  border-left-width: var(--_tiled-stroke);
-  border-top-width: var(--_tiled-stroke);
+  border-left-width: var(--_grid-engine-stroke);
+  border-top-width: var(--_grid-engine-stroke);
 }
 
 .grid-engine-resize-handle-ne {
-  right: calc(var(--_tiled-hit) / -2);
-  top: calc(var(--_tiled-hit) / -2);
+  right: calc(var(--_grid-engine-hit) / -2);
+  top: calc(var(--_grid-engine-hit) / -2);
   cursor: ne-resize;
 }
 
 .grid-engine-resize-handle-ne::after {
   right: calc(50% + 3px);
   top: calc(50% + 3px);
-  border-right-width: var(--_tiled-stroke);
-  border-top-width: var(--_tiled-stroke);
+  border-right-width: var(--_grid-engine-stroke);
+  border-top-width: var(--_grid-engine-stroke);
 }
 
 /* Edge handles: span between the corner hit areas, bar centered on the edge. */
 .grid-engine-resize-handle-n,
 .grid-engine-resize-handle-s {
-  left: calc(var(--_tiled-hit) / 2);
-  right: calc(var(--_tiled-hit) / 2);
+  left: calc(var(--_grid-engine-hit) / 2);
+  right: calc(var(--_grid-engine-hit) / 2);
   width: auto;
   cursor: ns-resize;
 }
 
 .grid-engine-resize-handle-n {
-  top: calc(var(--_tiled-hit) / -2);
+  top: calc(var(--_grid-engine-hit) / -2);
 }
 
 .grid-engine-resize-handle-s {
-  bottom: calc(var(--_tiled-hit) / -2);
+  bottom: calc(var(--_grid-engine-hit) / -2);
 }
 
 .grid-engine-resize-handle-e,
 .grid-engine-resize-handle-w {
-  top: calc(var(--_tiled-hit) / 2);
-  bottom: calc(var(--_tiled-hit) / 2);
+  top: calc(var(--_grid-engine-hit) / 2);
+  bottom: calc(var(--_grid-engine-hit) / 2);
   height: auto;
   cursor: ew-resize;
 }
 
 .grid-engine-resize-handle-w {
-  left: calc(var(--_tiled-hit) / -2);
+  left: calc(var(--_grid-engine-hit) / -2);
 }
 
 .grid-engine-resize-handle-e {
-  right: calc(var(--_tiled-hit) / -2);
+  right: calc(var(--_grid-engine-hit) / -2);
 }
 
 .grid-engine-resize-handle-n::after,
@@ -629,21 +629,21 @@
   top: 50%;
   border: 0;
   border-radius: 999px;
-  background: var(--tiled-handle-color);
+  background: var(--grid-engine-handle-color);
   filter: none;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tiled-handle-contrast) 60%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--grid-engine-handle-contrast) 60%, transparent);
 }
 
 .grid-engine-resize-handle-n::after,
 .grid-engine-resize-handle-s::after {
   width: 24px;
-  height: var(--tiled-handle-thickness);
+  height: var(--grid-engine-handle-thickness);
   transform: translate(-50%, -50%);
 }
 
 .grid-engine-resize-handle-e::after,
 .grid-engine-resize-handle-w::after {
-  width: var(--tiled-handle-thickness);
+  width: var(--grid-engine-handle-thickness);
   height: 24px;
   transform: translate(-50%, -50%);
 }
@@ -656,7 +656,7 @@
 .grid-engine-resize-handle-s.active::after,
 .grid-engine-resize-handle-e.active::after,
 .grid-engine-resize-handle-w.active::after {
-  background: var(--tiled-accent);
+  background: var(--grid-engine-accent);
 }
 
 /* ============================================================================
@@ -675,14 +675,14 @@
 
 /* Fine pointers reveal the drag handle on hover or focus; touch keeps it shown. */
 @media (hover: hover) and (pointer: fine) {
-  .grid-engine-item .tiled-drag-handle {
+  .grid-engine-item .grid-engine-drag-handle {
     opacity: 0;
   }
 
-  .grid-engine-item:hover .tiled-drag-handle,
-  .grid-engine-item:focus-within .tiled-drag-handle,
-  .grid-engine-item.grid-engine-dragging .tiled-drag-handle {
-    opacity: var(--tiled-handle-opacity);
+  .grid-engine-item:hover .grid-engine-drag-handle,
+  .grid-engine-item:focus-within .grid-engine-drag-handle,
+  .grid-engine-item.grid-engine-dragging .grid-engine-drag-handle {
+    opacity: var(--grid-engine-handle-opacity);
   }
 
   /* Hover ring stays below focus and keyboard rings. During a gesture the captured
@@ -690,10 +690,10 @@
   .grid-engine-item:where(
       :not(.grid-engine-static, .grid-engine-dragging, .grid-engine-resizing)
     ):hover:not(:focus-visible):not(.grid-engine-keyboard-active) {
-    outline: var(--tiled-focus-width) solid
+    outline: var(--grid-engine-focus-width) solid
       color-mix(
         in srgb,
-        var(--tiled-focus-color, var(--tiled-accent)) var(--_tiled-hover-ring-mix, 55%),
+        var(--grid-engine-focus-color, var(--grid-engine-accent)) var(--_grid-engine-hover-ring-mix, 55%),
         transparent
       );
     outline-offset: 2px;
@@ -714,7 +714,7 @@
 /* Touch: bigger hit areas, the main corner and controls stay visible. */
 @media (pointer: coarse) {
   .grid-engine-item {
-    --_tiled-hit: 32px;
+    --_grid-engine-hit: 32px;
   }
 
   .grid-engine-resize-handle {
@@ -730,10 +730,10 @@
      gesture runs. Fine pointers do not need this: hover stays on the captured tile.
      It restyles every handle at pickup and release, so it stays touch-only. */
   .grid-engine.grid-engine-is-dragging .grid-engine-item:not(.grid-engine-dragging) .grid-engine-resize-handle,
-  .grid-engine.grid-engine-is-dragging .grid-engine-item:not(.grid-engine-dragging) .tiled-drag-handle,
+  .grid-engine.grid-engine-is-dragging .grid-engine-item:not(.grid-engine-dragging) .grid-engine-drag-handle,
   .grid-engine.grid-engine-is-dragging .grid-engine-item:not(.grid-engine-dragging) .grid-engine-controls,
   .grid-engine.grid-engine-is-resizing .grid-engine-item:not(.grid-engine-resizing) .grid-engine-resize-handle,
-  .grid-engine.grid-engine-is-resizing .grid-engine-item:not(.grid-engine-resizing) .tiled-drag-handle,
+  .grid-engine.grid-engine-is-resizing .grid-engine-item:not(.grid-engine-resizing) .grid-engine-drag-handle,
   .grid-engine.grid-engine-is-resizing .grid-engine-item:not(.grid-engine-resizing) .grid-engine-controls {
     opacity: 0;
   }
@@ -758,7 +758,7 @@
 }
 
 .grid-engine-item[data-keyboard-mode="resize"] .grid-engine-resize-handle-se::after {
-  border-color: var(--tiled-accent);
+  border-color: var(--grid-engine-accent);
   opacity: 1;
 }
 
@@ -779,9 +779,9 @@
 /* A · "subtle": only the corner mark on hover, a borderless tint as the target,
    a chipless grip with a halo, no hover ring. */
 .grid-engine[data-feedback-preset="subtle"] {
-  --_tiled-preset-border: 0;
-  --_tiled-preset-tint: 1.4;
-  --_tiled-hover-ring-mix: 0%;
+  --_grid-engine-preset-border: 0;
+  --_grid-engine-preset-tint: 1.4;
+  --_grid-engine-hover-ring-mix: 0%;
 }
 
 .grid-engine[data-feedback-preset="subtle"] .grid-engine-resize-handle::after {
@@ -789,7 +789,7 @@
 }
 
 .grid-engine[data-feedback-preset="subtle"] .grid-engine-resize-handle-se::after {
-  opacity: var(--tiled-handle-opacity);
+  opacity: var(--grid-engine-handle-opacity);
 }
 
 .grid-engine[data-feedback-preset="subtle"] .grid-engine-resize-handle:hover::after,
@@ -800,21 +800,21 @@
 
 /* A lighter chip without a ring. A glyph with only a halo got lost on light tiles
    in the dark theme (white glyph on white). */
-.grid-engine[data-feedback-preset="subtle"] .tiled-drag-handle {
-  background: color-mix(in srgb, var(--tiled-handle-contrast) 55%, transparent);
+.grid-engine[data-feedback-preset="subtle"] .grid-engine-drag-handle {
+  background: color-mix(in srgb, var(--grid-engine-handle-contrast) 55%, transparent);
   box-shadow: none;
 }
 
-.grid-engine[data-feedback-preset="subtle"] .tiled-drag-handle:hover {
-  background: color-mix(in srgb, var(--tiled-handle-contrast) 72%, transparent);
+.grid-engine[data-feedback-preset="subtle"] .grid-engine-drag-handle:hover {
+  background: color-mix(in srgb, var(--grid-engine-handle-contrast) 72%, transparent);
 }
 
 /* C · "expressive": round handles, a solid grip chip, a full-strength hover ring,
    and a target with a halo. */
 .grid-engine[data-feedback-preset="expressive"] {
-  --_tiled-preset-border: 1.5;
-  --_tiled-preset-tint: 1.6;
-  --_tiled-hover-ring-mix: 100%;
+  --_grid-engine-preset-border: 1.5;
+  --_grid-engine-preset-tint: 1.6;
+  --_grid-engine-hover-ring-mix: 100%;
 }
 
 .grid-engine[data-feedback-preset="expressive"] .grid-engine-resize-handle::after {
@@ -822,12 +822,12 @@
   top: 50%;
   right: auto;
   bottom: auto;
-  width: calc(8px + var(--tiled-handle-thickness));
-  height: calc(8px + var(--tiled-handle-thickness));
+  width: calc(8px + var(--grid-engine-handle-thickness));
+  height: calc(8px + var(--grid-engine-handle-thickness));
   border: 0;
   border-radius: 999px;
-  background: var(--tiled-handle-contrast);
-  box-shadow: 0 0 0 max(2px, calc(var(--tiled-handle-thickness) / 2)) var(--tiled-handle-color),
+  background: var(--grid-engine-handle-contrast);
+  box-shadow: 0 0 0 max(2px, calc(var(--grid-engine-handle-thickness) / 2)) var(--grid-engine-handle-color),
     0 1px 3px rgb(0 0 0 / 0.3);
   filter: none;
   transform: translate(-50%, -50%);
@@ -840,8 +840,8 @@
     .grid-engine-resize-handle-e,
     .grid-engine-resize-handle-w
   )::after {
-  width: calc(4px + var(--tiled-handle-thickness));
-  height: calc(4px + var(--tiled-handle-thickness));
+  width: calc(4px + var(--grid-engine-handle-thickness));
+  height: calc(4px + var(--grid-engine-handle-thickness));
 }
 
 .grid-engine[data-feedback-preset="expressive"] .grid-engine-resize-handle:hover::after,
@@ -850,24 +850,24 @@
 .grid-engine[data-feedback-preset="expressive"]
   .grid-engine-item[data-keyboard-mode="resize"]
   .grid-engine-resize-handle-se::after {
-  background: var(--tiled-handle-contrast);
-  box-shadow: 0 0 0 max(2px, calc(var(--tiled-handle-thickness) / 2)) var(--tiled-accent),
+  background: var(--grid-engine-handle-contrast);
+  box-shadow: 0 0 0 max(2px, calc(var(--grid-engine-handle-thickness) / 2)) var(--grid-engine-accent),
     0 1px 3px rgb(0 0 0 / 0.3);
   transform: translate(-50%, -50%) scale(1.15);
 }
 
-.grid-engine[data-feedback-preset="expressive"] .tiled-drag-handle {
+.grid-engine[data-feedback-preset="expressive"] .grid-engine-drag-handle {
   border-radius: 999px;
-  background: var(--tiled-handle-contrast);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tiled-handle-color) 24%, transparent),
+  background: var(--grid-engine-handle-contrast);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--grid-engine-handle-color) 24%, transparent),
     0 1px 3px rgb(0 0 0 / 0.3);
 }
 
 .grid-engine[data-feedback-preset="expressive"] .grid-engine-placeholder-content {
   border-style: solid;
-  border-color: color-mix(in srgb, var(--_tiled-drop-c) 45%, transparent);
-  box-shadow: 0 0 calc(var(--tiled-drop-thickness) * 9)
-    color-mix(in srgb, var(--_tiled-drop-c) 50%, transparent);
+  border-color: color-mix(in srgb, var(--_grid-engine-drop-c) 45%, transparent);
+  box-shadow: 0 0 calc(var(--grid-engine-drop-thickness) * 9)
+    color-mix(in srgb, var(--_grid-engine-drop-c) 50%, transparent);
 }
 
 /* ============================================================================
@@ -907,7 +907,7 @@
    ============================================================================ */
 /* The system preference applies unless the grid forces a mode (`reducedMotion`,
    `respectReducedMotion={false}`): then the grid root carries `data-reduced-motion`
-   and writes its own `--tiled-duration-*` tokens. "always" gets the same rules below. */
+   and writes its own `--grid-engine-duration-*` tokens. "always" gets the same rules below. */
 @media (prefers-reduced-motion: reduce) {
   .grid-engine:not([data-reduced-motion="never"]),
   :is(
@@ -916,13 +916,13 @@
       .grid-engine-controls,
       .grid-engine-control-btn,
       .grid-engine-resize-handle,
-      .tiled-drag-handle
+      .grid-engine-drag-handle
     ):not([data-reduced-motion="never"] *),
   .grid-engine-resize-handle:not([data-reduced-motion="never"] *)::after {
     transition: none;
   }
 
-  /* The dragged tile keeps its pickup keyframe: --tiled-duration-lift is 0ms here, so it
+  /* The dragged tile keeps its pickup keyframe: --grid-engine-duration-lift is 0ms here, so it
      only holds the final opacity. Removing it left the tile at its inline drag opacity
      (0 without showDraggedItem), so the tile vanished while dragging. */
   .grid-engine:not([data-reduced-motion="never"]),
@@ -932,7 +932,7 @@
       .grid-engine-controls,
       .grid-engine-control-btn,
       .grid-engine-resize-handle,
-      .tiled-drag-handle
+      .grid-engine-drag-handle
     ):not([data-reduced-motion="never"] *),
   .grid-engine-resize-handle:not([data-reduced-motion="never"] *)::after {
     animation: none !important;
@@ -947,7 +947,7 @@
     .grid-engine-controls,
     .grid-engine-control-btn,
     .grid-engine-resize-handle,
-    .tiled-drag-handle
+    .grid-engine-drag-handle
   ),
 .grid-engine[data-reduced-motion="always"] .grid-engine-resize-handle::after {
   transition: none;
@@ -961,7 +961,7 @@
     .grid-engine-controls,
     .grid-engine-control-btn,
     .grid-engine-resize-handle,
-    .tiled-drag-handle
+    .grid-engine-drag-handle
   ),
 .grid-engine[data-reduced-motion="always"] .grid-engine-resize-handle::after {
   animation: none !important;

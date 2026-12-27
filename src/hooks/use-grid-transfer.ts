@@ -96,7 +96,7 @@ export interface UseGridTransferResult {
   cancel: () => void;
 }
 
-const TRANSFER_YIELD_ATTR = "data-tiled-engine-transfer";
+const TRANSFER_YIELD_ATTR = "data-grid-engine-transfer";
 
 function markOriginYield(node: HTMLElement | null, itemId: string) {
   node?.setAttribute(TRANSFER_YIELD_ATTR, itemId);

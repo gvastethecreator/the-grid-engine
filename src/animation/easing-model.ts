@@ -14,7 +14,7 @@ export interface SpringParams {
 
 export type EaseFunction = (progress: number) => number;
 
-/** Spring behind the `--tiled-ease-spring` token: ζ ≈ 0.82, about 1.2 % overshoot. */
+/** Spring behind the `--grid-engine-ease-spring` token: ζ ≈ 0.82, about 1.2 % overshoot. */
 export const DEFAULT_SPRING = { stiffness: 600, damping: 40, mass: 1 } as const;
 
 /** Used only where the browser cannot parse `linear()`. */

@@ -584,15 +584,15 @@ describe("useGridTransfer", () => {
     act(() => {
       window.dispatchEvent(pointer("pointermove", 1, 710, 10));
     });
-    expect(origin.getAttribute("data-tiled-engine-transfer")).toBe("a");
+    expect(origin.getAttribute("data-grid-engine-transfer")).toBe("a");
     act(() => {
       window.dispatchEvent(pointer("pointermove", 1, 110, 10));
     });
-    expect(origin.getAttribute("data-tiled-engine-transfer")).toBeNull();
+    expect(origin.getAttribute("data-grid-engine-transfer")).toBeNull();
     act(() => {
       window.dispatchEvent(pointer("pointerup", 1, 110, 10));
     });
-    expect(origin.getAttribute("data-tiled-engine-transfer")).toBeNull();
+    expect(origin.getAttribute("data-grid-engine-transfer")).toBeNull();
     expect(proposals.filter((proposal) => proposal.status === "applied")).toEqual([]);
     origin.remove();
     dest.remove();

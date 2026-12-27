@@ -1,5 +1,5 @@
 import { memo, type CSSProperties, type ReactNode } from "react";
-import type { LayoutItem } from "tiled-engine";
+import type { LayoutItem } from "the-grid-engine";
 import { PICTURE, pieceHome, type SceneId } from "./playground-presets";
 
 /**

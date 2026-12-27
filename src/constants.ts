@@ -54,7 +54,7 @@ export const DRAG_RELEASE_EPSILON_PX = 0.55;
 /**
  * Drag motion of each feedback preset (GridEngine `feedbackPreset`). The `motion` prop
  * overrides any field. No preset carries momentum: inertia fights aiming at a cell.
- * - subtle: shadow only, no scale; `--tiled-ease-out` glide of 180 ms, no spring.
+ * - subtle: shadow only, no scale; `--grid-engine-ease-out` glide of 180 ms, no spring.
  * - marked: lift to 1.02 with the shadow; spring glide of 300 ms (1.2 % overshoot).
  * - expressive: lift to 1.03, lean up to 3° from the pointer velocity; spring glide of 300 ms.
  */

@@ -1,6 +1,6 @@
 /**
- * `tiled-engine/timeline/gsap`: a GSAP driver for `createTimelinePlayer`. Needs the
- * optional `gsap` peer; `tiled-engine/timeline` itself never imports GSAP.
+ * `the-grid-engine/timeline/gsap`: a GSAP driver for `createTimelinePlayer`. Needs the
+ * optional `gsap` peer; `the-grid-engine/timeline` itself never imports GSAP.
  */
 import gsap from "gsap";
 
@@ -104,8 +104,8 @@ function toVars(frame: Keyframe, calc: Set<string>): Vars {
  * The tracks run on GSAP's ticker, so `gsap.globalTimeline` controls reach them.
  *
  * @example
- * import { createTimelinePlayer } from "tiled-engine/timeline";
- * import { gsapDriver } from "tiled-engine/timeline/gsap";
+ * import { createTimelinePlayer } from "the-grid-engine/timeline";
+ * import { gsapDriver } from "the-grid-engine/timeline/gsap";
  * createTimelinePlayer(doc, stage, { driver: gsapDriver });
  */
 export const gsapDriver: TimelineDriver = {

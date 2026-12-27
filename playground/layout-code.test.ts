@@ -70,9 +70,9 @@ describe("copied code", () => {
 });
 
 const pathsFrom = (src: string) => ({
-  "tiled-engine": [`${src}/index.ts`],
-  "tiled-engine/hooks": [`${src}/hooks.ts`],
-  "tiled-engine/gsap": [`${src}/animation/gsap-adapter.ts`],
-  "tiled-engine/timeline": [`${src}/timeline/index.ts`],
-  "tiled-engine/styles.css": [`${src}/styles.css`],
+  "the-grid-engine": [`${src}/index.ts`],
+  "the-grid-engine/hooks": [`${src}/hooks.ts`],
+  "the-grid-engine/gsap": [`${src}/animation/gsap-adapter.ts`],
+  "the-grid-engine/timeline": [`${src}/timeline/index.ts`],
+  "the-grid-engine/styles.css": [`${src}/styles.css`],
 });

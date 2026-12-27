@@ -71,7 +71,7 @@ class PerformanceLogger {
   }
 
   downloadLogs(filename = "grid-performance-logs.txt") {
-    const header = `TILED ENGINE PERFORMANCE LOGS\nGenerated: ${new Date().toISOString()}\nTotal Logs: ${this.logs.length}\n${"=".repeat(60)}\n\n`;
+    const header = `THE-GRID-ENGINE PERFORMANCE LOGS\nGenerated: ${new Date().toISOString()}\nTotal Logs: ${this.logs.length}\n${"=".repeat(60)}\n\n`;
     const content = header + this.logs.join("\n");
     const blob = new Blob([content], { type: "text/plain" });
     const url = URL.createObjectURL(blob);

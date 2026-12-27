@@ -2,7 +2,7 @@ import type { TimelineDocument } from "../timeline";
 
 /** The spike's demo: 5 tiles, 4 steps (move, spring resize, staggered reorder, one tile entering). */
 export const demoTimeline: TimelineDocument = {
-  format: "tiled-engine/timeline",
+  format: "the-grid-engine/timeline",
   version: 1,
   geometry: { cols: 12, rowHeight: 60, margin: [12, 12], containerPadding: [12, 12] },
   loop: true,
@@ -77,7 +77,7 @@ const box = (i: string, x: number, y: number, w: number, h: number) => ({ i, x, 
  * only sm changes (c shrinks).
  */
 export const breakpointTimeline: TimelineDocument = {
-  format: "tiled-engine/timeline",
+  format: "the-grid-engine/timeline",
   version: 1,
   geometry: { cols: 12, rowHeight: 40, margin: [8, 8] },
   breakpoints: { lg: { minWidth: 900 }, md: { minWidth: 600, cols: 8 }, sm: { minWidth: 0, cols: 4 } },

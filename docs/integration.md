@@ -1,6 +1,6 @@
 # Integration guide
 
-How to consume `tiled-engine` in a React application.
+How to consume `the-grid-engine` in a React application.
 
 ## Install
 
@@ -11,14 +11,14 @@ For a coding assistant, start with the [agent guide](agent-guide.md).
 ## Minimal wiring
 
 1. Import `GridEngine` (or `ResponsiveGridEngine`)
-2. Import `tiled-engine/styles.css` once at app root
+2. Import `the-grid-engine/styles.css` once at app root
 3. Keep layout state in the parent (`useState` / store)
 4. Give each child a stable `key` matching `LayoutItem.i`
 
 ```tsx
 import { useState } from "react";
-import { GridEngine, type Layout } from "tiled-engine";
-import "tiled-engine/styles.css";
+import { GridEngine, type Layout } from "the-grid-engine";
+import "the-grid-engine/styles.css";
 
 export function Dashboard() {
   const [layout, setLayout] = useState<Layout>([
@@ -49,21 +49,21 @@ export function Dashboard() {
 ## Animation
 
 - Default path uses WAAPI/CSS adapters inside the package
-- Optional GSAP: install `gsap`, import `GSAPAdapter` from `tiled-engine/gsap`, and register it on the grid’s own [animation runtime](./api.md#animation)
+- Optional GSAP: install `gsap`, import `GSAPAdapter` from `the-grid-engine/gsap`, and register it on the grid’s own [animation runtime](./api.md#animation)
 - Always respect user reduced-motion preferences in host UI
 
 ## Timeline
 
-`tiled-engine/timeline` plays a grid animation described as data in any DOM element and exports it as one HTML page or an ES module, with no React and no dependencies. `tiled-engine/timeline/tools` is for agents that build the animation with a person. See the Timeline section of [api.md](./api.md#timeline).
+`the-grid-engine/timeline` plays a grid animation described as data in any DOM element and exports it as one HTML page or an ES module, with no React and no dependencies. `the-grid-engine/timeline/tools` is for agents that build the animation with a person. See the Timeline section of [api.md](./api.md#timeline).
 
 ## SSR / static output
 
-Render `GridEngine` with the same width and layout on server and client. `ResponsiveGridEngine` first renders a container and measures it after mounting. Prefer `tiled-engine/static-grid` when you need layout CSS without interactive drag/resize.
+Render `GridEngine` with the same width and layout on server and client. `ResponsiveGridEngine` first renders a container and measures it after mounting. Prefer `the-grid-engine/static-grid` when you need layout CSS without interactive drag/resize.
 
 ## Debugging
 
 ```tsx
-import { GridDebugProvider, GridDebugOverlay } from "tiled-engine/debug";
+import { GridDebugProvider, GridDebugOverlay } from "the-grid-engine/debug";
 ```
 
 Use debug tools only in development bundles.

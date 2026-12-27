@@ -35,7 +35,7 @@ describe("grid engine config model", () => {
     expect(config.resizeHandles).toEqual([]);
     expect(config.showControls).toBe(false);
     expect(config.controlsPosition).toBe("top-right");
-    expect(config.draggableHandle).toBe(".tiled-drag-handle");
+    expect(config.draggableHandle).toBe(".grid-engine-drag-handle");
     expect(config.dragMinDistance).toBe(20);
   });
 

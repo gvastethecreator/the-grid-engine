@@ -7,7 +7,7 @@ import type { Breakpoint, CollisionMode, LayoutItem, ResponsiveLayouts } from ".
 import { createGridGeometry, type GridGeometry } from "./grid-geometry";
 import { resolveResponsiveProjection } from "./responsive-grid-model";
 
-const DEFAULT_CONTAINER_SELECTOR = ".tiled-responsive-grid";
+const DEFAULT_CONTAINER_SELECTOR = ".grid-engine-responsive";
 
 interface StaticGridLinearLength {
   percent: number;

@@ -11,15 +11,15 @@ import {
   GridEngine,
   type Layout,
   type LayoutItem,
-} from "tiled-engine";
-import { compact, resolveGridDrag, type DragResolutionConfig } from "tiled-engine/core";
-import "tiled-engine/styles.css";
+} from "the-grid-engine";
+import { compact, resolveGridDrag, type DragResolutionConfig } from "the-grid-engine/core";
+import "the-grid-engine/styles.css";
 import "./fixtures.css";
 
 declare global {
   interface Window {
-    __tiledPerf?: PerfReport;
-    __tiledEngineDragWork?: number[];
+    __gridEnginePerf?: PerfReport;
+    __gridEngineDragWork?: number[];
   }
 }
 
@@ -259,7 +259,7 @@ export function PerfHarness() {
   };
 
   useEffect(() => {
-    window.__tiledEngineDragWork = [];
+    window.__gridEngineDragWork = [];
     const compactTimes = sampleWork(() => {
       compact(initial, "vertical", 12);
     }, 5, 30);
@@ -323,7 +323,7 @@ export function PerfHarness() {
     rafId = requestAnimationFrame(onRaf);
 
     const buildReport = (): PerfReport => {
-      const scheduled = window.__tiledEngineDragWork ?? [];
+      const scheduled = window.__gridEngineDragWork ?? [];
       const overruns: PerfReport["interaction"]["overruns"] = [];
       const pushOver = (kind: PerfReport["interaction"]["overruns"][number]["kind"], values: number[]) => {
         for (const ms of values) {
@@ -391,7 +391,7 @@ export function PerfHarness() {
       };
     };
     const publish = () => {
-      window.__tiledPerf = buildReport();
+      window.__gridEnginePerf = buildReport();
     };
 
     // Dispatch timing: the capture listener on window runs first; a bubble listener on
@@ -425,7 +425,7 @@ export function PerfHarness() {
       releaseFrames = [];
       firstReleaseFrame = null;
       pointerUpHandler = null;
-      window.__tiledEngineDragWork = [];
+      window.__gridEngineDragWork = [];
     };
     const onPointerMove = (event: PointerEvent) => {
       if (!samplingRef.current) return;
@@ -471,7 +471,7 @@ export function PerfHarness() {
           maxFrameGap: releaseFrames.length === 0 ? null : Math.max(...releaseFrames),
           pointerUpHandler,
         };
-        window.__tiledPerf = report;
+        window.__gridEnginePerf = report;
         releaseAtRef.current = null;
       }, 600);
     };
